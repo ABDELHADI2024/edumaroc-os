@@ -1,3 +1,7 @@
+## V2.1 • Assiduité connectée
+
+Consulter RECETTE-V21.md. EduMaroc-Connecte.html utilise dix comptes Supabase et une base de test partagée. Les indications sur le mode local ci-dessous concernent EduMaroc-Assiduite.html, conservé pour les autres parcours.
+
 # EduMaroc OS • Point de reprise Mobile V2
 
 Ouvrir EduMaroc-Assiduite.html dans un navigateur. Aucune installation et aucun compte. Les fichiers du ZIP servent à reprendre le développement. Le HTML constitue une démonstration séparée de l’ERP Portails. Ne pas remplacer son stockage ni ses fichiers.

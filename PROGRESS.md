@@ -1,3 +1,7 @@
+## V2.1 • Assiduité connectée
+
+Consulter RECETTE-V21.md. EduMaroc-Connecte.html utilise dix comptes Supabase et une base de test partagée. Les indications sur le mode local ci-dessous concernent EduMaroc-Assiduite.html, conservé pour les autres parcours.
+
 # État de Mobile V2
 
 ## Disponible
