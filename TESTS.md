@@ -1,0 +1,21 @@
+# Contrôles
+
+## Exécutés avec Node.js
+
+Le script tests.cjs charge le JavaScript du fichier HTML dans un environnement avec éléments simulés. Il contrôle la génération des 80 pages pour chacun des deux dossiers, les groupes de navigation et la syntaxe des boutons produits. Il vérifie également la justification, la séparation entre les deux dossiers, une remise, le paiement partiel, le rejet du dépassement, le reçu, la restriction de la route Factures, l’autorisation de sortie, le cloisonnement des messages et une demande.
+
+## À vérifier dans un navigateur réel
+
+1. Ouvrir la page dans Chrome ou Safari et contrôler la largeur à 360, 390, 768 et 1280 pixels. Vérifier le défilement horizontal des jours et la barre basse.
+2. Déposer un justificatif fictif, vérifier l’affichage puis basculer vers l’élève et revenir. Changer d’enfant, l’autre dossier reste indépendant.
+3. Vérifier les pièces jointes sur téléphone, le refus des fichiers trop lourds, la persistance après fermeture et le comportement en cas de quota épuisé.
+4. Tester l’impression PDF et l’ouverture des fichiers de calendrier dans une application compatible. Tester le clavier et le lecteur d’écran.
+5. Vérifier la réinitialisation du dossier et le comportement du bouton Retour.
+
+Le rendu, les téléchargements et les interactions tactiles ne sont pas validés par les tests Node.js.
+
+## V2 · Contrôles automatisés supplémentaires
+
+Le script parcourt les trois écrans métier pour chacun des deux dossiers, puis teste une feuille incomplète, un brouillon, une durée invalide, une transmission répétée, la non-publication avant contrôle, une confirmation, deux versions de justificatif, une décision périmée en mémoire, une demande de complément, un refus, une acceptation, une correction et une annulation. Les vues élève et direction sont vérifiées pour l’absence du texte confidentiel. Le bilan passe de deux heures à une après annulation.
+
+Le test de conflits concerne uniquement l’état JavaScript en mémoire. Aucune synchronisation serveur ou entre onglets. Contrôler manuellement les sélecteurs de date et de rôle, le passage en mode paysage, les pièces jointes et l’ouverture du CSV.

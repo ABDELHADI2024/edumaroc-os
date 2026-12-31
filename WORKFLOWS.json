@@ -1,0 +1,682 @@
+[
+  {
+    "id": "P01",
+    "entree": "#/parent/{dossier}/enfants",
+    "action": "Changer de dossier",
+    "service": "Administration",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P02",
+    "entree": "#/parent/{dossier}/emploi-du-temps",
+    "action": "Choisir le jour",
+    "service": "Planification",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P03",
+    "entree": "#/parent/{dossier}/calendrier",
+    "action": "Ajouter au calendrier",
+    "service": "Direction",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P04",
+    "entree": "#/parent/{dossier}/absences",
+    "action": "Justifier",
+    "service": "Vie scolaire",
+    "traitement": "Cycle local partagé documenté dans CIRCUIT-ABSENCES.md",
+    "validationServeur": false
+  },
+  {
+    "id": "P05",
+    "entree": "#/parent/{dossier}/notes",
+    "action": "Filtrer par matière",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P06",
+    "entree": "#/parent/{dossier}/moyennes",
+    "action": "Voir le calcul",
+    "service": "Direction pédagogique",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P07",
+    "entree": "#/parent/{dossier}/bulletins",
+    "action": "Imprimer ou enregistrer en PDF",
+    "service": "Conseil de classe",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P08",
+    "entree": "#/parent/{dossier}/devoirs",
+    "action": "Suivre la remise",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P09",
+    "entree": "#/parent/{dossier}/cahier",
+    "action": "Voir le travail associé",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P10",
+    "entree": "#/parent/{dossier}/examens",
+    "action": "Ajouter un rappel calendrier",
+    "service": "Responsable examens",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P11",
+    "entree": "#/parent/{dossier}/competences",
+    "action": "Lire les conseils",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P12",
+    "entree": "#/parent/{dossier}/comportement",
+    "action": "Lire le détail",
+    "service": "Vie scolaire",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P13",
+    "entree": "#/parent/{dossier}/suivi",
+    "action": "Prendre rendez-vous",
+    "service": "Professeur principal",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P14",
+    "entree": "#/parent/{dossier}/factures",
+    "action": "Consulter la facture",
+    "service": "Facturation",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P15",
+    "entree": "#/parent/{dossier}/paiements",
+    "action": "Simuler un versement",
+    "service": "Caisse",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P16",
+    "entree": "#/parent/{dossier}/recus",
+    "action": "Imprimer un reçu",
+    "service": "Caisse",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P17",
+    "entree": "#/parent/{dossier}/echeancier",
+    "action": "Choisir une échéance",
+    "service": "Facturation",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P18",
+    "entree": "#/parent/{dossier}/bourses",
+    "action": "Voir la facture liée",
+    "service": "Direction financière",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P19",
+    "entree": "#/parent/{dossier}/messages",
+    "action": "Écrire un message",
+    "service": "Secrétariat",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P20",
+    "entree": "#/parent/{dossier}/annonces",
+    "action": "Lire l’annonce",
+    "service": "Direction",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P21",
+    "entree": "#/parent/{dossier}/notifications",
+    "action": "Marquer comme lu",
+    "service": "Système",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P22",
+    "entree": "#/parent/{dossier}/rendez-vous",
+    "action": "Demander un créneau",
+    "service": "Secrétariat",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P23",
+    "entree": "#/parent/{dossier}/reunions",
+    "action": "Confirmer la présence",
+    "service": "Direction",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P24",
+    "entree": "#/parent/{dossier}/documents",
+    "action": "Imprimer une attestation",
+    "service": "Secrétariat",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P25",
+    "entree": "#/parent/{dossier}/demandes",
+    "action": "Créer une demande",
+    "service": "Secrétariat",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P26",
+    "entree": "#/parent/{dossier}/autorisations",
+    "action": "Autoriser ou refuser",
+    "service": "Direction",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P27",
+    "entree": "#/parent/{dossier}/reclamations",
+    "action": "Déposer une réclamation",
+    "service": "Direction",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P28",
+    "entree": "#/parent/{dossier}/reinscription",
+    "action": "Transmettre le souhait",
+    "service": "Admissions",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P29",
+    "entree": "#/parent/{dossier}/transport",
+    "action": "Voir le trajet",
+    "service": "Transport",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P30",
+    "entree": "#/parent/{dossier}/trajet",
+    "action": "Consulter les étapes",
+    "service": "Transport",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P31",
+    "entree": "#/parent/{dossier}/cantine",
+    "action": "Réserver un repas",
+    "service": "Restauration",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P32",
+    "entree": "#/parent/{dossier}/sante",
+    "action": "Contacter l’infirmerie",
+    "service": "Infirmerie",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P33",
+    "entree": "#/parent/{dossier}/bibliotheque",
+    "action": "Demander une prolongation",
+    "service": "Bibliothécaire",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P34",
+    "entree": "#/parent/{dossier}/activites",
+    "action": "Inscrire ou retirer",
+    "service": "Animation",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P35",
+    "entree": "#/parent/{dossier}/internat",
+    "action": "Demander une sortie",
+    "service": "Internat",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P36",
+    "entree": "#/parent/{dossier}/galerie",
+    "action": "Agrandir",
+    "service": "Communication",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P37",
+    "entree": "#/parent/{dossier}/sondages",
+    "action": "Répondre",
+    "service": "Direction",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P38",
+    "entree": "#/parent/{dossier}/contacts",
+    "action": "Contacter un service",
+    "service": "Administration",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P39",
+    "entree": "#/parent/{dossier}/famille",
+    "action": "Modifier les coordonnées",
+    "service": "Administration",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "P40",
+    "entree": "#/parent/{dossier}/parametres",
+    "action": "Configurer",
+    "service": "Utilisateur",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E01",
+    "entree": "#/eleve/{dossier}/profil",
+    "action": "Consulter la fiche",
+    "service": "Administration",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E02",
+    "entree": "#/eleve/{dossier}/carte",
+    "action": "Afficher la carte de démonstration",
+    "service": "Administration",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E03",
+    "entree": "#/eleve/{dossier}/emploi-du-temps",
+    "action": "Choisir le jour",
+    "service": "Planification",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E04",
+    "entree": "#/eleve/{dossier}/calendrier",
+    "action": "Ajouter au calendrier",
+    "service": "Direction",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E05",
+    "entree": "#/eleve/{dossier}/matieres",
+    "action": "Ouvrir le cours",
+    "service": "Direction pédagogique",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E06",
+    "entree": "#/eleve/{dossier}/cours",
+    "action": "Enregistrer le support",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E07",
+    "entree": "#/eleve/{dossier}/cahier",
+    "action": "Voir le devoir",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E08",
+    "entree": "#/eleve/{dossier}/devoirs",
+    "action": "Marquer terminé",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E09",
+    "entree": "#/eleve/{dossier}/remise",
+    "action": "Déposer un travail",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E10",
+    "entree": "#/eleve/{dossier}/corrections",
+    "action": "Revoir la méthode",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E11",
+    "entree": "#/eleve/{dossier}/exercices",
+    "action": "Vérifier ma réponse",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E12",
+    "entree": "#/eleve/{dossier}/quiz",
+    "action": "Répondre",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E13",
+    "entree": "#/eleve/{dossier}/examens",
+    "action": "Ajouter au calendrier",
+    "service": "Responsable examens",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E14",
+    "entree": "#/eleve/{dossier}/notes",
+    "action": "Filtrer par matière",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E15",
+    "entree": "#/eleve/{dossier}/moyennes",
+    "action": "Voir le calcul",
+    "service": "Direction pédagogique",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E16",
+    "entree": "#/eleve/{dossier}/bulletins",
+    "action": "Imprimer ou enregistrer en PDF",
+    "service": "Conseil de classe",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E17",
+    "entree": "#/eleve/{dossier}/progression",
+    "action": "Comparer les résultats",
+    "service": "Direction pédagogique",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E18",
+    "entree": "#/eleve/{dossier}/competences",
+    "action": "Lire les conseils",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E19",
+    "entree": "#/eleve/{dossier}/objectifs",
+    "action": "Ajouter et cocher",
+    "service": "Élève",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E20",
+    "entree": "#/eleve/{dossier}/absences",
+    "action": "Suivre la justification",
+    "service": "Vie scolaire",
+    "traitement": "Cycle local partagé documenté dans CIRCUIT-ABSENCES.md",
+    "validationServeur": false
+  },
+  {
+    "id": "E21",
+    "entree": "#/eleve/{dossier}/retards",
+    "action": "Consulter",
+    "service": "Vie scolaire",
+    "traitement": "Cycle local partagé documenté dans CIRCUIT-ABSENCES.md",
+    "validationServeur": false
+  },
+  {
+    "id": "E22",
+    "entree": "#/eleve/{dossier}/comportement",
+    "action": "Lire le détail",
+    "service": "Vie scolaire",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E23",
+    "entree": "#/eleve/{dossier}/messages",
+    "action": "Poser une question",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E24",
+    "entree": "#/eleve/{dossier}/annonces",
+    "action": "Lire l’annonce",
+    "service": "Direction",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E25",
+    "entree": "#/eleve/{dossier}/notifications",
+    "action": "Marquer comme lu",
+    "service": "Système",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E26",
+    "entree": "#/eleve/{dossier}/bibliotheque",
+    "action": "Demander une prolongation",
+    "service": "Bibliothécaire",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E27",
+    "entree": "#/eleve/{dossier}/ressources",
+    "action": "Sauvegarder",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E28",
+    "entree": "#/eleve/{dossier}/transport",
+    "action": "Consulter",
+    "service": "Transport",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E29",
+    "entree": "#/eleve/{dossier}/cantine",
+    "action": "Voir le menu",
+    "service": "Restauration",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E30",
+    "entree": "#/eleve/{dossier}/clubs",
+    "action": "S’inscrire",
+    "service": "Animation",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E31",
+    "entree": "#/eleve/{dossier}/evenements",
+    "action": "Participer",
+    "service": "Animation",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E32",
+    "entree": "#/eleve/{dossier}/documents",
+    "action": "Imprimer",
+    "service": "Secrétariat",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E33",
+    "entree": "#/eleve/{dossier}/demandes",
+    "action": "Faire une demande",
+    "service": "Secrétariat",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E34",
+    "entree": "#/eleve/{dossier}/orientation",
+    "action": "Explorer un domaine",
+    "service": "Conseiller",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E35",
+    "entree": "#/eleve/{dossier}/assistant",
+    "action": "Obtenir un indice local",
+    "service": "Enseignant",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E36",
+    "entree": "#/eleve/{dossier}/revisions",
+    "action": "Planifier une révision",
+    "service": "Élève",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E37",
+    "entree": "#/eleve/{dossier}/favoris",
+    "action": "Retirer un favori",
+    "service": "Élève",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E38",
+    "entree": "#/eleve/{dossier}/hors-ligne",
+    "action": "Lire ou télécharger",
+    "service": "Élève",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E39",
+    "entree": "#/eleve/{dossier}/aide",
+    "action": "Signaler un problème",
+    "service": "Vie scolaire",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "E40",
+    "entree": "#/eleve/{dossier}/parametres",
+    "action": "Configurer",
+    "service": "Utilisateur",
+    "traitement": "local ou contenu exemple",
+    "validationServeur": false
+  },
+  {
+    "id": "ENS01",
+    "entree": "#/enseignant/{dossier}/appel",
+    "action": "Brouillon ou transmission",
+    "service": "Enseignant",
+    "traitement": "Signalement à contrôler",
+    "validationServeur": false
+  },
+  {
+    "id": "ENS02",
+    "entree": "#/enseignant/{dossier}/appel",
+    "action": "Demander une correction",
+    "service": "Enseignant",
+    "traitement": "Décision de la vie scolaire",
+    "validationServeur": false
+  },
+  {
+    "id": "VS01",
+    "entree": "#/surveillance/{dossier}/controle",
+    "action": "Filtrer et examiner",
+    "service": "Vie scolaire",
+    "traitement": "Dossiers correspondants",
+    "validationServeur": false
+  },
+  {
+    "id": "VS02",
+    "entree": "#/surveillance/{dossier}/controle/{id}",
+    "action": "Confirmer, accepter, compléter, refuser ou annuler",
+    "service": "Vie scolaire",
+    "traitement": "Historique et mise à jour famille si visible",
+    "validationServeur": false
+  },
+  {
+    "id": "DIR01",
+    "entree": "#/direction/{dossier}/bilan",
+    "action": "Consulter et exporter les cumuls",
+    "service": "Direction",
+    "traitement": "CSV des événements confirmés sans commentaires ni pièces",
+    "validationServeur": false
+  }
+]

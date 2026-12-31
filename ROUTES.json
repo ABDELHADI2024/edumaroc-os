@@ -1,0 +1,682 @@
+[
+  {
+    "id": "P01",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Mes enfants",
+    "route": "#/parent/{dossier}/enfants",
+    "handler": "children"
+  },
+  {
+    "id": "P02",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Emploi du temps",
+    "route": "#/parent/{dossier}/emploi-du-temps",
+    "handler": "schedule"
+  },
+  {
+    "id": "P03",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Calendrier",
+    "route": "#/parent/{dossier}/calendrier",
+    "handler": "calendar"
+  },
+  {
+    "id": "P04",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Absences et retards",
+    "route": "#/parent/{dossier}/absences",
+    "handler": "absence"
+  },
+  {
+    "id": "P05",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Notes",
+    "route": "#/parent/{dossier}/notes",
+    "handler": "marks"
+  },
+  {
+    "id": "P06",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Moyennes",
+    "route": "#/parent/{dossier}/moyennes",
+    "handler": "average"
+  },
+  {
+    "id": "P07",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Bulletins",
+    "route": "#/parent/{dossier}/bulletins",
+    "handler": "report"
+  },
+  {
+    "id": "P08",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Devoirs",
+    "route": "#/parent/{dossier}/devoirs",
+    "handler": "homework"
+  },
+  {
+    "id": "P09",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Cahier de textes",
+    "route": "#/parent/{dossier}/cahier",
+    "handler": "journal"
+  },
+  {
+    "id": "P10",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Examens",
+    "route": "#/parent/{dossier}/examens",
+    "handler": "exam"
+  },
+  {
+    "id": "P11",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Compétences",
+    "route": "#/parent/{dossier}/competences",
+    "handler": "skills"
+  },
+  {
+    "id": "P12",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Comportement",
+    "route": "#/parent/{dossier}/comportement",
+    "handler": "behavior"
+  },
+  {
+    "id": "P13",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Suivi pédagogique",
+    "route": "#/parent/{dossier}/suivi",
+    "handler": "follow"
+  },
+  {
+    "id": "P14",
+    "role": "parent",
+    "group": "Finance",
+    "title": "Factures",
+    "route": "#/parent/{dossier}/factures",
+    "handler": "invoices"
+  },
+  {
+    "id": "P15",
+    "role": "parent",
+    "group": "Finance",
+    "title": "Paiements",
+    "route": "#/parent/{dossier}/paiements",
+    "handler": "pay"
+  },
+  {
+    "id": "P16",
+    "role": "parent",
+    "group": "Finance",
+    "title": "Reçus",
+    "route": "#/parent/{dossier}/recus",
+    "handler": "receipts"
+  },
+  {
+    "id": "P17",
+    "role": "parent",
+    "group": "Finance",
+    "title": "Échéancier",
+    "route": "#/parent/{dossier}/echeancier",
+    "handler": "due"
+  },
+  {
+    "id": "P18",
+    "role": "parent",
+    "group": "Finance",
+    "title": "Remises et bourses",
+    "route": "#/parent/{dossier}/bourses",
+    "handler": "aid"
+  },
+  {
+    "id": "P19",
+    "role": "parent",
+    "group": "Messages",
+    "title": "Messagerie",
+    "route": "#/parent/{dossier}/messages",
+    "handler": "chat"
+  },
+  {
+    "id": "P20",
+    "role": "parent",
+    "group": "Messages",
+    "title": "Annonces",
+    "route": "#/parent/{dossier}/annonces",
+    "handler": "news"
+  },
+  {
+    "id": "P21",
+    "role": "parent",
+    "group": "Messages",
+    "title": "Notifications",
+    "route": "#/parent/{dossier}/notifications",
+    "handler": "alerts"
+  },
+  {
+    "id": "P22",
+    "role": "parent",
+    "group": "Messages",
+    "title": "Rendez-vous",
+    "route": "#/parent/{dossier}/rendez-vous",
+    "handler": "appointment"
+  },
+  {
+    "id": "P23",
+    "role": "parent",
+    "group": "Messages",
+    "title": "Réunions",
+    "route": "#/parent/{dossier}/reunions",
+    "handler": "meeting"
+  },
+  {
+    "id": "P24",
+    "role": "parent",
+    "group": "Services",
+    "title": "Documents",
+    "route": "#/parent/{dossier}/documents",
+    "handler": "docs"
+  },
+  {
+    "id": "P25",
+    "role": "parent",
+    "group": "Services",
+    "title": "Demandes",
+    "route": "#/parent/{dossier}/demandes",
+    "handler": "requests"
+  },
+  {
+    "id": "P26",
+    "role": "parent",
+    "group": "Services",
+    "title": "Autorisations",
+    "route": "#/parent/{dossier}/autorisations",
+    "handler": "consent"
+  },
+  {
+    "id": "P27",
+    "role": "parent",
+    "group": "Services",
+    "title": "Réclamations",
+    "route": "#/parent/{dossier}/reclamations",
+    "handler": "complaint"
+  },
+  {
+    "id": "P28",
+    "role": "parent",
+    "group": "Services",
+    "title": "Réinscription",
+    "route": "#/parent/{dossier}/reinscription",
+    "handler": "renew"
+  },
+  {
+    "id": "P29",
+    "role": "parent",
+    "group": "Services",
+    "title": "Transport scolaire",
+    "route": "#/parent/{dossier}/transport",
+    "handler": "bus"
+  },
+  {
+    "id": "P30",
+    "role": "parent",
+    "group": "Services",
+    "title": "Position du bus",
+    "route": "#/parent/{dossier}/trajet",
+    "handler": "track"
+  },
+  {
+    "id": "P31",
+    "role": "parent",
+    "group": "Services",
+    "title": "Cantine",
+    "route": "#/parent/{dossier}/cantine",
+    "handler": "meal"
+  },
+  {
+    "id": "P32",
+    "role": "parent",
+    "group": "Services",
+    "title": "Santé",
+    "route": "#/parent/{dossier}/sante",
+    "handler": "health"
+  },
+  {
+    "id": "P33",
+    "role": "parent",
+    "group": "Services",
+    "title": "Bibliothèque",
+    "route": "#/parent/{dossier}/bibliotheque",
+    "handler": "library"
+  },
+  {
+    "id": "P34",
+    "role": "parent",
+    "group": "Services",
+    "title": "Activités",
+    "route": "#/parent/{dossier}/activites",
+    "handler": "clubs"
+  },
+  {
+    "id": "P35",
+    "role": "parent",
+    "group": "Services",
+    "title": "Internat",
+    "route": "#/parent/{dossier}/internat",
+    "handler": "boarding"
+  },
+  {
+    "id": "P36",
+    "role": "parent",
+    "group": "Services",
+    "title": "Galerie",
+    "route": "#/parent/{dossier}/galerie",
+    "handler": "gallery"
+  },
+  {
+    "id": "P37",
+    "role": "parent",
+    "group": "Messages",
+    "title": "Sondages",
+    "route": "#/parent/{dossier}/sondages",
+    "handler": "poll"
+  },
+  {
+    "id": "P38",
+    "role": "parent",
+    "group": "Messages",
+    "title": "Contacts utiles",
+    "route": "#/parent/{dossier}/contacts",
+    "handler": "contacts"
+  },
+  {
+    "id": "P39",
+    "role": "parent",
+    "group": "Compte",
+    "title": "Profil familial",
+    "route": "#/parent/{dossier}/famille",
+    "handler": "family"
+  },
+  {
+    "id": "P40",
+    "role": "parent",
+    "group": "Compte",
+    "title": "Paramètres",
+    "route": "#/parent/{dossier}/parametres",
+    "handler": "settings"
+  },
+  {
+    "id": "E01",
+    "role": "eleve",
+    "group": "Compte",
+    "title": "Mon profil",
+    "route": "#/eleve/{dossier}/profil",
+    "handler": "profile"
+  },
+  {
+    "id": "E02",
+    "role": "eleve",
+    "group": "Compte",
+    "title": "Carte scolaire",
+    "route": "#/eleve/{dossier}/carte",
+    "handler": "card"
+  },
+  {
+    "id": "E03",
+    "role": "eleve",
+    "group": "Planning",
+    "title": "Emploi du temps",
+    "route": "#/eleve/{dossier}/emploi-du-temps",
+    "handler": "schedule"
+  },
+  {
+    "id": "E04",
+    "role": "eleve",
+    "group": "Planning",
+    "title": "Calendrier",
+    "route": "#/eleve/{dossier}/calendrier",
+    "handler": "calendar"
+  },
+  {
+    "id": "E05",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Mes matières",
+    "route": "#/eleve/{dossier}/matieres",
+    "handler": "subjects"
+  },
+  {
+    "id": "E06",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Mes cours",
+    "route": "#/eleve/{dossier}/cours",
+    "handler": "lessons"
+  },
+  {
+    "id": "E07",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Cahier de textes",
+    "route": "#/eleve/{dossier}/cahier",
+    "handler": "journal"
+  },
+  {
+    "id": "E08",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Mes devoirs",
+    "route": "#/eleve/{dossier}/devoirs",
+    "handler": "homework"
+  },
+  {
+    "id": "E09",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Remise des travaux",
+    "route": "#/eleve/{dossier}/remise",
+    "handler": "submit"
+  },
+  {
+    "id": "E10",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Corrections",
+    "route": "#/eleve/{dossier}/corrections",
+    "handler": "correction"
+  },
+  {
+    "id": "E11",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Exercices",
+    "route": "#/eleve/{dossier}/exercices",
+    "handler": "exercise"
+  },
+  {
+    "id": "E12",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Quiz",
+    "route": "#/eleve/{dossier}/quiz",
+    "handler": "quiz"
+  },
+  {
+    "id": "E13",
+    "role": "eleve",
+    "group": "Planning",
+    "title": "Examens",
+    "route": "#/eleve/{dossier}/examens",
+    "handler": "exam"
+  },
+  {
+    "id": "E14",
+    "role": "eleve",
+    "group": "Résultats",
+    "title": "Mes notes",
+    "route": "#/eleve/{dossier}/notes",
+    "handler": "marks"
+  },
+  {
+    "id": "E15",
+    "role": "eleve",
+    "group": "Résultats",
+    "title": "Mes moyennes",
+    "route": "#/eleve/{dossier}/moyennes",
+    "handler": "average"
+  },
+  {
+    "id": "E16",
+    "role": "eleve",
+    "group": "Résultats",
+    "title": "Mes bulletins",
+    "route": "#/eleve/{dossier}/bulletins",
+    "handler": "report"
+  },
+  {
+    "id": "E17",
+    "role": "eleve",
+    "group": "Résultats",
+    "title": "Ma progression",
+    "route": "#/eleve/{dossier}/progression",
+    "handler": "progress"
+  },
+  {
+    "id": "E18",
+    "role": "eleve",
+    "group": "Résultats",
+    "title": "Mes compétences",
+    "route": "#/eleve/{dossier}/competences",
+    "handler": "skills"
+  },
+  {
+    "id": "E19",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Mes objectifs",
+    "route": "#/eleve/{dossier}/objectifs",
+    "handler": "goals"
+  },
+  {
+    "id": "E20",
+    "role": "eleve",
+    "group": "Planning",
+    "title": "Mes absences",
+    "route": "#/eleve/{dossier}/absences",
+    "handler": "absence"
+  },
+  {
+    "id": "E21",
+    "role": "eleve",
+    "group": "Planning",
+    "title": "Mes retards",
+    "route": "#/eleve/{dossier}/retards",
+    "handler": "late"
+  },
+  {
+    "id": "E22",
+    "role": "eleve",
+    "group": "Résultats",
+    "title": "Comportement",
+    "route": "#/eleve/{dossier}/comportement",
+    "handler": "behavior"
+  },
+  {
+    "id": "E23",
+    "role": "eleve",
+    "group": "Échanges",
+    "title": "Messagerie",
+    "route": "#/eleve/{dossier}/messages",
+    "handler": "chat"
+  },
+  {
+    "id": "E24",
+    "role": "eleve",
+    "group": "Échanges",
+    "title": "Annonces",
+    "route": "#/eleve/{dossier}/annonces",
+    "handler": "news"
+  },
+  {
+    "id": "E25",
+    "role": "eleve",
+    "group": "Échanges",
+    "title": "Notifications",
+    "route": "#/eleve/{dossier}/notifications",
+    "handler": "alerts"
+  },
+  {
+    "id": "E26",
+    "role": "eleve",
+    "group": "Services",
+    "title": "Bibliothèque",
+    "route": "#/eleve/{dossier}/bibliotheque",
+    "handler": "library"
+  },
+  {
+    "id": "E27",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Ressources",
+    "route": "#/eleve/{dossier}/ressources",
+    "handler": "resources"
+  },
+  {
+    "id": "E28",
+    "role": "eleve",
+    "group": "Services",
+    "title": "Transport",
+    "route": "#/eleve/{dossier}/transport",
+    "handler": "bus"
+  },
+  {
+    "id": "E29",
+    "role": "eleve",
+    "group": "Services",
+    "title": "Cantine",
+    "route": "#/eleve/{dossier}/cantine",
+    "handler": "meal"
+  },
+  {
+    "id": "E30",
+    "role": "eleve",
+    "group": "Services",
+    "title": "Clubs",
+    "route": "#/eleve/{dossier}/clubs",
+    "handler": "clubs"
+  },
+  {
+    "id": "E31",
+    "role": "eleve",
+    "group": "Planning",
+    "title": "Événements",
+    "route": "#/eleve/{dossier}/evenements",
+    "handler": "events"
+  },
+  {
+    "id": "E32",
+    "role": "eleve",
+    "group": "Services",
+    "title": "Documents",
+    "route": "#/eleve/{dossier}/documents",
+    "handler": "docs"
+  },
+  {
+    "id": "E33",
+    "role": "eleve",
+    "group": "Services",
+    "title": "Demandes",
+    "route": "#/eleve/{dossier}/demandes",
+    "handler": "requests"
+  },
+  {
+    "id": "E34",
+    "role": "eleve",
+    "group": "Services",
+    "title": "Orientation",
+    "route": "#/eleve/{dossier}/orientation",
+    "handler": "orientation"
+  },
+  {
+    "id": "E35",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Aide pédagogique",
+    "route": "#/eleve/{dossier}/assistant",
+    "handler": "help"
+  },
+  {
+    "id": "E36",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Révisions",
+    "route": "#/eleve/{dossier}/revisions",
+    "handler": "revision"
+  },
+  {
+    "id": "E37",
+    "role": "eleve",
+    "group": "Compte",
+    "title": "Favoris",
+    "route": "#/eleve/{dossier}/favoris",
+    "handler": "favorites"
+  },
+  {
+    "id": "E38",
+    "role": "eleve",
+    "group": "Compte",
+    "title": "Hors connexion",
+    "route": "#/eleve/{dossier}/hors-ligne",
+    "handler": "offline"
+  },
+  {
+    "id": "E39",
+    "role": "eleve",
+    "group": "Échanges",
+    "title": "Aide et signalement",
+    "route": "#/eleve/{dossier}/aide",
+    "handler": "support"
+  },
+  {
+    "id": "E40",
+    "role": "eleve",
+    "group": "Compte",
+    "title": "Paramètres",
+    "route": "#/eleve/{dossier}/parametres",
+    "handler": "settings"
+  },
+  {
+    "id": "ENS01",
+    "role": "enseignant",
+    "group": "Assiduité",
+    "title": "Feuille d’appel",
+    "route": "#/enseignant/{dossier}/appel",
+    "handler": "attendance.js"
+  },
+  {
+    "id": "ENS02",
+    "role": "enseignant",
+    "group": "Assiduité",
+    "title": "Correction",
+    "route": "#/enseignant/{dossier}/appel",
+    "handler": "attendance.js"
+  },
+  {
+    "id": "VS01",
+    "role": "surveillance",
+    "group": "Assiduité",
+    "title": "File de contrôle",
+    "route": "#/surveillance/{dossier}/controle",
+    "handler": "attendance.js"
+  },
+  {
+    "id": "VS02",
+    "role": "surveillance",
+    "group": "Assiduité",
+    "title": "Décision",
+    "route": "#/surveillance/{dossier}/controle/{id}",
+    "handler": "attendance.js"
+  },
+  {
+    "id": "DIR01",
+    "role": "direction",
+    "group": "Assiduité",
+    "title": "Bilan",
+    "route": "#/direction/{dossier}/bilan",
+    "handler": "attendance.js"
+  }
+]

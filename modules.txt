@@ -1,0 +1,81 @@
+enfants|Mes enfants|Scolarité|Administration|Identité, classe, école et année|Changer de dossier|children
+emploi-du-temps|Emploi du temps|Scolarité|Planification|Jour, heure, salle, enseignant et matière|Choisir le jour|schedule
+calendrier|Calendrier|Scolarité|Direction|Date, événement et lieu|Ajouter au calendrier|calendar
+absences|Absences et retards|Scolarité|Vie scolaire|Date, créneau, appel, motif, justificatif et décision|Justifier|absence
+notes|Notes|Scolarité|Enseignant|Matière, contrôle, date, note et commentaire|Filtrer par matière|marks
+moyennes|Moyennes|Scolarité|Direction pédagogique|Moyenne et poids par matière|Voir le calcul|average
+bulletins|Bulletins|Scolarité|Conseil de classe|Période, résultats et appréciation publiée|Imprimer ou enregistrer en PDF|report
+devoirs|Devoirs|Scolarité|Enseignant|Énoncé, échéance et état du travail|Suivre la remise|homework
+cahier|Cahier de textes|Scolarité|Enseignant|Séance, contenu, objectif et suite|Voir le travail associé|journal
+examens|Examens|Scolarité|Responsable examens|Date, durée, lieu et consignes|Ajouter un rappel calendrier|exam
+competences|Compétences|Scolarité|Enseignant|Compétence, niveau et conseil|Lire les conseils|skills
+comportement|Comportement|Scolarité|Vie scolaire|Date, observation et mesure|Lire le détail|behavior
+suivi|Suivi pédagogique|Scolarité|Professeur principal|Observation et action recommandée|Prendre rendez-vous|follow
+factures|Factures|Finance|Facturation|Numéro, objet, échéance, montant et solde|Consulter la facture|invoices
+paiements|Paiements|Finance|Caisse|Facture, montant et mode|Simuler un versement|pay
+recus|Reçus|Finance|Caisse|Référence, date, montant et facture|Imprimer un reçu|receipts
+echeancier|Échéancier|Finance|Facturation|Date, objet et solde par échéance|Choisir une échéance|due
+bourses|Remises et bourses|Finance|Direction financière|Avantage, base, montant et période|Voir la facture liée|aid
+messages|Messagerie|Messages|Secrétariat|Service, texte, date et fil|Écrire un message|chat
+annonces|Annonces|Messages|Direction|Titre, date et contenu|Lire l’annonce|news
+notifications|Notifications|Messages|Système|Événement, origine et lecture|Marquer comme lu|alerts
+rendez-vous|Rendez-vous|Messages|Secrétariat|Interlocuteur, créneau et motif|Demander un créneau|appointment
+reunions|Réunions|Messages|Direction|Date, lieu et participation|Confirmer la présence|meeting
+documents|Documents|Services|Secrétariat|Document, date et état|Imprimer une attestation|docs
+demandes|Demandes|Services|Secrétariat|Type, motif, date et statut|Créer une demande|requests
+autorisations|Autorisations|Services|Direction|Sortie, lieu, coût et réponse|Autoriser ou refuser|consent
+reclamations|Réclamations|Services|Direction|Objet, description et réponse|Déposer une réclamation|complaint
+reinscription|Réinscription|Services|Admissions|Année cible et souhait|Transmettre le souhait|renew
+transport|Transport scolaire|Services|Transport|Circuit, arrêt, horaires et contact|Voir le trajet|bus
+trajet|Position du bus|Services|Transport|Étapes et heure du dernier point fictif|Consulter les étapes|track
+cantine|Cantine|Services|Restauration|Menu, jour et réservation|Réserver un repas|meal
+sante|Santé|Services|Infirmerie|Passage et consigne communicable|Contacter l’infirmerie|health
+bibliotheque|Bibliothèque|Services|Bibliothécaire|Ouvrage, date de retour et état|Demander une prolongation|library
+activites|Activités|Services|Animation|Club, date et inscription|Inscrire ou retirer|clubs
+internat|Internat|Services|Internat|Unité, retour et sortie|Demander une sortie|boarding
+galerie|Galerie|Services|Communication|Album et illustration autorisée|Agrandir|gallery
+sondages|Sondages|Messages|Direction|Question et choix|Répondre|poll
+contacts|Contacts utiles|Messages|Administration|Service et disponibilité|Contacter un service|contacts
+famille|Profil familial|Compte|Administration|Responsable, téléphone et courriel|Modifier les coordonnées|family
+parametres|Paramètres|Compte|Utilisateur|Préférences d’affichage et alertes|Configurer|settings
+---
+profil|Mon profil|Compte|Administration|Identité, classe, année et matricule|Consulter la fiche|profile
+carte|Carte scolaire|Compte|Administration|Matricule, établissement et validité|Afficher la carte de démonstration|card
+emploi-du-temps|Emploi du temps|Planning|Planification|Jour, heure, salle et enseignant|Choisir le jour|schedule
+calendrier|Calendrier|Planning|Direction|Date, titre et lieu|Ajouter au calendrier|calendar
+matieres|Mes matières|Travail|Direction pédagogique|Discipline et enseignant|Ouvrir le cours|subjects
+cours|Mes cours|Travail|Enseignant|Matière, chapitre et support|Enregistrer le support|lessons
+cahier|Cahier de textes|Travail|Enseignant|Objectif, contenu et devoir|Voir le devoir|journal
+devoirs|Mes devoirs|Travail|Enseignant|Travail, consigne et date limite|Marquer terminé|homework
+remise|Remise des travaux|Travail|Enseignant|Devoir, réponse, fichier et statut|Déposer un travail|submit
+corrections|Corrections|Travail|Enseignant|Solution et explication|Revoir la méthode|correction
+exercices|Exercices|Travail|Enseignant|Énoncé, réponse et correction|Vérifier ma réponse|exercise
+quiz|Quiz|Travail|Enseignant|Question, choix, score et explication|Répondre|quiz
+examens|Examens|Planning|Responsable examens|Date, salle, durée et consignes|Ajouter au calendrier|exam
+notes|Mes notes|Résultats|Enseignant|Matière, contrôle et note publiée|Filtrer par matière|marks
+moyennes|Mes moyennes|Résultats|Direction pédagogique|Moyennes et coefficients|Voir le calcul|average
+bulletins|Mes bulletins|Résultats|Conseil de classe|Période et résultats publiés|Imprimer ou enregistrer en PDF|report
+progression|Ma progression|Résultats|Direction pédagogique|Comparaison des contrôles|Comparer les résultats|progress
+competences|Mes compétences|Résultats|Enseignant|Compétence, niveau et conseil|Lire les conseils|skills
+objectifs|Mes objectifs|Travail|Élève|Objectif et état|Ajouter et cocher|goals
+absences|Mes absences|Planning|Vie scolaire|Séance et statut du justificatif|Suivre la justification|absence
+retards|Mes retards|Planning|Vie scolaire|Heure, durée et statut|Consulter|late
+comportement|Comportement|Résultats|Vie scolaire|Observation et encouragement|Lire le détail|behavior
+messages|Messagerie|Échanges|Enseignant|Destinataire et texte|Poser une question|chat
+annonces|Annonces|Échanges|Direction|Message et date|Lire l’annonce|news
+notifications|Notifications|Échanges|Système|Alerte et état|Marquer comme lu|alerts
+bibliotheque|Bibliothèque|Services|Bibliothécaire|Prêt et retour|Demander une prolongation|library
+ressources|Ressources|Travail|Enseignant|Fiche et contenu|Sauvegarder|resources
+transport|Transport|Services|Transport|Circuit et horaires|Consulter|bus
+cantine|Cantine|Services|Restauration|Menu et réservation familiale|Voir le menu|meal
+clubs|Clubs|Services|Animation|Activité et participation|S’inscrire|clubs
+evenements|Événements|Planning|Animation|Événement et inscription|Participer|events
+documents|Documents|Services|Secrétariat|Document personnel|Imprimer|docs
+demandes|Demandes|Services|Secrétariat|Objet, motif et suivi|Faire une demande|requests
+orientation|Orientation|Services|Conseiller|Centres d’intérêt et pistes|Explorer un domaine|orientation
+assistant|Aide pédagogique|Travail|Enseignant|Sujet et indice prédéfini|Obtenir un indice local|help
+revisions|Révisions|Travail|Élève|Matière et tâche|Planifier une révision|revision
+favoris|Favoris|Compte|Élève|Supports sélectionnés|Retirer un favori|favorites
+hors-ligne|Hors connexion|Compte|Élève|Supports enregistrés|Lire ou télécharger|offline
+aide|Aide et signalement|Échanges|Vie scolaire|Sujet et description|Signaler un problème|support
+parametres|Paramètres|Compte|Utilisateur|Affichage et alertes|Configurer|settings

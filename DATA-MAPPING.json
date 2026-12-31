@@ -1,0 +1,597 @@
+[
+  {
+    "id": "P01",
+    "producteur": "Administration",
+    "donnees": "Identité, classe, école et année",
+    "destinataire": "parent",
+    "lecture": "children"
+  },
+  {
+    "id": "P02",
+    "producteur": "Planification",
+    "donnees": "Jour, heure, salle, enseignant et matière",
+    "destinataire": "parent",
+    "lecture": "schedule"
+  },
+  {
+    "id": "P03",
+    "producteur": "Direction",
+    "donnees": "Date, événement et lieu",
+    "destinataire": "parent",
+    "lecture": "calendar"
+  },
+  {
+    "id": "P04",
+    "producteur": "Vie scolaire",
+    "donnees": "Date, créneau, appel, motif, justificatif et décision",
+    "destinataire": "parent",
+    "lecture": "absence"
+  },
+  {
+    "id": "P05",
+    "producteur": "Enseignant",
+    "donnees": "Matière, contrôle, date, note et commentaire",
+    "destinataire": "parent",
+    "lecture": "marks"
+  },
+  {
+    "id": "P06",
+    "producteur": "Direction pédagogique",
+    "donnees": "Moyenne et poids par matière",
+    "destinataire": "parent",
+    "lecture": "average"
+  },
+  {
+    "id": "P07",
+    "producteur": "Conseil de classe",
+    "donnees": "Période, résultats et appréciation publiée",
+    "destinataire": "parent",
+    "lecture": "report"
+  },
+  {
+    "id": "P08",
+    "producteur": "Enseignant",
+    "donnees": "Énoncé, échéance et état du travail",
+    "destinataire": "parent",
+    "lecture": "homework"
+  },
+  {
+    "id": "P09",
+    "producteur": "Enseignant",
+    "donnees": "Séance, contenu, objectif et suite",
+    "destinataire": "parent",
+    "lecture": "journal"
+  },
+  {
+    "id": "P10",
+    "producteur": "Responsable examens",
+    "donnees": "Date, durée, lieu et consignes",
+    "destinataire": "parent",
+    "lecture": "exam"
+  },
+  {
+    "id": "P11",
+    "producteur": "Enseignant",
+    "donnees": "Compétence, niveau et conseil",
+    "destinataire": "parent",
+    "lecture": "skills"
+  },
+  {
+    "id": "P12",
+    "producteur": "Vie scolaire",
+    "donnees": "Date, observation et mesure",
+    "destinataire": "parent",
+    "lecture": "behavior"
+  },
+  {
+    "id": "P13",
+    "producteur": "Professeur principal",
+    "donnees": "Observation et action recommandée",
+    "destinataire": "parent",
+    "lecture": "follow"
+  },
+  {
+    "id": "P14",
+    "producteur": "Facturation",
+    "donnees": "Numéro, objet, échéance, montant et solde",
+    "destinataire": "parent",
+    "lecture": "invoices"
+  },
+  {
+    "id": "P15",
+    "producteur": "Caisse",
+    "donnees": "Facture, montant et mode",
+    "destinataire": "parent",
+    "lecture": "pay"
+  },
+  {
+    "id": "P16",
+    "producteur": "Caisse",
+    "donnees": "Référence, date, montant et facture",
+    "destinataire": "parent",
+    "lecture": "receipts"
+  },
+  {
+    "id": "P17",
+    "producteur": "Facturation",
+    "donnees": "Date, objet et solde par échéance",
+    "destinataire": "parent",
+    "lecture": "due"
+  },
+  {
+    "id": "P18",
+    "producteur": "Direction financière",
+    "donnees": "Avantage, base, montant et période",
+    "destinataire": "parent",
+    "lecture": "aid"
+  },
+  {
+    "id": "P19",
+    "producteur": "Secrétariat",
+    "donnees": "Service, texte, date et fil",
+    "destinataire": "parent",
+    "lecture": "chat"
+  },
+  {
+    "id": "P20",
+    "producteur": "Direction",
+    "donnees": "Titre, date et contenu",
+    "destinataire": "parent",
+    "lecture": "news"
+  },
+  {
+    "id": "P21",
+    "producteur": "Système",
+    "donnees": "Événement, origine et lecture",
+    "destinataire": "parent",
+    "lecture": "alerts"
+  },
+  {
+    "id": "P22",
+    "producteur": "Secrétariat",
+    "donnees": "Interlocuteur, créneau et motif",
+    "destinataire": "parent",
+    "lecture": "appointment"
+  },
+  {
+    "id": "P23",
+    "producteur": "Direction",
+    "donnees": "Date, lieu et participation",
+    "destinataire": "parent",
+    "lecture": "meeting"
+  },
+  {
+    "id": "P24",
+    "producteur": "Secrétariat",
+    "donnees": "Document, date et état",
+    "destinataire": "parent",
+    "lecture": "docs"
+  },
+  {
+    "id": "P25",
+    "producteur": "Secrétariat",
+    "donnees": "Type, motif, date et statut",
+    "destinataire": "parent",
+    "lecture": "requests"
+  },
+  {
+    "id": "P26",
+    "producteur": "Direction",
+    "donnees": "Sortie, lieu, coût et réponse",
+    "destinataire": "parent",
+    "lecture": "consent"
+  },
+  {
+    "id": "P27",
+    "producteur": "Direction",
+    "donnees": "Objet, description et réponse",
+    "destinataire": "parent",
+    "lecture": "complaint"
+  },
+  {
+    "id": "P28",
+    "producteur": "Admissions",
+    "donnees": "Année cible et souhait",
+    "destinataire": "parent",
+    "lecture": "renew"
+  },
+  {
+    "id": "P29",
+    "producteur": "Transport",
+    "donnees": "Circuit, arrêt, horaires et contact",
+    "destinataire": "parent",
+    "lecture": "bus"
+  },
+  {
+    "id": "P30",
+    "producteur": "Transport",
+    "donnees": "Étapes et heure du dernier point fictif",
+    "destinataire": "parent",
+    "lecture": "track"
+  },
+  {
+    "id": "P31",
+    "producteur": "Restauration",
+    "donnees": "Menu, jour et réservation",
+    "destinataire": "parent",
+    "lecture": "meal"
+  },
+  {
+    "id": "P32",
+    "producteur": "Infirmerie",
+    "donnees": "Passage et consigne communicable",
+    "destinataire": "parent",
+    "lecture": "health"
+  },
+  {
+    "id": "P33",
+    "producteur": "Bibliothécaire",
+    "donnees": "Ouvrage, date de retour et état",
+    "destinataire": "parent",
+    "lecture": "library"
+  },
+  {
+    "id": "P34",
+    "producteur": "Animation",
+    "donnees": "Club, date et inscription",
+    "destinataire": "parent",
+    "lecture": "clubs"
+  },
+  {
+    "id": "P35",
+    "producteur": "Internat",
+    "donnees": "Unité, retour et sortie",
+    "destinataire": "parent",
+    "lecture": "boarding"
+  },
+  {
+    "id": "P36",
+    "producteur": "Communication",
+    "donnees": "Album et illustration autorisée",
+    "destinataire": "parent",
+    "lecture": "gallery"
+  },
+  {
+    "id": "P37",
+    "producteur": "Direction",
+    "donnees": "Question et choix",
+    "destinataire": "parent",
+    "lecture": "poll"
+  },
+  {
+    "id": "P38",
+    "producteur": "Administration",
+    "donnees": "Service et disponibilité",
+    "destinataire": "parent",
+    "lecture": "contacts"
+  },
+  {
+    "id": "P39",
+    "producteur": "Administration",
+    "donnees": "Responsable, téléphone et courriel",
+    "destinataire": "parent",
+    "lecture": "family"
+  },
+  {
+    "id": "P40",
+    "producteur": "Utilisateur",
+    "donnees": "Préférences d’affichage et alertes",
+    "destinataire": "parent",
+    "lecture": "settings"
+  },
+  {
+    "id": "E01",
+    "producteur": "Administration",
+    "donnees": "Identité, classe, année et matricule",
+    "destinataire": "eleve",
+    "lecture": "profile"
+  },
+  {
+    "id": "E02",
+    "producteur": "Administration",
+    "donnees": "Matricule, établissement et validité",
+    "destinataire": "eleve",
+    "lecture": "card"
+  },
+  {
+    "id": "E03",
+    "producteur": "Planification",
+    "donnees": "Jour, heure, salle et enseignant",
+    "destinataire": "eleve",
+    "lecture": "schedule"
+  },
+  {
+    "id": "E04",
+    "producteur": "Direction",
+    "donnees": "Date, titre et lieu",
+    "destinataire": "eleve",
+    "lecture": "calendar"
+  },
+  {
+    "id": "E05",
+    "producteur": "Direction pédagogique",
+    "donnees": "Discipline et enseignant",
+    "destinataire": "eleve",
+    "lecture": "subjects"
+  },
+  {
+    "id": "E06",
+    "producteur": "Enseignant",
+    "donnees": "Matière, chapitre et support",
+    "destinataire": "eleve",
+    "lecture": "lessons"
+  },
+  {
+    "id": "E07",
+    "producteur": "Enseignant",
+    "donnees": "Objectif, contenu et devoir",
+    "destinataire": "eleve",
+    "lecture": "journal"
+  },
+  {
+    "id": "E08",
+    "producteur": "Enseignant",
+    "donnees": "Travail, consigne et date limite",
+    "destinataire": "eleve",
+    "lecture": "homework"
+  },
+  {
+    "id": "E09",
+    "producteur": "Enseignant",
+    "donnees": "Devoir, réponse, fichier et statut",
+    "destinataire": "eleve",
+    "lecture": "submit"
+  },
+  {
+    "id": "E10",
+    "producteur": "Enseignant",
+    "donnees": "Solution et explication",
+    "destinataire": "eleve",
+    "lecture": "correction"
+  },
+  {
+    "id": "E11",
+    "producteur": "Enseignant",
+    "donnees": "Énoncé, réponse et correction",
+    "destinataire": "eleve",
+    "lecture": "exercise"
+  },
+  {
+    "id": "E12",
+    "producteur": "Enseignant",
+    "donnees": "Question, choix, score et explication",
+    "destinataire": "eleve",
+    "lecture": "quiz"
+  },
+  {
+    "id": "E13",
+    "producteur": "Responsable examens",
+    "donnees": "Date, salle, durée et consignes",
+    "destinataire": "eleve",
+    "lecture": "exam"
+  },
+  {
+    "id": "E14",
+    "producteur": "Enseignant",
+    "donnees": "Matière, contrôle et note publiée",
+    "destinataire": "eleve",
+    "lecture": "marks"
+  },
+  {
+    "id": "E15",
+    "producteur": "Direction pédagogique",
+    "donnees": "Moyennes et coefficients",
+    "destinataire": "eleve",
+    "lecture": "average"
+  },
+  {
+    "id": "E16",
+    "producteur": "Conseil de classe",
+    "donnees": "Période et résultats publiés",
+    "destinataire": "eleve",
+    "lecture": "report"
+  },
+  {
+    "id": "E17",
+    "producteur": "Direction pédagogique",
+    "donnees": "Comparaison des contrôles",
+    "destinataire": "eleve",
+    "lecture": "progress"
+  },
+  {
+    "id": "E18",
+    "producteur": "Enseignant",
+    "donnees": "Compétence, niveau et conseil",
+    "destinataire": "eleve",
+    "lecture": "skills"
+  },
+  {
+    "id": "E19",
+    "producteur": "Élève",
+    "donnees": "Objectif et état",
+    "destinataire": "eleve",
+    "lecture": "goals"
+  },
+  {
+    "id": "E20",
+    "producteur": "Vie scolaire",
+    "donnees": "Séance et statut du justificatif",
+    "destinataire": "eleve",
+    "lecture": "absence"
+  },
+  {
+    "id": "E21",
+    "producteur": "Vie scolaire",
+    "donnees": "Heure, durée et statut",
+    "destinataire": "eleve",
+    "lecture": "late"
+  },
+  {
+    "id": "E22",
+    "producteur": "Vie scolaire",
+    "donnees": "Observation et encouragement",
+    "destinataire": "eleve",
+    "lecture": "behavior"
+  },
+  {
+    "id": "E23",
+    "producteur": "Enseignant",
+    "donnees": "Destinataire et texte",
+    "destinataire": "eleve",
+    "lecture": "chat"
+  },
+  {
+    "id": "E24",
+    "producteur": "Direction",
+    "donnees": "Message et date",
+    "destinataire": "eleve",
+    "lecture": "news"
+  },
+  {
+    "id": "E25",
+    "producteur": "Système",
+    "donnees": "Alerte et état",
+    "destinataire": "eleve",
+    "lecture": "alerts"
+  },
+  {
+    "id": "E26",
+    "producteur": "Bibliothécaire",
+    "donnees": "Prêt et retour",
+    "destinataire": "eleve",
+    "lecture": "library"
+  },
+  {
+    "id": "E27",
+    "producteur": "Enseignant",
+    "donnees": "Fiche et contenu",
+    "destinataire": "eleve",
+    "lecture": "resources"
+  },
+  {
+    "id": "E28",
+    "producteur": "Transport",
+    "donnees": "Circuit et horaires",
+    "destinataire": "eleve",
+    "lecture": "bus"
+  },
+  {
+    "id": "E29",
+    "producteur": "Restauration",
+    "donnees": "Menu et réservation familiale",
+    "destinataire": "eleve",
+    "lecture": "meal"
+  },
+  {
+    "id": "E30",
+    "producteur": "Animation",
+    "donnees": "Activité et participation",
+    "destinataire": "eleve",
+    "lecture": "clubs"
+  },
+  {
+    "id": "E31",
+    "producteur": "Animation",
+    "donnees": "Événement et inscription",
+    "destinataire": "eleve",
+    "lecture": "events"
+  },
+  {
+    "id": "E32",
+    "producteur": "Secrétariat",
+    "donnees": "Document personnel",
+    "destinataire": "eleve",
+    "lecture": "docs"
+  },
+  {
+    "id": "E33",
+    "producteur": "Secrétariat",
+    "donnees": "Objet, motif et suivi",
+    "destinataire": "eleve",
+    "lecture": "requests"
+  },
+  {
+    "id": "E34",
+    "producteur": "Conseiller",
+    "donnees": "Centres d’intérêt et pistes",
+    "destinataire": "eleve",
+    "lecture": "orientation"
+  },
+  {
+    "id": "E35",
+    "producteur": "Enseignant",
+    "donnees": "Sujet et indice prédéfini",
+    "destinataire": "eleve",
+    "lecture": "help"
+  },
+  {
+    "id": "E36",
+    "producteur": "Élève",
+    "donnees": "Matière et tâche",
+    "destinataire": "eleve",
+    "lecture": "revision"
+  },
+  {
+    "id": "E37",
+    "producteur": "Élève",
+    "donnees": "Supports sélectionnés",
+    "destinataire": "eleve",
+    "lecture": "favorites"
+  },
+  {
+    "id": "E38",
+    "producteur": "Élève",
+    "donnees": "Supports enregistrés",
+    "destinataire": "eleve",
+    "lecture": "offline"
+  },
+  {
+    "id": "E39",
+    "producteur": "Vie scolaire",
+    "donnees": "Sujet et description",
+    "destinataire": "eleve",
+    "lecture": "support"
+  },
+  {
+    "id": "E40",
+    "producteur": "Utilisateur",
+    "donnees": "Affichage et alertes",
+    "destinataire": "eleve",
+    "lecture": "settings"
+  },
+  {
+    "id": "ENS01",
+    "producteur": "Enseignant",
+    "donnees": "Date, heure, groupe affecté, état et minutes",
+    "destinataire": "enseignant",
+    "stockage": "eduFamilyV2[dossier].school"
+  },
+  {
+    "id": "ENS02",
+    "producteur": "Enseignant",
+    "donnees": "Séance transmise, élève et motif",
+    "destinataire": "enseignant",
+    "stockage": "eduFamilyV2[dossier].school"
+  },
+  {
+    "id": "VS01",
+    "producteur": "Vie scolaire",
+    "donnees": "Période, classe et état",
+    "destinataire": "surveillance",
+    "stockage": "eduFamilyV2[dossier].school"
+  },
+  {
+    "id": "VS02",
+    "producteur": "Vie scolaire",
+    "donnees": "Signalement, version, justificatifs et réponse",
+    "destinataire": "surveillance",
+    "stockage": "eduFamilyV2[dossier].school"
+  },
+  {
+    "id": "DIR01",
+    "producteur": "Direction",
+    "donnees": "Période, classe et cumuls",
+    "destinataire": "direction",
+    "stockage": "eduFamilyV2[dossier].school"
+  }
+]

@@ -1,0 +1,597 @@
+[
+  {
+    "id": "P01",
+    "profil": "parent",
+    "action": "Changer de dossier",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P02",
+    "profil": "parent",
+    "action": "Choisir le jour",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P03",
+    "profil": "parent",
+    "action": "Ajouter au calendrier",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P04",
+    "profil": "parent",
+    "action": "Justifier",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P05",
+    "profil": "parent",
+    "action": "Filtrer par matière",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P06",
+    "profil": "parent",
+    "action": "Voir le calcul",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P07",
+    "profil": "parent",
+    "action": "Imprimer ou enregistrer en PDF",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P08",
+    "profil": "parent",
+    "action": "Suivre la remise",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P09",
+    "profil": "parent",
+    "action": "Voir le travail associé",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P10",
+    "profil": "parent",
+    "action": "Ajouter un rappel calendrier",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P11",
+    "profil": "parent",
+    "action": "Lire les conseils",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P12",
+    "profil": "parent",
+    "action": "Lire le détail",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P13",
+    "profil": "parent",
+    "action": "Prendre rendez-vous",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P14",
+    "profil": "parent",
+    "action": "Consulter la facture",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P15",
+    "profil": "parent",
+    "action": "Simuler un versement",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P16",
+    "profil": "parent",
+    "action": "Imprimer un reçu",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P17",
+    "profil": "parent",
+    "action": "Choisir une échéance",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P18",
+    "profil": "parent",
+    "action": "Voir la facture liée",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P19",
+    "profil": "parent",
+    "action": "Écrire un message",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P20",
+    "profil": "parent",
+    "action": "Lire l’annonce",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P21",
+    "profil": "parent",
+    "action": "Marquer comme lu",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P22",
+    "profil": "parent",
+    "action": "Demander un créneau",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P23",
+    "profil": "parent",
+    "action": "Confirmer la présence",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P24",
+    "profil": "parent",
+    "action": "Imprimer une attestation",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P25",
+    "profil": "parent",
+    "action": "Créer une demande",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P26",
+    "profil": "parent",
+    "action": "Autoriser ou refuser",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P27",
+    "profil": "parent",
+    "action": "Déposer une réclamation",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P28",
+    "profil": "parent",
+    "action": "Transmettre le souhait",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P29",
+    "profil": "parent",
+    "action": "Voir le trajet",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P30",
+    "profil": "parent",
+    "action": "Consulter les étapes",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P31",
+    "profil": "parent",
+    "action": "Réserver un repas",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P32",
+    "profil": "parent",
+    "action": "Contacter l’infirmerie",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P33",
+    "profil": "parent",
+    "action": "Demander une prolongation",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P34",
+    "profil": "parent",
+    "action": "Inscrire ou retirer",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P35",
+    "profil": "parent",
+    "action": "Demander une sortie",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P36",
+    "profil": "parent",
+    "action": "Agrandir",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P37",
+    "profil": "parent",
+    "action": "Répondre",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P38",
+    "profil": "parent",
+    "action": "Contacter un service",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P39",
+    "profil": "parent",
+    "action": "Modifier les coordonnées",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "P40",
+    "profil": "parent",
+    "action": "Configurer",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E01",
+    "profil": "eleve",
+    "action": "Consulter la fiche",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E02",
+    "profil": "eleve",
+    "action": "Afficher la carte de démonstration",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E03",
+    "profil": "eleve",
+    "action": "Choisir le jour",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E04",
+    "profil": "eleve",
+    "action": "Ajouter au calendrier",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E05",
+    "profil": "eleve",
+    "action": "Ouvrir le cours",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E06",
+    "profil": "eleve",
+    "action": "Enregistrer le support",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E07",
+    "profil": "eleve",
+    "action": "Voir le devoir",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E08",
+    "profil": "eleve",
+    "action": "Marquer terminé",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E09",
+    "profil": "eleve",
+    "action": "Déposer un travail",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E10",
+    "profil": "eleve",
+    "action": "Revoir la méthode",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E11",
+    "profil": "eleve",
+    "action": "Vérifier ma réponse",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E12",
+    "profil": "eleve",
+    "action": "Répondre",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E13",
+    "profil": "eleve",
+    "action": "Ajouter au calendrier",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E14",
+    "profil": "eleve",
+    "action": "Filtrer par matière",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E15",
+    "profil": "eleve",
+    "action": "Voir le calcul",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E16",
+    "profil": "eleve",
+    "action": "Imprimer ou enregistrer en PDF",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E17",
+    "profil": "eleve",
+    "action": "Comparer les résultats",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E18",
+    "profil": "eleve",
+    "action": "Lire les conseils",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E19",
+    "profil": "eleve",
+    "action": "Ajouter et cocher",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E20",
+    "profil": "eleve",
+    "action": "Suivre la justification",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E21",
+    "profil": "eleve",
+    "action": "Consulter",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E22",
+    "profil": "eleve",
+    "action": "Lire le détail",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E23",
+    "profil": "eleve",
+    "action": "Poser une question",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E24",
+    "profil": "eleve",
+    "action": "Lire l’annonce",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E25",
+    "profil": "eleve",
+    "action": "Marquer comme lu",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E26",
+    "profil": "eleve",
+    "action": "Demander une prolongation",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E27",
+    "profil": "eleve",
+    "action": "Sauvegarder",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E28",
+    "profil": "eleve",
+    "action": "Consulter",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E29",
+    "profil": "eleve",
+    "action": "Voir le menu",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E30",
+    "profil": "eleve",
+    "action": "S’inscrire",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E31",
+    "profil": "eleve",
+    "action": "Participer",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E32",
+    "profil": "eleve",
+    "action": "Imprimer",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E33",
+    "profil": "eleve",
+    "action": "Faire une demande",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E34",
+    "profil": "eleve",
+    "action": "Explorer un domaine",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E35",
+    "profil": "eleve",
+    "action": "Obtenir un indice local",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E36",
+    "profil": "eleve",
+    "action": "Planifier une révision",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E37",
+    "profil": "eleve",
+    "action": "Retirer un favori",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E38",
+    "profil": "eleve",
+    "action": "Lire ou télécharger",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E39",
+    "profil": "eleve",
+    "action": "Signaler un problème",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "E40",
+    "profil": "eleve",
+    "action": "Configurer",
+    "portee": "Dossier lié et service activé",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "ENS01",
+    "profil": "enseignant",
+    "action": "Brouillon ou transmission",
+    "portee": "Classe fictive sélectionnée",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "ENS02",
+    "profil": "enseignant",
+    "action": "Demander une correction",
+    "portee": "Classe fictive sélectionnée",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "VS01",
+    "profil": "surveillance",
+    "action": "Filtrer et examiner",
+    "portee": "Classe fictive sélectionnée",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "VS02",
+    "profil": "surveillance",
+    "action": "Confirmer, accepter, compléter, refuser ou annuler",
+    "portee": "Classe fictive sélectionnée",
+    "controleServeur": "à réaliser"
+  },
+  {
+    "id": "DIR01",
+    "profil": "direction",
+    "action": "Consulter et exporter les cumuls",
+    "portee": "Classe fictive sélectionnée",
+    "controleServeur": "à réaliser"
+  }
+]

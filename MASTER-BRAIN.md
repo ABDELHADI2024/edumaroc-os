@@ -1,0 +1,25 @@
+# EduMaroc OS • Point de reprise Mobile V2
+
+Ouvrir EduMaroc-Assiduite.html dans un navigateur. Aucune installation et aucun compte. Les fichiers du ZIP servent à reprendre le développement. Le HTML constitue une démonstration séparée de l’ERP Portails. Ne pas remplacer son stockage ni ses fichiers.
+
+## Vision à conserver
+
+Une plateforme partagée par plusieurs écoles indépendantes et groupes, avec leur propre identité. Le Super Admin gère les clients, le responsable contractuel et les modules souscrits. La direction cliente gère son organisation, ses utilisateurs et ses délégations. Les parents et les élèves n’ont accès qu’aux dossiers autorisés. Un seul produit mobile doit servir les deux publics.
+
+Partir de l’expérience finale Parent et Élève. Pour chaque action, remonter du résultat visible vers les données, l’opération, le métier qui la produit et les règles de validation. Terminer un circuit avant de généraliser. Ne pas sacrifier les détails des 40 fiches de chaque profil pour remplir l’accueil.
+
+## Reprise rapide
+
+1. Lire PROGRESS.md et TESTS.md pour distinguer comportement vérifié et simulation.
+2. Lire PARENT.md puis ELEVE.md. Les codes P01 à P40 et E01 à E40 restent stables.
+3. Chercher les mêmes identifiants dans ROUTES.json, WORKFLOWS.json, DATA-MAPPING.json et PERMISSIONS.json. Ce sont des index de travail. Le moteur actuel est dans app.js et attendance.js.
+4. Vérifier P04 et E20 dans CIRCUIT-ABSENCES.md puis attaquer P08, P09 et E06 à E10. Conserver les liens entre les deux profils.
+5. Pour chaque évolution, mettre à jour le code, les tests, les fiches et CHANGELOG.md. Exécuter python build.py puis node tests.cjs dans le répertoire extrait. La reconstruction écrase les deux fiches et les quatre index. Modifier leurs sources dans modules.txt et build.py.
+
+## Conditions de fin
+
+Pour chaque parcours décrire les écrans, boutons, champs, états vides, erreurs, annulations, validations, permissions, visibilité, notifications, historique et critères de test. Contrôler le mobile, le bureau et les cas de changement de dossier. Distinguer les fonctionnalités locales de celles qui requièrent un serveur ou une application native.
+
+## Phrase de reprise
+
+EduMaroc — méthode Parent/Élève. Lis MASTER-BRAIN.md et PROGRESS.md du dernier ZIP. Garde le bleu nuit et le vert. Repars du parcours utilisateur indiqué et remonte jusqu’au métier producteur, avec ses permissions et son test de bout en bout.

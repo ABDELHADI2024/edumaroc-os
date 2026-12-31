@@ -1,0 +1,53 @@
+from pathlib import Path
+import json
+def dump(n,x):Path(n+'.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
+cat={};routes=[];data=[];flows=[];perms=[]
+for role,block in zip(['parent','eleve'],Path('modules.txt').read_text().split('---')):
+ cat[role]=[]
+ lines=['# '+('Parent' if role=='parent' else 'Élève')+' • 40 parcours','Le dossier 0 correspond à Lina, le dossier 1 à Adam. Le numéro est un identifiant de démonstration. Les écrans sont accessibles depuis Plus.']
+ for i,l in enumerate(block.strip().splitlines(),1):
+  slug,name,g,source,fields,action,key=l.split('|')
+  ident=('P' if role=='parent' else 'E')+str(i).zfill(2)
+  route='#/'+role+'/{dossier}/'+slug
+  cat[role].append(dict(slug=slug,name=name,group=g,source=source,fields=fields,action=action,key=key))
+  routes.append(dict(id=ident,role=role,group=g,title=name,route=route,handler=key))
+  data.append(dict(id=ident,producteur=source,donnees=fields,destinataire=role,lecture=key))
+  flows.append(dict(id=ident,entree=route,action=action,service=source,traitement='local ou contenu exemple',validationServeur=False))
+  perms.append(dict(id=ident,profil=role,action=action,portee='Dossier lié et service activé',controleServeur='à réaliser'))
+  detail={
+  'absence':'A01 ouvre le détail. Le parent saisit le motif et le texte puis joint éventuellement un PDF ou une photo. Un dépôt reste modifiable en attente. Vérifier côté élève la lecture seule. La vie scolaire contrôle le dépôt et peut demander un complément, le refuser ou l’accepter.',
+  'homework':'Le parent lit le statut. L’élève marque le travail terminé ou le dépose. La remise rend le travail visible aux deux profils. Une remise de remplacement écrase la précédente dans la démo.',
+  'submit':'Sélectionner un devoir, fournir un texte ou un fichier. Un envoi vide doit échouer. Vérifier la mise à jour des deux accueils.',
+  'pay':'Sélectionner une facture puis saisir un montant positif inférieur ou égal au solde. Un paiement partiel crée un reçu et réduit le solde. Aucune transaction bancaire.',
+  'marks':'Les filtres changent de matière. Les exemples sont supposés publiés. Le futur serveur doit exclure les brouillons et les notes uniquement validées.',
+  'report':'Le bulletin peut être imprimé depuis le navigateur. Les trois matières ont le même poids. La version signée et les archives restent à produire.',
+  'consent':'Vérifier la décision dans Événements côté élève. La réponse parentale reste réversible dans cette démonstration.',
+  'chat':'Choisir le service, écrire un texte non vide, vérifier le fil du profil et du dossier. La livraison au destinataire reste à connecter.',
+  'requests':'Choisir un type, renseigner un motif, vérifier la référence et retirer si besoin. Le traitement du secrétariat reste à créer.',
+  'track':'Les étapes sont fictives. Aucun capteur GPS connecté.',
+  'help':'Le contenu provient de fiches préparées. Aucun modèle IA connecté.',
+  'card':'Carte visuelle sans QR actif ni fonction de contrôle.',
+  'settings':'Le français est la seule langue disponible. Les préférences de taille et de compteur sont locales. Une réinitialisation concerne les deux profils du dossier.',
+  'gallery':'Une seule illustration originale de démonstration. Aucune photo réelle.',
+  'offline':'Les contenus sont embarqués dans le HTML. Le navigateur conserve les références favorites localement.'
+  }.get(key,'Vérifier le résultat visible de l’action puis changer de dossier. La production des données par le service indiqué appartient à une phase ultérieure.')
+  lines.extend(['',f'## {ident} · {name}', '',f'**Chemin** `{route}` · {g}', '',f'- Données affichées ou attendues — {fields}.',f'- Action principale — {action}.',f'- Service à développer en amont — {source}.',f'- Vérification — {detail}'])
+ assert len(cat[role])==len(set(x['slug'] for x in cat[role]))==40
+ Path(role.upper()+'.md').write_text('\n'.join(lines))
+dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)
+Path('EduMaroc-Assiduite.html').write_text(Path('layout').read_text()+'const catalog='+json.dumps(cat,ensure_ascii=False)+';\n'+Path('app.js').read_text().replace('// ATTENDANCE',Path('attendance.js').read_text())+'\n</script></body></html>')
+staff=[
+('ENS01','enseignant','appel','Feuille d’appel','Enseignant','Date, heure, groupe affecté, état et minutes','Brouillon ou transmission','Signalement à contrôler'),
+('ENS02','enseignant','appel','Correction','Enseignant','Séance transmise, élève et motif','Demander une correction','Décision de la vie scolaire'),
+('VS01','surveillance','controle','File de contrôle','Vie scolaire','Période, classe et état','Filtrer et examiner','Dossiers correspondants'),
+('VS02','surveillance','controle/{id}','Décision','Vie scolaire','Signalement, version, justificatifs et réponse','Confirmer, accepter, compléter, refuser ou annuler','Historique et mise à jour famille si visible'),
+('DIR01','direction','bilan','Bilan','Direction','Période, classe et cumuls','Consulter et exporter les cumuls','CSV des événements confirmés sans commentaires ni pièces')]
+for ident,role,slug,title,source,fields,action,result in staff:
+ route='#/'+role+'/{dossier}/'+slug
+ routes.append(dict(id=ident,role=role,group='Assiduité',title=title,route=route,handler='attendance.js'))
+ data.append(dict(id=ident,producteur=source,donnees=fields,destinataire=role,stockage='eduFamilyV2[dossier].school'))
+ flows.append(dict(id=ident,entree=route,action=action,service=source,traitement=result,validationServeur=False))
+ perms.append(dict(id=ident,profil=role,action=action,portee='Classe fictive sélectionnée',controleServeur='à réaliser'))
+for x in flows:
+ if x['id'] in ['P04','E20','E21']:x['traitement']='Cycle local partagé documenté dans CIRCUIT-ABSENCES.md'
+dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)
