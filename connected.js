@@ -1,10 +1,11 @@
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),names={parent:'Parent',eleve:'Élève',enseignant:'Enseignant',direction:'Direction',surveillance:'Vie scolaire'},state={present:'Présent',controle:'À contrôler',attente:'À justifier',depose:'En cours d’examen',refuse:'Refusé',complement:'Complément demandé',accepte:'Justifié',annule:'Annulé'}
+let dirty=false,pending=false,epoch=0
 let token='',data,locked=false,view='accueil',filter='',last=0,session=0
 const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</section>',btn=(t,a,cls='')=>'<button type=button class="'+cls+'" onclick="'+a+'">'+t+'</button>',line=(t,v)=>'<div class="line row"><span>'+t+'</span><b>'+v+'</b></div>',submit=t=>'<button class=primary>'+t+'</button>',go=v=>{view=v;filter='';draw();window.scrollTo(0,0)}
 function notify(t){$('toast').textContent=t;clearTimeout(last);last=setTimeout(()=>$('toast').textContent='',5000)}
 function login(){
 token='';data=null;session++;view='accueil';filter=''
-document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>Mobile V2.1 · Assiduité</small>';$('tabs').innerHTML=''
+document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>Mobile V2.2 · Assiduité</small>';$('tabs').innerHTML=''
 $('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
@@ -13,7 +14,7 @@ if(key)headers.Authorization='Bearer '+key
 let res=await fetch(cfg.url+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store'})
 if(res.status===204)return
 let val=await res.json()
-if(!res.ok){if(res.status==401&&key){login();throw Error('Session terminée. Reconnectez-vous.')}throw Error(path.includes('/token')?'Connexion refusée. Vérifiez les identifiants.':val.code=='P0001'?val.message:'Requête refusée. Actualisez le dossier.')}
+if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session terminée. Reconnectez-vous.')}throw Error(path.includes('/token')?'Connexion refusée. Vérifiez les identifiants.':val.code=='P0001'?val.message:'Requête refusée. Actualisez le dossier.')}
 return val}
 async function run(f){
 if(locked)return
@@ -26,9 +27,10 @@ let s=session,result=await send('/rest/v1/rpc/edu_assiduite',{op,payload})
 if(s!==session)return
 data=result;if(op!='lire'){view='dossiers';filter='';notify('Enregistré dans Supabase')}draw()
 }
-function refresh(){run(()=>sync())}
+function refresh(){run(()=>view=='inscriptions'?admissions():sync())}
 function logout(){let old=token;login();send('/auth/v1/logout?scope=local',{},old).catch(()=>notify('Session locale fermée. Déconnexion distante non confirmée.'))}
 function draw(){
+dirty=false;epoch++
 const {nom,site,role,eleves,lignes}=data
 if(site=='sale'){document.body.style.setProperty('--a','#6551a6');document.body.style.setProperty('--n','#202146')}
 let active=lignes.filter(x=>!['annule','present','controle'].includes(x.etat)),todo=lignes.filter(needsWork)
@@ -40,41 +42,108 @@ if(role=='direction')pages.push(['bilan','Par élève'])
 $('tabs').innerHTML=pages.map(([v,t])=>btn(t,"go('"+v+"')",view==v?'primary':'')).join('')
 let body=''
 if(view=='accueil'){
-body=section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero')+stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.')
+body=section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero')+(['parent','direction'].includes(role)?section('Inscriptions · 2027 / 2028',btn('Préinscriptions','run(()=>admissions())','primary')):'')+stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.')
 }else if(view=='appel')body=roll()
 else if(view=='bilan')body='<h1>Par élève</h1>'+eleves.map(x=>stats(active.filter(y=>y.numero==x.numero),esc(x.nom))).join('')+btn('Imprimer','window.print()')
 else{
 let rows=view=='actions'?todo:lignes
 body='<h1>'+(view=='actions'?'À traiter':'Registre')+'</h1><label>État<select onchange="filter=this.value;draw()"><option value="">Tous</option>'+[...new Set(rows.map(x=>x.etat))].map(s=>'<option value="'+s+'" '+(filter==s?'selected':'')+'>'+state[s]+'</option>').join('')+'</select></label>'+(rows.filter(x=>!filter||x.etat==filter).map(display).join('')||section('Aucun dossier','Aucune ligne dans cette sélection.'))
 }
-$('screen').innerHTML=body+'<p class=note>Synchronisé à '+new Date().toLocaleTimeString('fr-FR')+' · Actualisez pour consulter les nouvelles décisions.</p>'
+$('screen').innerHTML=body+'<p class=note>Synchronisé à '+new Date().toLocaleTimeString('fr-FR')+' · Vérification toutes les 10 s, suspendue pendant la saisie.</p>'
 }
 function stats(a,t='Événements confirmés'){return section(t,line('Absences',a.filter(x=>x.minutes==60).length+' h')+line('Retards',a.filter(x=>x.minutes<60).reduce((n,x)=>n+x.minutes,0)+' min')+line('Justifiés',a.filter(x=>x.etat=='accepte').length))}
-function needsWork(x){return data.role=='parent'?['attente','refuse','complement'].includes(x.etat):data.role=='surveillance'&&['controle','depose'].includes(x.etat)}
+function needsWork(x){return data.role=='parent'?['attente','refuse','complement'].includes(x.etat):data.role=='surveillance'&&(x.demande||['controle','depose'].includes(x.etat))}
 function display(x){
 let ops=[]
 if(data.role=='parent'&&['attente','refuse','complement','depose'].includes(x.etat))ops=[['justifier',x.etat=='depose'?'Modifier ma réponse':'Justifier']]
 if(data.role=='surveillance'){
 if(x.etat=='controle')ops=[['confirmer','Informer la famille']]
 if(x.etat=='depose')ops=[['accepter','Accepter'],['completer','Demander un complément'],['refuser','Refuser']]
+if(x.demande)ops=[['rectifier','Corriger la durée'],['rejeter','Rejeter la demande']]
 if(x.etat!='annule')ops.push(['annuler','Annuler le signalement'])
 }
+if(data.role=='enseignant'&&x.minutes&&x.etat!='annule'&&!x.demande)ops=[['corriger','Demander une correction']]
+let extra=(x.demande?line('Correction demandée',esc(x.demande)):'')+(x.suite?line('Décision',esc(x.suite)):'')+(x.piece?btn('Télécharger le justificatif','downloadProof('+x.id+')'):'')
+let fields=data.role=='parent'?'<label>Justificatif facultatif · PDF, JPG, PNG · 5 Mo<input type=file name=piece accept="application/pdf,image/jpeg,image/png"></label><small>Un nouveau fichier remplace le précédent. Sans fichier, la pièce existante est conservée.</small>':data.role=='surveillance'&&x.demande?'<label>Nouvelle durée si correction · 60 pour une absence<input type=number min=1 max=60 name=minutes></label>':''
 let title=esc(data.eleves.find(y=>y.numero==x.numero)?.nom)
-return '<article><div class=row><b>'+title+'</b><i class="'+(needsWork(x)?'wait':'')+'">'+state[x.etat]+'</i></div><small>'+x.jour.split('-').reverse().join('/')+' · '+x.heure+' h · '+(x.minutes==60?'Absence':x.minutes?x.minutes+' min de retard':'Présence')+' · N° '+x.id+'</small>'+(x.texte?line('Parent',esc(x.texte)):'')+(x.reponse?line('Vie scolaire',esc(x.reponse)):'')+(ops.length?'<form data-id="'+x.id+'" data-v="'+x.version+'"><label>Action<select name=op>'+ops.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><label>Motif ou message<textarea maxlength=700 name=texte placeholder="Sans donnée personnelle">'+(data.role=='parent'?esc(x.texte):'')+'</textarea></label>'+submit('Valider')+'</form>':'')+'</article>'}
+return '<article><div class=row><b>'+title+'</b><i class="'+(needsWork(x)?'wait':'')+'">'+state[x.etat]+'</i></div><small>'+x.jour.split('-').reverse().join('/')+' · '+x.heure+' h · '+(x.minutes==60?'Absence':x.minutes?x.minutes+' min de retard':'Présence')+' · N° '+x.id+'</small>'+(x.texte?line('Parent',esc(x.texte)):'')+(x.reponse?line('Vie scolaire',esc(x.reponse)):'')+extra+(ops.length?'<form data-id="'+x.id+'" data-v="'+x.version+'"><label>Action<select name=op>'+ops.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><label>Motif ou message<textarea maxlength=700 name=texte placeholder="Sans donnée personnelle">'+(data.role=='parent'?esc(x.texte):'')+'</textarea></label>'+fields+submit('Valider')+'</form>':'')+'</article>'}
 function roll(){
 return section('Nouvel appel','<form id=roll><div class=grid><label>Date<input required name=jour type=date min=2026-09-01 max=2027-07-31 value="2027-01-05"></label><label>Heure<select name=heure>'+[10,8,11,14,15].map(h=>'<option value="'+h+'">'+h+' h</option>').join('')+'</select></label></div>'+data.eleves.map(x=>'<label>'+esc(x.nom)+'<select required name="s'+x.numero+'" onchange="this.nextElementSibling.hidden=this.value!=1;this.nextElementSibling.disabled=this.value!=1"><option value="">Choisir</option><option value="0">Présent</option><option value="60">Absent</option><option value="1">Retard</option></select><input hidden disabled required type=number min=1 max=59 placeholder="Minutes" name="m'+x.numero+'"></label>').join('')+'<p>Une seule transmission par séance. Vérifiez les trois lignes.</p>'+submit('Transmettre à la vie scolaire')+'</form>')}
 document.addEventListener('submit',ev=>{
 ev.preventDefault();let f=ev.target,o=Object.fromEntries(new FormData(f))
 run(async()=>{
+if(f.classList.contains('candidate')){
+ const op=o.decision||ev.submitter.value
+ if(f.dataset.id){o.id=+f.dataset.id;o.version=+f.dataset.v}
+ if(op!='brouillon'&&!confirm('Confirmer la transmission ?'))return
+ return admissions(op,o)
+}
 if(f.id=='login'){
 let v=await send('/auth/v1/token?grant_type=password',{email:o.email.trim(),password:o.password},'')
-token=v.access_token;f.reset();await sync();return
+userId=v.user.id;token=v.access_token;f.reset();await sync();return
 }
 if(f.id=='roll'){
 let lignes={};for(let x of data.eleves){let s=o['s'+x.numero];lignes[x.numero]=+(s=='1'?o['m'+x.numero]:s)}
 await sync('appel',{jour:o.jour,heure:+o.heure,lignes});return}
 if(o.op=='annuler'&&!confirm('Annuler ce signalement ?'))return
-await sync(o.op,{id:+f.dataset.id,version:+f.dataset.v,texte:o.texte.trim()})
+let payload={id:+f.dataset.id,version:+f.dataset.v,texte:o.texte.trim(),minutes:o.minutes||null}
+if(o.op=='justifier'&&o.piece?.name){
+ if(!payload.texte)throw Error('Motif obligatoire')
+ let ext={'image/jpeg':'jpg','image/png':'png','application/pdf':'pdf'}[o.piece.type]
+ if(!ext||!o.piece.size||o.piece.size>5242880)throw Error('Choisissez un PDF, JPG ou PNG de 5 Mo maximum.')
+ payload.piece=[userId,payload.id,payload.version,crypto.randomUUID()+'.'+ext].join('/')
+ await proof(payload.piece,o.piece)
+}
+await sync(o.op,payload)
 })
 })
 login()
+
+let userId=''
+async function proof(path,file){
+ const r=await fetch(cfg.url+'/storage/v1/object/'+(file?'':'authenticated/')+'edu-preuves/'+path,{method:file?'POST':'GET',headers:{apikey:cfg.key,Authorization:'Bearer '+token,...(file?{'Content-Type':file.type}:{})},body:file,cache:'no-store'})
+ if(!r.ok)throw Error('Document indisponible. Actualisez puis réessayez.')
+ return r
+}
+function downloadProof(id){run(async()=>{
+ let path=data.lignes.find(x=>x.id==id).piece
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(await (await proof(path)).blob())
+ a.download='Justificatif-'+id+'.'+path.split('.').pop()
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+})}
+document.addEventListener('input',e=>{if(e.target.form)dirty=true})
+async function poll(){
+ if(view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
+ let stamp=epoch,s=session
+ pending=true
+ try{
+ const next=await send('/rest/v1/rpc/edu_assiduite',{op:'lire'})
+ if(stamp!==epoch||session!==s||dirty||locked)return
+ if(JSON.stringify(next)!==JSON.stringify(data)){
+ let changes=next.lignes.filter(x=>!data.lignes.some(y=>y.id===x.id&&y.version===x.version))
+ data=next;draw();notify(changes.length?'Registre mis à jour · '+changes.length+' changement(s)':'Registre mis à jour')
+ }else document.querySelector('.note').textContent='Vérifié à '+new Date().toLocaleTimeString('fr-FR')+' · Vérification toutes les 10 s'
+ }catch(e){if(data)notify('Synchronisation interrompue. Nouvelle tentative dans 10 s.')}
+ finally{pending=false}
+}
+if(typeof setInterval==='function')setInterval(poll,10000)
+
+const admissionStates={brouillon:'Brouillon',envoye:'En examen',complement:'À compléter',admis:'Admis',refuse:'Refusé'}
+function candidateForm(x={}){
+ const edit=data.role=='parent'
+ const field=edit?'<label>Prénom et nom de l’enfant<input required minlength=2 maxlength=100 name=enfant value="'+esc(x.enfant)+'"></label><label>Date de naissance<input type=date required min=2000-01-01 name=naissance value="'+esc(x.naissance)+'"></label><label>Niveau demandé<select required name=niveau><option value="">Choisir</option>'+('CP CE1 CE2 CM1 CM2 6e 1AC 2AC 3AC TC 1BAC 2BAC'.split(' ').map(n=>'<option '+(n==x.niveau?'selected':'')+'>'+n+'</option>').join(''))+'</select></label>':'<label>Décision<select name=decision><option value=complement>Demander un complément</option><option value=admis>Admettre</option><option value=refuse>Refuser</option></select></label><label>Message à la famille<textarea name=motif maxlength=500></textarea></label>'
+ return '<form class=candidate data-id="'+(x.id||'')+'" data-v="'+(x.version||'')+'">'+field+(edit?'<button value=brouillon>Enregistrer le brouillon</button> <button value=envoye class=primary>Envoyer la demande</button>':submit('Valider la décision'))+'</form>'
+}
+async function admissions(op='lire',payload={}){
+ const stamp=session,rows=await send('/rest/v1/rpc/edu_candidature',{op,payload})
+ if(stamp!=session)return
+ view='inscriptions';dirty=false;epoch++
+ const parent=data.role=='parent'
+ $('screen').innerHTML='<h1>Préinscriptions</h1>'+section('Rentrée 2027 / 2028','<small>VERSION PILOTE · DONNÉES FICTIVES</small><p>'+esc(data.nom)+' · '+(parent?'Un dossier par enfant. Un brouillon reste privé jusqu’à son envoi.':'Seuls les dossiers transmis à votre établissement sont visibles.')+'</p>Une admission ne vaut pas inscription définitive.','hero')+
+ (parent?section('Nouvelle demande','<details '+(!rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+candidateForm()+'</details>'):'')+
+ '<h2>'+ (parent?'Mes dossiers':'Candidatures reçues')+'</h2>'+ (rows.map(x=>'<article><div class=row><b>'+esc(x.enfant)+'</b><i>'+admissionStates[x.etat]+'</i></div><small>Réf. INS-'+x.id+' · '+esc(x.niveau)+' · '+x.naissance.split('-').reverse().join('/')+'</small>'+(x.motif?line(x.etat=='envoye'?'Demande précédente':'Direction',esc(x.motif)):'')+((parent?['brouillon','complement'].includes(x.etat):x.etat=='envoye')?candidateForm(x):'')+'</article>').join('')||section('Aucun dossier','Les demandes apparaîtront ici.'))
+ $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Préinscriptions','refresh()','primary')
+ window.scrollTo(0,0)
+ if(op!='lire')notify('Dossier enregistré')
+}

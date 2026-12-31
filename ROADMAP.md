@@ -1,14 +1,31 @@
-# Ordre proposé
+# Parcours validé · EduMaroc OS
 
-| Ordre | Parcours | Responsable à intégrer | Vérification principale |
-|---|---|---|---|
-| 1 · réalisé en simulation | P04, E20, E21 | Enseignant et vie scolaire | Appel, dépôt, décision et notification |
-| 2 | P08, P09, E06 à E10 | Enseignant | Publier, rendre, corriger et restituer |
-| 3 | P05 à P07, E14 à E18 | Enseignant puis direction | Une note validée reste cachée tant qu’elle n’est pas publiée |
-| 4 | P14 à P18 | Caisse et comptabilité | Facture, règlement, reçu et annulation contrôlée |
-| 5 | P19 à P28, E23 à E25, E32 à E33 | Administration | Message, demande, responsable, délai, réponse |
-| 6 | Transport, restauration, activités, santé | Services scolaires | Vérifier l’abonnement et les autorisations individuelles |
-| 7 | Liaison au portail existant | Direction, responsables, SaaS | Identité et séparation par établissement |
-| 8 | Déploiement | Équipe technique | API, stockage, tests multi-utilisateurs et mobiles |
+V1 et V2 restent les prototypes de référence Parent et Élève. V2.1 relie l’assiduité à Supabase. V2.2 ajoute la synchronisation, les pièces privées et les corrections.
 
-Dès les premiers essais avec des données réelles, authentification et contrôles serveur doivent être opérationnels. Les étapes locales utilisent exclusivement des données de démonstration.
+## V3 · Inscriptions en priorité
+
+1. Parent sur mobile. Choisir le campus, l’année et le niveau ouverts, commencer un brouillon par enfant, réutiliser les informations familiales et reprendre sans créer de doublon.
+2. Renseigner le dossier, les responsables légaux, la fiche complémentaire et les documents requis. Présenter les pièces manquantes avant envoi. Remettre un numéro de suivi.
+3. Agent et secrétariat. Vérifier, demander un complément ciblé, gérer un test ou un entretien si activé, conserver les versions.
+4. Direction. Décider avec motif, liste d’attente et capacité par niveau. Une admission acceptée ne crée pas encore une inscription définitive.
+5. Comptabilité. Si exigé par l’école, vérifier le règlement ou une dérogation avant validation.
+6. Responsable. Finaliser une seule inscription par élève et année. Rattacher famille, classe et comptes, notifier le parent et préparer réinscription ou transfert.
+
+Chaque établissement configure ses étapes, champs, pièces et validations. Le super admin gère les abonnements, modules et responsables initiaux. Les responsables locaux délèguent les droits. Tester école indépendante, groupe et campus distincts, fratrie, refus, doublon et reprise Excel avec aperçu avant import. Valider les modèles Massar sur fichiers représentatifs avant toute promesse de compatibilité.
+
+## Suite
+
+- V4 · Dossiers élèves et familles
+- V5 · Classes, matières, salles et emplois du temps
+- V6 · Devoirs et corrections
+- V7 · Notes, examens et bulletins
+- V8 · Facturation et comptabilité
+- V9 · Communication
+- V10 · Transport, cantine, garderie et activités
+- V11 · Personnel
+- V12 · Paramétrage et délégation avancée
+- V13 · Super admin et abonnements
+- V14 · Applications iOS et Android
+- V15 · Validation générale et production
+
+Les contrôles d’accès et le cloisonnement accompagnent chaque version.

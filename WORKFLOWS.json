@@ -678,5 +678,13 @@
     "service": "Direction",
     "traitement": "CSV des événements confirmés sans commentaires ni pièces",
     "validationServeur": false
+  },
+  {
+    "id": "INS01",
+    "entree": "Accueil → Préinscriptions",
+    "action": "Brouillon privé, envoi, complément, nouvelle soumission, admission ou refus",
+    "service": "Direction du site",
+    "traitement": "Pilote Supabase edu_candidature, année 2027/2028",
+    "validationServeur": true
   }
 ]
