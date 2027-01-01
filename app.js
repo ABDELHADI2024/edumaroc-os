@@ -89,7 +89,12 @@ if(key=='subjects')return card(t,'<p>'+teachers[i]+'</p>'+link('lessons',topics[
 return card(t+' · '+topics[i],'<p>'+texts[i]+'</p><div class=flex>'+btn(d.star[i]?'★ Retirer':'☆ Enregistrer','star('+i+')')+btn('Télécharger','download(topics['+i+']+".txt",texts['+i+'])'.replaceAll('"',"'"))+'</div>')})||card('Aucun support enregistré',link('lessons','Choisir un cours'))
 }
 function checkAnswer(v){d.answers[key]=v;save(v?'Bonne réponse !':'Regarde la correction.')}
+function transfers(){
+ d.transfers ||= [];
+ return card('Demande de transfert scolaire','<p>Ce parcours permet au responsable légal de préparer une demande et de suivre son état. La validation par les établissements sera réalisée dans le circuit sécurisé V4.6.</p>'+form('transfer',field('Établissement de destination',select('destination',['École Al Manar','École Riad','Autre établissement']))+field('Motif',select('reason',['Déménagement','Changement de situation familiale','Choix pédagogique','Autre']))+field('Date souhaitée','<input type=date name=day min=2027-01-01 required>')+area('Précisions (facultatif)'),'Préparer la demande') )+card('Suivi des demandes',d.transfers.length?d.transfers.map(x=>'<article><div class=row><b>'+e(x.reference)+'</b>'+pill(x.status,true)+'</div><p>'+e(x.destination)+' · '+e(x.reason)+'</p><small>Créée le '+e(x.createdAt)+' · Date souhaitée '+e(x.day)+'</small><p>'+e(x.note||'Aucune précision')+'</p><small>Démo locale : aucune demande n’est envoyée à l’école.</small></article>').join(''):empty('Aucune demande de transfert.'))
+}
 function view(){
+if(key=='transfers')return transfers()
 if(['marks','average','report','progress'].includes(key))return results()
 if(['invoices','pay','receipts','due','aid'].includes(key))return finance()
 if(requestTypes.includes(key))return requests()
@@ -136,6 +141,7 @@ async function fileData(f){if(!f?.size)return null;if(f.size>300000||!['image/jp
 async function handle(kind,o){
 let j=+sub||0,now=new Date().toLocaleString('fr-FR'),old=location.hash,txt=o.text?.trim()
 if(o.text!==undefined&&!txt&&kind!='sendWork')throw Error('Merci de compléter le texte.')
+if(kind=='transfer'&&P){d.transfers ||= [];if(!o.day)throw Error('Choisissez une date souhaitée.');d.transfers.unshift({reference:'TR-'+String(Date.now()).slice(-6),destination:['École Al Manar','École Riad','Autre établissement'][o.destination],reason:['Déménagement','Changement de situation familiale','Choix pédagogique','Autre'][o.reason],day:o.day,note:txt||'',createdAt:now,status:'Préparation locale'});save('Demande préparée localement','transfers','parent');return}
 if(kind=='roll')return recordCall(o)
 if(kind=='correct')return correction(o)
 if(kind=='decision')return decide(o)
