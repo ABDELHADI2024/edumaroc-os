@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V15 · Validation générale et préparation de production (mode série)
+
+Branche opencode/v15-production issue de opencode/v14-mobile. Aucune migration SQL. Cartographie, matrice des droits effectifs, dossier de décision, recette finale. Verdict : BLOQUÉ pour la production sans preuves SQL et recette navigateur. V4.3 reporté sans date.
+
 ## 1er janvier 2027 · V14 · Applications iOS et Android (mode série)
 
 Branche opencode/v14-mobile issue de opencode/v13-superadmin. Aucune migration SQL. PWA : manifest.json, service-worker.js, intégration dans EduMaroc-Connecte.html (manifest + enregistrement service worker). Choix d'intégration documenté : PWA, application installée, binaire de test, publication réelle distincts. Recette RECETTE-V14.md, reprise docs/livraisons/V14/REPRISE.md. Tests locaux RÉUSSI ; tests navigateur mobile et appareils physiques NON TESTÉS.

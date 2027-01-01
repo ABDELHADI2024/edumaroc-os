@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V15 · Validation générale et production
+
+Cartographie, matrice des droits effectifs, dossier de décision, recette finale. Aucun déploiement. Verdict BLOQUÉ.
+
 ## 1er janvier 2027 · V14 · Applications iOS et Android
 
 PWA : manifest.json, service-worker.js, intégration dans EduMaroc-Connecte.html. Choix d'intégration documenté. Aucun certificat ni publication.

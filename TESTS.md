@@ -1,3 +1,7 @@
+## V15 · Validation générale et production · Contrôles
+
+python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs : **RÉUSSI** (toutes les versions V4.8 à V14). Tests SQL et navigateur : **NON TESTÉ**. Voir RECETTE-V15.md et docs/livraisons/V15/REPRISE.md.
+
 ## V14 · Applications iOS et Android · Contrôles
 
 python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs : **RÉUSSI**. Tests navigateur mobile et appareils physiques : **NON TESTÉ**. Voir RECETTE-V14.md et docs/livraisons/V14/REPRISE.md.

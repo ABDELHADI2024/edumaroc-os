@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V15 · Validation générale et production (mode série)
+
+Voir RECETTE-V15.md et docs/livraisons/V15/REPRISE.md. Branche opencode/v15-production issue de opencode/v14-mobile. Dossier de décision : BLOQUÉ. Aucune version suivante (V15 est la dernière).
+
 ## 1er janvier 2027 · V14 · Applications iOS et Android (mode série)
 
 Voir RECETTE-V14.md et docs/livraisons/V14/REPRISE.md. Branche opencode/v14-mobile issue de opencode/v13-superadmin. PWA manifest + service worker intégrés. Tests locaux RÉUSSI ; tests mobile et appareils physiques NON TESTÉS. Suite : V15 validation générale et production.

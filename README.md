@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V15 · Validation générale et préparation de production (mode série)
+
+Voir RECETTE-V15.md et docs/livraisons/V15/REPRISE.md. Branche opencode/v15-production issue de opencode/v14-mobile. Rejouer python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs.
+
 ## 1er janvier 2027 · V14 · Applications iOS et Android (mode série)
 
 Voir RECETTE-V14.md et docs/livraisons/V14/REPRISE.md. Branche opencode/v14-mobile issue de opencode/v13-superadmin. Rejouer python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs. Aucun secret dans le dépôt.
