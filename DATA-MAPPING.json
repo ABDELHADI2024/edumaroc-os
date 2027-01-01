@@ -733,6 +733,27 @@
     "lecture": "edu_dossiers"
   },
   {
+    "id": "DIR53",
+    "producteur": "Direction",
+    "donnees": "Séances, conflits et publications versionnées",
+    "destinataire": "direction",
+    "lecture": "edu_planning"
+  },
+  {
+    "id": "P53",
+    "producteur": "Direction",
+    "donnees": "Séances publiées de l’enfant lié",
+    "destinataire": "parent",
+    "lecture": "edu_planning"
+  },
+  {
+    "id": "E53",
+    "producteur": "Direction",
+    "donnees": "Séances publiées de sa classe",
+    "destinataire": "eleve",
+    "lecture": "edu_planning"
+  },
+  {
     "id": "DIR52",
     "producteur": "Direction",
     "donnees": "Année, site, niveau, classe, matière, enseignant et volume horaire",

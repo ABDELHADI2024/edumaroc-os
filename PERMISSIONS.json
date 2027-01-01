@@ -733,6 +733,27 @@
     "controleServeur": "edu_dossiers"
   },
   {
+    "id": "DIR53",
+    "profil": "direction",
+    "action": "Planning",
+    "portee": "Direction du site · conflits bloquants",
+    "controleServeur": "edu_planning"
+  },
+  {
+    "id": "P53",
+    "profil": "parent",
+    "action": "Emploi du temps publié",
+    "portee": "Enfant lié, mandat scolarité actif",
+    "controleServeur": "edu_planning"
+  },
+  {
+    "id": "E53",
+    "profil": "eleve",
+    "action": "Mon emploi du temps publié",
+    "portee": "Séances publiées de sa classe uniquement",
+    "controleServeur": "edu_planning"
+  },
+  {
     "id": "DIR52",
     "profil": "direction",
     "action": "Affectations",

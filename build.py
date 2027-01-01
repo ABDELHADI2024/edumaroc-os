@@ -78,6 +78,18 @@ for ident,role,mode,title in [('P24','parent','docs','Documents de mes enfants')
   if original is None:collection.append(dict(id=ident,**entry))
   else:original['connecte']=entry
 for ident,collection,entry in [
+ ('DIR53',routes,dict(role='direction',group='Organisation',title='Planning',route='Accueil → Planning',handler='organisation51.js')),
+ ('DIR53',data,dict(producteur='Direction',donnees='Séances, conflits et publications versionnées',destinataire='direction',lecture='edu_planning')),
+ ('DIR53',perms,dict(profil='direction',action='Planning',portee='Direction du site · conflits bloquants',controleServeur='edu_planning')),
+ ('DIR53',flows,dict(entree='Accueil → Planning',action='Planning',traitement='Séances, conflits et publications versionnées',service='edu_planning',validationServeur=True)),
+ ('P53',routes,dict(role='parent',group='Scolarité',title='Emploi du temps publié',route='Accueil → Emploi du temps publié',handler='organisation51.js')),
+ ('P53',data,dict(producteur='Direction',donnees='Séances publiées de l’enfant lié',destinataire='parent',lecture='edu_planning')),
+ ('P53',perms,dict(profil='parent',action='Emploi du temps publié',portee='Enfant lié, mandat scolarité actif',controleServeur='edu_planning')),
+ ('P53',flows,dict(entree='Accueil → Emploi du temps publié',action='Emploi du temps publié',traitement='Séances publiées de l’enfant lié',service='edu_planning',validationServeur=True)),
+ ('E53',routes,dict(role='eleve',group='Planning',title='Mon emploi du temps publié',route='Accueil → Mon emploi du temps publié',handler='organisation51.js')),
+ ('E53',data,dict(producteur='Direction',donnees='Séances publiées de sa classe',destinataire='eleve',lecture='edu_planning')),
+ ('E53',perms,dict(profil='eleve',action='Mon emploi du temps publié',portee='Séances publiées de sa classe uniquement',controleServeur='edu_planning')),
+ ('E53',flows,dict(entree='Accueil → Mon emploi du temps publié',action='Mon emploi du temps publié',traitement='Séances publiées de sa classe',service='edu_planning',validationServeur=True)),
  ('DIR52',routes,dict(role='direction',group='Organisation',title='Affectations',route='Accueil → Affectations',handler='organisation51.js')),
  ('DIR52',data,dict(producteur='Direction',donnees='Année, site, niveau, classe, matière, enseignant et volume horaire',destinataire='direction',lecture='edu_affectations')),
  ('DIR52',perms,dict(profil='direction',action='Affectations',portee='Direction du site · référentiels et classe vérifiés',controleServeur='edu_affectations')),

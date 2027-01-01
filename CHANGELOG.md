@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V5.3–V5.5 · Planning, conflits et publication (mode série)
+
+Branche opencode/v5-3-planning issue de opencode/v5-2-affectations. Migration 202701010018_planning_v53.sql écrite non appliquée, fonction public.edu_planning, moteur de conflits bloquants, publication versionnée, routes DIR53/P53/E53. Recette RECETTE-V53.md et reprise docs/livraisons/V5.3/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.
+
 ## 1er janvier 2027 · V5.2 · Affectations
 
 Table edu_org51.affectations, fonction public.edu_affectations bornée à la direction du site, contrôle de classe/année/niveau/matière/enseignant/salles, modification avec vérification de version, archivage journalisé, écran Direction DIR52 et catalogue. Migration écrite non appliquée.

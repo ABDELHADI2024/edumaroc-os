@@ -817,6 +817,30 @@
     "validationServeur": true
   },
   {
+    "id": "DIR53",
+    "entree": "Accueil → Planning",
+    "action": "Planning",
+    "traitement": "Séances, conflits et publications versionnées",
+    "service": "edu_planning",
+    "validationServeur": true
+  },
+  {
+    "id": "P53",
+    "entree": "Accueil → Emploi du temps publié",
+    "action": "Emploi du temps publié",
+    "traitement": "Séances publiées de l’enfant lié",
+    "service": "edu_planning",
+    "validationServeur": true
+  },
+  {
+    "id": "E53",
+    "entree": "Accueil → Mon emploi du temps publié",
+    "action": "Mon emploi du temps publié",
+    "traitement": "Séances publiées de sa classe",
+    "service": "edu_planning",
+    "validationServeur": true
+  },
+  {
     "id": "DIR52",
     "entree": "Accueil → Affectations",
     "action": "Affectations",

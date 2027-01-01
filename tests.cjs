@@ -117,3 +117,14 @@ for(const t of ['edu_org51.affectations','public.edu_affectations','edu_demo.cla
 }
 for(const fn of ['page52','draw52'])assert(org51.includes('function '+fn),'fonction '+fn+' absente de organisation51.js')
 console.log('V5.2 · affectations et catalogue OK')
+
+// --- V5.3–V5.5 · planning, conflits, publication ---
+for(const id of ['DIR53','P53','E53'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
+}
+const sql53=fs.readFileSync('supabase/migrations/202701010018_planning_v53.sql','utf8')
+for(const t of ['edu_interne51.conflits53','public.edu_planning','edu_org51.seance_exceptions','edu_org51.publications']){
+  assert(sql53.includes(t),'référence '+t+' absente de la migration planning')
+}
+for(const fn of ['page53','draw53'])assert(org51.includes('function '+fn),'fonction '+fn+' absente de organisation51.js')
+console.log('V5.3–V5.5 · planning, conflits et publication OK')

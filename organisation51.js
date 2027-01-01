@@ -50,8 +50,39 @@ function draw51(r){
 const date51=v=>String(v??'').slice(0,10).split('-').reverse().join('/')
 function nav51(){
  let pages=[['accueil','Accueil'],['dossiers','Registre']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['bilan','Par élève'])
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['bilan','Par élève'])
  return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+function page53(op='lire',o={}){
+ const s=session
+ return run(async()=>{
+  const r=await send('/rest/v1/rpc/edu_planning',{op,payload:o})
+  if(s!==session)return
+  if(r.conflits&&r.conflits.length){notify('Conflits : '+r.conflits[0]);draw53(r);return}
+  view='planning';draw53(r)
+ })
+}
+function draw53(r){
+ $('tabs').innerHTML=nav51()
+ const admin=data.role==='direction'
+ const jours=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche']
+ let h='<h1>Planning · '+esc(r.site||'')+'</h1>'
+ if(r.conflits&&r.conflits.length)h+=section('Conflits bloquants',r.conflits.map(c=>'<p>'+esc(c)+'</p>').join(''))
+ h+=section('Séances · '+(r.seances||[]).length,(r.seances||[]).map(x=>'<article>'+
+  line(jours[x.jour_semaine]+' '+x.debut+'–'+x.fin+' · '+x.semaine,x.matiere_code)+
+  line('État',x.etat)+' <small>'+esc(x.salle_code||'Salle non fixée')+'</small>'+
+  (admin?formOrg51(hidden421('ref',x.id)+hidden421('version',x.version)+motif51,
+   action31('Publier','publier',false)+action31('Annuler','annuler',false)):'')+'</article>').join('')||'<p>Aucune séance.</p>')
+ if(admin)h+=section('Nouvelle séance',formOrg51(
+  '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee value="2026/2027"></label>'+
+  '<label>Classe<select required name=classe>'+(r.classes||[]).map(c=>'<option value="'+c.id+'">'+esc(c.nom)+'</option>').join('')+'</select></label>'+
+  '<label>Matière<input required name=matiere_code></label><label>Enseignant<input required name=enseignant></label>'+
+  '<label>Salle<input name=salle_code></label><label>Jour<select required name=jour>'+jours.map((j,i)=>i?'<option value="'+i+'">'+j+'</option>':'').join('')+'</select></label>'+
+  '<label>Début<input required type=time name=debut value="08:00"></label><label>Fin<input required type=time name=fin value="09:00"></label>'+
+  '<label>Semaine<select name=semaine><option>T</option><option>A</option><option>B</option></select></label>'+
+  '<label>Type<select name=type><option>cours</option><option>soutien</option><option>examen</option><option>remplacement</option><option>distance</option></select></label>'+
+  motif51,action31('Contrôler et créer','creer')))
+ $('screen').innerHTML=h
 }
 function page52(op='lire',o={}){
  const s=session

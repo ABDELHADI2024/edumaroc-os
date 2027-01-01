@@ -847,6 +847,30 @@
     "mode": "audit"
   },
   {
+    "id": "DIR53",
+    "role": "direction",
+    "group": "Organisation",
+    "title": "Planning",
+    "route": "Accueil → Planning",
+    "handler": "organisation51.js"
+  },
+  {
+    "id": "P53",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Emploi du temps publié",
+    "route": "Accueil → Emploi du temps publié",
+    "handler": "organisation51.js"
+  },
+  {
+    "id": "E53",
+    "role": "eleve",
+    "group": "Planning",
+    "title": "Mon emploi du temps publié",
+    "route": "Accueil → Mon emploi du temps publié",
+    "handler": "organisation51.js"
+  },
+  {
     "id": "DIR52",
     "role": "direction",
     "group": "Organisation",
