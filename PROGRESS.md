@@ -33,10 +33,7 @@ P08 et P09 vers E06 à E10. Relier publication du devoir par l’enseignant, rem
 
 ## V4.7 · Doublons et fusion des dossiers
 
-- Interface web autonome : V4.7-doublons.html.
-- Design et UI strictement alignés sur V4.5-documents.html (palette navy/green, panneaux, tableaux, pills, boutons).
-- Simulation locale avec données fictives de dossiers élèves.
-- Détection de doublons par similarité de nom + date de naissance + établissement (score).
-- Comparaison côte à côte et fusion contrôlée (marquage du dossier fusionné).
-- Compteurs en temps réel (dossiers actifs, doublons potentiels, fusions réalisées).
-- Prochaine étape possible : brancher sur les vraies tables Supabase et journaliser les fusions.
+- Cadrage fonctionnel et checklist qualité : V4.7-DOUBLONS.md.
+- Maquette UI locale uniquement : V4.7-doublons.html (simulation, données hardcodées, aucune auth ni persistance serveur).
+- Non considéré comme terminé : la checklist qualité (pages, routage, permissions, historique, états, tests, etc.) n’est pas couverte.
+- Prochaine étape : valider le modèle de données et les règles avant toute migration SQL.
