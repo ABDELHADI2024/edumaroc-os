@@ -1,6 +1,6 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 const elements={},document={getElementById:id=>elements[id]??={},addEventListener(){},body:{removeAttribute(){},style:{setProperty(){}}}}
-const ctx=vm.createContext({document,window:{scrollTo(){}},assert})
+const ctx=vm.createContext({TextEncoder,TextDecoder,document,window:{scrollTo(){}},assert})
 const source=fs.readFileSync('EduMaroc-Connecte.html','utf8').split('<script>')[1].split('</script>')[0]
 vm.runInContext(source,ctx)
 assert.match(elements.screen.innerHTML,/Se connecter/)

@@ -4,9 +4,9 @@ let token='',data,locked=false,view='accueil',filter='',last=0,session=0
 const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</section>',btn=(t,a,cls='')=>'<button type=button class="'+cls+'" onclick="'+a+'">'+t+'</button>',line=(t,v)=>'<div class="line row"><span>'+t+'</span><b>'+v+'</b></div>',submit=t=>'<button class=primary>'+t+'</button>',go=v=>{view=v;filter='';draw();window.scrollTo(0,0)}
 function notify(t){$('toast').textContent=t;clearTimeout(last);last=setTimeout(()=>$('toast').textContent='',5000)}
 function login(){
-token='';data=null;session++;view='accueil';filter=''
-document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>Mobile V2.2 · Assiduité</small>';$('tabs').innerHTML=''
-$('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
+token='';data=null;session++;resetIns();view='accueil';filter=''
+document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V3.1 · Espace scolaire</small>';$('tabs').innerHTML=''
+$('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
 let headers={'Content-Type':'application/json',apikey:cfg.key}
@@ -42,7 +42,7 @@ if(role=='direction')pages.push(['bilan','Par élève'])
 $('tabs').innerHTML=pages.map(([v,t])=>btn(t,"go('"+v+"')",view==v?'primary':'')).join('')
 let body=''
 if(view=='accueil'){
-body=section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero')+(['parent','direction'].includes(role)?section('Inscriptions · 2027 / 2028',btn('Préinscriptions','run(()=>admissions())','primary')):'')+stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.')
+body=section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero')+(role!='eleve'?section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')):'')+stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.')
 }else if(view=='appel')body=roll()
 else if(view=='bilan')body='<h1>Par élève</h1>'+eleves.map(x=>stats(active.filter(y=>y.numero==x.numero),esc(x.nom))).join('')+btn('Imprimer','window.print()')
 else{
@@ -72,12 +72,7 @@ return section('Nouvel appel','<form id=roll><div class=grid><label>Date<input r
 document.addEventListener('submit',ev=>{
 ev.preventDefault();let f=ev.target,o=Object.fromEntries(new FormData(f))
 run(async()=>{
-if(f.classList.contains('candidate')){
- const op=o.decision||ev.submitter.value
- if(f.dataset.id){o.id=+f.dataset.id;o.version=+f.dataset.v}
- if(op!='brouillon'&&!confirm('Confirmer la transmission ?'))return
- return admissions(op,o)
-}
+if(f.classList.contains('ins'))return submitIns(f,o,ev.submitter?.value)
 if(f.id=='login'){
 let v=await send('/auth/v1/token?grant_type=password',{email:o.email.trim(),password:o.password},'')
 userId=v.user.id;token=v.access_token;f.reset();await sync();return
@@ -97,7 +92,6 @@ if(o.op=='justifier'&&o.piece?.name){
 await sync(o.op,payload)
 })
 })
-login()
 
 let userId=''
 async function proof(path,file){
@@ -129,21 +123,3 @@ async function poll(){
 }
 if(typeof setInterval==='function')setInterval(poll,10000)
 
-const admissionStates={brouillon:'Brouillon',envoye:'En examen',complement:'À compléter',admis:'Admis',refuse:'Refusé'}
-function candidateForm(x={}){
- const edit=data.role=='parent'
- const field=edit?'<label>Prénom et nom de l’enfant<input required minlength=2 maxlength=100 name=enfant value="'+esc(x.enfant)+'"></label><label>Date de naissance<input type=date required min=2000-01-01 name=naissance value="'+esc(x.naissance)+'"></label><label>Niveau demandé<select required name=niveau><option value="">Choisir</option>'+('CP CE1 CE2 CM1 CM2 6e 1AC 2AC 3AC TC 1BAC 2BAC'.split(' ').map(n=>'<option '+(n==x.niveau?'selected':'')+'>'+n+'</option>').join(''))+'</select></label>':'<label>Décision<select name=decision><option value=complement>Demander un complément</option><option value=admis>Admettre</option><option value=refuse>Refuser</option></select></label><label>Message à la famille<textarea name=motif maxlength=500></textarea></label>'
- return '<form class=candidate data-id="'+(x.id||'')+'" data-v="'+(x.version||'')+'">'+field+(edit?'<button value=brouillon>Enregistrer le brouillon</button> <button value=envoye class=primary>Envoyer la demande</button>':submit('Valider la décision'))+'</form>'
-}
-async function admissions(op='lire',payload={}){
- const stamp=session,rows=await send('/rest/v1/rpc/edu_candidature',{op,payload})
- if(stamp!=session)return
- view='inscriptions';dirty=false;epoch++
- const parent=data.role=='parent'
- $('screen').innerHTML='<h1>Préinscriptions</h1>'+section('Rentrée 2027 / 2028','<small>VERSION PILOTE · DONNÉES FICTIVES</small><p>'+esc(data.nom)+' · '+(parent?'Un dossier par enfant. Un brouillon reste privé jusqu’à son envoi.':'Seuls les dossiers transmis à votre établissement sont visibles.')+'</p>Une admission ne vaut pas inscription définitive.','hero')+
- (parent?section('Nouvelle demande','<details '+(!rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+candidateForm()+'</details>'):'')+
- '<h2>'+ (parent?'Mes dossiers':'Candidatures reçues')+'</h2>'+ (rows.map(x=>'<article><div class=row><b>'+esc(x.enfant)+'</b><i>'+admissionStates[x.etat]+'</i></div><small>Réf. INS-'+x.id+' · '+esc(x.niveau)+' · '+x.naissance.split('-').reverse().join('/')+'</small>'+(x.motif?line(x.etat=='envoye'?'Demande précédente':'Direction',esc(x.motif)):'')+((parent?['brouillon','complement'].includes(x.etat):x.etat=='envoye')?candidateForm(x):'')+'</article>').join('')||section('Aucun dossier','Les demandes apparaîtront ici.'))
- $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Préinscriptions','refresh()','primary')
- window.scrollTo(0,0)
- if(op!='lire')notify('Dossier enregistré')
-}
