@@ -25,5 +25,8 @@ P08 et P09 vers E06 à E10. Relier publication du devoir par l’enseignant, rem
 - Spécification initiale publiée dans `V4.6-TRANSFERTS.md`.
 - Module de règles métier pures ajouté dans `transferts46.js` ; tests unitaires dédiés ajoutés et intégrés à la recette CI.
 - Tests unitaires locaux du module : OK.
-- Non réalisé à ce stade : interfaces intégrées, migration/RPC Supabase, policies RLS, authentification et recette multi-établissements. Le module JS ne constitue pas une sécurité serveur.
+- Première interface V4.6 ajoutée au catalogue Parent > Services, avec formulaire de préparation et suivi local, en reprenant les composants, couleurs, cartes et navigation du design system existant.
+- La génération HTML (`build.py`) et les tests de parcours ont été étendus pour inclure la nouvelle route.
+- Cette interface reste une démonstration locale : elle ne transmet pas la demande à l'établissement et ne constitue pas un transfert réel.
+- Non réalisé à ce stade : interface de traitement direction/établissement, migration/RPC Supabase, policies RLS, authentification et recette multi-établissements. Le module JS ne constitue pas une sécurité serveur.
 - Aucun changement appliqué à Supabase DEV.
