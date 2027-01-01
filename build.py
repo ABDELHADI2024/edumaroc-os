@@ -4,7 +4,7 @@ def dump(n,x):Path(n+'.json').write_text(json.dumps(x,ensure_ascii=False,indent=
 cat={};routes=[];data=[];flows=[];perms=[]
 for role,block in zip(['parent','eleve'],Path('modules.txt').read_text().split('---')):
  cat[role]=[]
- lines=['# '+('Parent' if role=='parent' else 'Élève')+' • 40 parcours','Le dossier 0 correspond à Lina, le dossier 1 à Adam. Le numéro est un identifiant de démonstration. Les écrans sont accessibles depuis Plus.']
+ lines=['# '+('Parent' if role=='parent' else 'Élève')+' • '+str(41 if role=='parent' else 40)+' parcours','Le dossier 0 correspond à Lina, le dossier 1 à Adam. Le numéro est un identifiant de démonstration. Les écrans sont accessibles depuis Plus.']
  for i,l in enumerate(block.strip().splitlines(),1):
   slug,name,g,source,fields,action,key=l.split('|')
   ident=('P' if role=='parent' else 'E')+str(i).zfill(2)
@@ -32,7 +32,7 @@ for role,block in zip(['parent','eleve'],Path('modules.txt').read_text().split('
   'offline':'Les contenus sont embarqués dans le HTML. Le navigateur conserve les références favorites localement.'
   }.get(key,'Vérifier le résultat visible de l’action puis changer de dossier. La production des données par le service indiqué appartient à une phase ultérieure.')
   lines.extend(['',f'## {ident} · {name}', '',f'**Chemin** `{route}` · {g}', '',f'- Données affichées ou attendues — {fields}.',f'- Action principale — {action}.',f'- Service à développer en amont — {source}.',f'- Vérification — {detail}'])
- assert len(cat[role])==len(set(x['slug'] for x in cat[role]))==40
+ assert len(cat[role])==len(set(x['slug'] for x in cat[role]))==(41 if role=='parent' else 40)
  Path(role.upper()+'.md').write_text('\n'.join(lines))
 dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)
 Path('EduMaroc-Assiduite.html').write_text(Path('layout').read_text()+'const catalog='+json.dumps(cat,ensure_ascii=False)+';\n'+Path('app.js').read_text().replace('// ATTENDANCE',Path('attendance.js').read_text())+'\n</script></body></html>')

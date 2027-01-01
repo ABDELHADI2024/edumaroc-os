@@ -38,6 +38,7 @@ sondages|Sondages|Messages|Direction|Question et choix|Répondre|poll
 contacts|Contacts utiles|Messages|Administration|Service et disponibilité|Contacter un service|contacts
 famille|Profil familial|Compte|Administration|Responsable, téléphone et courriel|Modifier les coordonnées|family
 parametres|Paramètres|Compte|Utilisateur|Préférences d’affichage et alertes|Configurer|settings
+transferts|Transferts scolaires|Services|Administration|Élève, établissement d’origine, destination, motif et état de la demande|Suivre une demande|transfers
 ---
 profil|Mon profil|Compte|Administration|Identité, classe, année et matricule|Consulter la fiche|profile
 carte|Carte scolaire|Compte|Administration|Matricule, établissement et validité|Afficher la carte de démonstration|card
