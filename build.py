@@ -4,7 +4,7 @@ def dump(n,x):Path(n+'.json').write_text(json.dumps(x,ensure_ascii=False,indent=
 cat={};routes=[];data=[];flows=[];perms=[]
 for role,block in zip(['parent','eleve'],Path('modules.txt').read_text().split('---')):
  cat[role]=[]
- lines=['# '+('Parent' if role=='parent' else 'Élève')+' • 40 parcours','Le dossier 0 correspond à Lina, le dossier 1 à Adam. Le numéro est un identifiant de démonstration. Les écrans sont accessibles depuis Plus.']
+ lines=['# '+('Parent' if role=='parent' else 'Élève')+' • '+str(41 if role=='parent' else 40)+' parcours','Le dossier 0 correspond à Lina, le dossier 1 à Adam. Le numéro est un identifiant de démonstration. Les écrans sont accessibles depuis Plus.']
  for i,l in enumerate(block.strip().splitlines(),1):
   slug,name,g,source,fields,action,key=l.split('|')
   ident=('P' if role=='parent' else 'E')+str(i).zfill(2)
