@@ -122,4 +122,3 @@ async function poll(){
  finally{pending=false}
 }
 if(typeof setInterval==='function')setInterval(poll,10000)
-

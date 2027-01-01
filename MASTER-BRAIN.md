@@ -1,3 +1,9 @@
+## V3.1 · 1er janvier 2027 · environnement de développement
+
+Ouvrir EduMaroc-Connecte.html. La référence actuelle est RECETTE-V31.md. Le formulaire sur invitation, les fiches famille et élève, la fratrie, les règles de site, la délégation, les pièces, le cycle administratif et le pont XLSX sont intégrés. Le premier pilote V3 est archivé. Sa procédure de candidature a été désactivée.
+
+Conserver la méthode Parent et Élève, le design et la séparation des établissements. Poursuivre par le rattachement au référentiel des élèves, les classes, les comptes et les modèles Massar représentatifs. Les notes des anciennes versions restent ci-dessous.
+
 ## V2.2 et début V3 · 31 décembre 2026
 
 Ouvrir EduMaroc-Connecte.html. Le même fichier regroupe l’assiduité V2.2 et le pilote V3 de préinscription pour les parents déjà connectés et la direction. Consulter RECETTE-V22.md et ROADMAP.md. Les versions suivantes décrites plus bas sont les archives de développement.

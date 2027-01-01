@@ -44,7 +44,7 @@ function card31(x){
   let family=Object.fromEntries(Object.keys(groups[1][1]).concat('adresse').map(k=>[k,f[k]]))
   body+='<details><summary>Ajouter un frère ou une sœur</summary>'+dossier({fiche:family},id)+'</details>'
  }
- return '<article><div class=row><b>'+esc(x.enfant)+'</b><i>'+states31[e]+'</i></div>'+body+'</article>'
+ return '<article data-num="'+id+'" data-state="'+e+'"><div class=row><b>'+esc(x.enfant)+'</b><i>'+states31[e]+'</i></div>'+body+'</article>'
 }
 async function admissions(op='lire',payload={}){
  const stamp=session,next=await send('/rest/v1/rpc/edu_inscription',{op,payload})
@@ -52,7 +52,7 @@ async function admissions(op='lire',payload={}){
  reg=next;view='inscriptions';dirty=false;epoch++;imports=null
  $('screen').innerHTML='<h1>Préinscriptions</h1>'+section(esc(data.nom),'Rentrée 2027 / 2028 · Données fictives uniquement<p>'+(reg.agent?'Contrôlez les pièces avant la décision de la direction.':'Suivez chaque enfant séparément. L’admission précède l’inscription définitive.')+'</p>','hero')+
  (reg.admin?config31():'')+(reg.agent?section('Nouvelles familles',form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
- '<h2>Dossiers · '+reg.rows.length+'</h2>'+reg.rows.map(card31).join('')
+ '<h2>Dossiers · '+reg.rows.length+'</h2>'+filters31()+reg.rows.map(card31).join('')
  $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Préinscriptions','refresh()','primary')
  window.scrollTo(0,0)
  if(op!='lire')notify('Enregistré')
@@ -104,6 +104,19 @@ function getDoc(id,i){run(async()=>{
  a.href=URL.createObjectURL(await docRequest(path));a.download='INS-'+id+'-'+i+'.'+path.split('.').pop()
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 })}
+function filters31(){
+ if(reg.rows.length<2)return ''
+ return '<label>Rechercher<input id=search31 placeholder="Nom, référence, Massar ou année" oninput="filter31()"></label><label>État<select id=state31 onchange="filter31()"><option value="">Tous</option>'+Object.entries(states31).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><small id=count31></small>'
+}
+function filter31(){
+ let n=0
+ for(let x of reg.rows){
+  const match=(!$('state31').value||$('state31').value===x.etat)&&['INS-'+x.id,x.enfant,x.fiche.massar,x.annee].join(' ').toLowerCase().includes($('search31').value.toLowerCase().trim())
+  document.querySelector('article[data-num="'+x.id+'"]').hidden=!match
+  if(match)n++
+ }
+ $('count31').textContent=n+' dossier(s) affiché(s)'
+}
 function excelPanel(){
  return '<details><summary>Excel · Importer ou exporter</summary><p>Classeur XLSX, titres sur la première ligne. Maximum 200 enfants. La colonne Massar est facultative.</p>'+btn('Modèle vierge','export31(false)')+btn('Exporter les dossiers','export31(true)')+'<label>Ouvrir un classeur<input type=file accept=".xlsx" onchange="load31(this.files[0])"></label><div id=book></div><div id=mapping></div><div id=review></div></details>'
 }
@@ -127,6 +140,8 @@ function map31(idx){
 }
 function previewRows(o){
  const list=Object.entries(grid).filter(([i,r])=>i>1&&Object.values(r).some(v=>v.trim()))
+ const selected=Object.values(o).filter(Boolean)
+ if(new Set(selected).size!==selected.length)throw Error('Une colonne ne peut être associée à deux champs')
  if(!list.length||list.length>200)throw Error('Sélectionnez entre 1 et 200 lignes')
  const seen=new Set(),rows=[]
  let ok=true
@@ -135,7 +150,9 @@ function previewRows(o){
   if(/^\d{5}$/.test(x.naissance))x.naissance=new Date((+x.naissance-25569)*86400000).toISOString().slice(0,10)
   x.naissance=x.naissance.replace(/^(\d\d)\/(\d\d)\/(\d{4})$/,'$3-$2-$1')
   const key=[x.enfant.toLowerCase(),x.naissance,x.tel].join('|')
-  const err=seen.has(key)?'Doublon':!x.enfant||!x.niveau||!/^\d{4}-\d\d-\d\d$/.test(x.naissance)||!x.tel||!(x.pere||x.mere||x.tuteur)||Object.values(x).includes('#FORMULE')?'Vérifier les données':''
+  const iso=Date.parse(x.naissance)
+  const invalid=!Number.isFinite(iso)||new Date(iso).toISOString().slice(0,10)!==x.naissance||x.naissance<'2000-01-01'||iso>Date.now()||!/^([+0-9 ()-]{8,22})$/.test(x.tel)
+  const err=seen.has(key)?'Doublon':invalid||!x.enfant||!x.niveau||!/^\d{4}-\d\d-\d\d$/.test(x.naissance)||!x.tel||!(x.pere||x.mere||x.tuteur)||Object.values(x).includes('#FORMULE')?'Vérifier les données':''
   seen.add(key);rows.push(x);if(err)ok=false
   return line('Ligne '+i,esc([x.enfant,x.niveau,x.naissance,x.tel,err||'OK'].join(' · ')))
  }).join('')+(ok?form31('import',submit('Importer '+rows.length+' dossier(s)')):'Corrigez le classeur ou la correspondance.')

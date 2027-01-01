@@ -682,9 +682,9 @@
   {
     "id": "INS01",
     "entree": "Accueil → Préinscriptions",
-    "action": "Brouillon privé, envoi, complément, nouvelle soumission, admission ou refus",
-    "service": "Direction du site",
-    "traitement": "Pilote Supabase edu_candidature, année 2027/2028",
+    "action": "Brouillon, transmission, contrôle, complément, décision, inscription et réinscription",
+    "service": "Secrétariat délégué et direction",
+    "traitement": "edu_inscription et edu_invitation",
     "validationServeur": true
   }
 ]

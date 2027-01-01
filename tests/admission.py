@@ -47,9 +47,13 @@ async def main():
    await check(d,status)
   await refresh(p)
   await check(p,'Inscrit')
+  await p.fill('#search31',name)
+  assert await p.locator('article:visible').count()==1
+  await p.select_option('#state31','inscrit')
+  assert await p.locator('article:visible').count()==1
   await card(p).locator('form[data-action=renouveler] input').fill('1AC')
   await card(p).get_by_text('Préparer la réinscription').click()
-  await p.get_by_text('2028/2029',exact=False).first.wait_for()
+  await card(p).filter(has_text='2028/2029').first.wait_for()
   await refresh(s)
   assert not await card(s).count()
   print('Réinscription et séparation OK',flush=True)

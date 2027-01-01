@@ -1,3 +1,9 @@
+## V3.1 · 1er janvier 2027 · environnement de développement
+
+Ouvrir EduMaroc-Connecte.html. La référence actuelle est RECETTE-V31.md. Le formulaire sur invitation, les fiches famille et élève, la fratrie, les règles de site, la délégation, les pièces, le cycle administratif et le pont XLSX sont intégrés. Le premier pilote V3 est archivé. Sa procédure de candidature a été désactivée.
+
+Conserver la méthode Parent et Élève, le design et la séparation des établissements. Poursuivre par le rattachement au référentiel des élèves, les classes, les comptes et les modèles Massar représentatifs. Les notes des anciennes versions restent ci-dessous.
+
 # Parcours validé · EduMaroc OS
 
 V1 et V2 restent les prototypes de référence Parent et Élève. V2.1 relie l’assiduité à Supabase. V2.2 ajoute la synchronisation, les pièces privées et les corrections.
