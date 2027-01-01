@@ -80,3 +80,11 @@ function complete15(r){
   }
  }
 }
+
+async function provision152(op,o){
+ if(op==='inviter152'){
+  const r=await send('/functions/v1/inviter-responsable',{site:o.site,email:o.email})
+  notify('Invitation envoyée');return r
+ }
+ return send('/rest/v1/rpc/edu_provisionner152',{op,payload:o})
+}

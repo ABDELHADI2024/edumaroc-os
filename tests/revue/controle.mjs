@@ -124,6 +124,36 @@ if(!process.argv.includes('--bridge')){
  })
  await test('point interne sans accès direct',async()=>assert.equal((await sql("select has_function_privilege('authenticated','edu_interne7.notes(text,jsonb)','execute') ok"))[0].ok,false))
 }
+if(!process.argv.includes('--bridge')){
+ await test('provisionnement et confirmation vérifiée',async()=>{
+  const sa=(op,x)=>call('provisionner152',op,x,A)
+  const client=await sa('creer_client',{nom:'Groupe test',type_client:'groupe'})
+  const site=await sa('creer_site',{client:client.client,nom:'École test',code:'ecole-test'})
+  const inv=await sa('preparer_invitation',{site:site.site,email:'direction-test@example.invalid'})
+  await denied('provisionner152','preparer_invitation',{site:site.site,email:'x@example.invalid'},D)
+  await db.exec("insert into auth.users(email) values('direction-test@example.invalid')")
+  const uid=(await sql("select id from auth.users where email='direction-test@example.invalid'"))[0].id
+  async function accept(){
+   return db.transaction(async tx=>{
+    await tx.query("select set_config('request.jwt.claim.sub',$1,true)",[uid])
+    await tx.query('set local role authenticated')
+    return tx.query("select public.edu_provisionner152('accepter',$1::jsonb)",[JSON.stringify({id:inv.id})])
+   })
+  }
+  await assert.rejects(accept,e=>e.code==='42501')
+  await sql("update auth.users set email_confirmed_at=now() where id=$1",[uid])
+  await accept()
+  await sa('activer_site',{site:site.site})
+  assert.equal((await sql("select fonction from edu_demo.profils where auth_id=$1",[uid]))[0].fonction,'direction')
+ })
+}
+if(!process.argv.includes('--bridge')){
+ await test('portée fine non prise en charge refusée',async()=>{
+  await call('config12','creer_role',{nom:'Classe limitée',base_role:'enseignant'})
+  await call('config12','attribuer_role',{ref:3,profil:T,portee:'classe',valeur:String(c)})
+  await assert.rejects(()=>call('notes','lire',{},T),e=>e.code==='42501')
+ })
+}
 console.log('RESULT',passed,failed)
 if(process.argv.includes('--bridge')){
  console.log('READY')

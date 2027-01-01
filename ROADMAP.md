@@ -1,3 +1,7 @@
+## [V15.2 · Provisionnement](V15.2.md)
+
+50 contrôles SQL locaux réussis. Invitation et activation raccordées, envoi réel à valider. Portées fines encore bloquées. Production bloquée.
+
 ## [V15.1 · Contrôle des accès](V15.1.md)
 
 48 contrôles SQL en local. Abonnements par client, activation par site et restrictions par action pour les délégations de portée établissement. Étape suivante — provisionnement et recette Auth réelle en environnement isolé. Production bloquée.

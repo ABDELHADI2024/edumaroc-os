@@ -21,6 +21,7 @@ function draw13(r){
   section('Créer un établissement',formOrg51(
    '<label>Client n°<input required type=number name=client></label><label>Nom<input required maxlength=120 name=nom></label><label>Code<input required name=code></label>'+
    ''+motif51,action31('Créer le site','creer_site')))+
+  section('Inviter une direction',formOrg51('<label>Site n°<input required type=number name=site></label><label>E-mail<input required type=email name=email></label>'+motif51,action31('Envoyer l’invitation','inviter152')))+
   section('Abonnements',(r.abonnements||[]).map(a=>'<article>'+row15('Client '+a.client,a.plan+' · '+(a.modules||[]).join(', ')+' · '+a.etat)+'<small>'+date51(a.date_debut)+' → '+date51(a.date_fin)+'</small></article>').join('')||'<p>Aucun abonnement.</p>')+
   section('Créer un abonnement',formOrg51(
    '<label>Client n°<input required type=number name=client></label><label>Plan<select name=plan><option>decouverte</option><option>standard</option><option>premium</option></select></label>'+

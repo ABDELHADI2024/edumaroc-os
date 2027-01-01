@@ -3,10 +3,24 @@ let dirty=false,pending=false,epoch=0
 let token='',data,locked=false,view='accueil',filter='',last=0,session=0
 const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</section>',btn=(t,a,cls='')=>'<button type=button class="'+cls+'" onclick="'+a+'">'+t+'</button>',line=(t,v)=>'<div class="line row"><span>'+t+'</span><b>'+v+'</b></div>',submit=t=>'<button class=primary>'+t+'</button>',go=v=>{if(Object.hasOwn(routes15,v))return run(()=>routes15[v]());health44=null;settings421=null;tickets421=null;view=v;filter='';draw();window.scrollTo(0,0)}
 function notify(t){$('toast').textContent=t;clearTimeout(last);last=setTimeout(()=>$('toast').textContent='',5000)}
+let invitation152=typeof location!=='undefined'?new URLSearchParams(location.search).get('invitation'):null
+async function activate152(o){
+ const headers={'Content-Type':'application/json',apikey:cfg.key}
+ const hash=new URLSearchParams(location.hash.slice(1))
+ const access=hash.get('access_token')
+ if(!access||!invitation152)throw Error('Lien expiré. Demandez une nouvelle invitation.')
+ const check=await fetch(cfg.url+'/auth/v1/user',{headers:{...headers,Authorization:'Bearer '+access}})
+ if(!check.ok)throw Error('Lien expiré. Demandez une nouvelle invitation.')
+ await send('/rest/v1/rpc/edu_provisionner152',{op:'accepter',payload:{id:invitation152}},access)
+ const res=await fetch(cfg.url+'/auth/v1/user',{method:'PUT',headers:{...headers,Authorization:'Bearer '+access},body:JSON.stringify({password:o.password})})
+ if(!res.ok)throw Error('Mot de passe refusé. Recommencez depuis le lien.')
+ history.replaceState(null,'',location.pathname)
+ invitation152=null;login();notify('Compte activé. Connectez-vous avec votre mot de passe.')
+}
 function login(){
 token='';data=null;alerte47=null;settings421=tickets421=health44=null;session++;clear41();reset42();resetIns();view='accueil';filter=''
 document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>Revue V15 · Espace scolaire</small>';$('tabs').innerHTML=''
-$('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+activationForm()+familyAccess42()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
+$('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+(invitation152&&location.hash.includes('access_token=')?section('Activer votre compte','<form id=activation152><label>Nouveau mot de passe<input name=password type=password minlength=12 autocomplete=new-password required></label>'+submit('Activer le compte')+'</form>'):'')+activationForm()+familyAccess42()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
 let headers={'Content-Type':'application/json',apikey:cfg.key}
@@ -85,6 +99,9 @@ run(async()=>{
 if(f.classList.contains('case47'))return page47(view,ev.submitter.value,o)
 if(f.classList.contains('org51')){
  const action=ev.submitter.value
+ if(action==='inviter152'||(view==='saas'&&['creer_client','creer_site'].includes(action))){
+  await provision152(action,o);return page13()
+ }
  if(['suspendre_site','suspendre_role','suspendre_contrat','avoir','annuler','archiver','publier_bulletin'].includes(action)&&!confirm('Confirmer cette opération ?'))return
  if(view==='planning'&&action==='creer'){
   const a=planningChoices.find(a=>String(a.id)===o.affectation)
@@ -93,6 +110,7 @@ if(f.classList.contains('org51')){
  }
  return routes15[view](action,o)
 }
+if(f.id==='activation152')return activate152(o)
 if(f.classList.contains('config421'))return submit421(f,o,ev.submitter?.value)
 if(f.classList.contains('health44'))return submit44(f,o,ev.submitter?.value)
 if(f.classList.contains('form42'))return submit42(f,o,ev.submitter?.value)
