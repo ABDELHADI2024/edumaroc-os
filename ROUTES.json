@@ -742,5 +742,29 @@
     "title": "Familles et sorties",
     "route": "Accueil → Familles et sorties",
     "handler": "familles.js"
+  },
+  {
+    "id": "CFG421",
+    "role": "Direction",
+    "group": "Établissement",
+    "title": "Modules et personnalisation",
+    "route": "Accueil → Modules et personnalisation",
+    "handler": "socle.js"
+  },
+  {
+    "id": "REQ421",
+    "role": "Parent et personnel habilité",
+    "group": "Établissement",
+    "title": "Demandes personnalisées",
+    "route": "Accueil → Demandes personnalisées",
+    "handler": "socle.js"
+  },
+  {
+    "id": "SAN44",
+    "role": "Direction, parent ou personnel habilité",
+    "group": "Établissement",
+    "title": "Ouvrir l’espace santé",
+    "route": "Accueil → Ouvrir l’espace santé",
+    "handler": "sante.js"
   }
 ]

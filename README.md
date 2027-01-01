@@ -1,6 +1,10 @@
+## 1er janvier 2027 · V4.2.1 puis V4.4
+
+Référence active dans ROADMAP.md et RECETTE-V44.md. Ouvrir EduMaroc-Connecte.html sur données fictives. Préserver les parcours Parent et Élève, le design, les contrôles serveur et la séparation des établissements. Le super admin fixe les modules inclus. Chaque direction gère les rôles locaux. Toute extension doit avoir une portée, un contrôle serveur, une migration et des tests de non-régression. V4.3 reportée sans date, même après commercialisation. Les entrées suivantes sont historiques.
+
 ## V4.2 · Familles et responsables · 1er janvier 2027
 
-Ouvrir EduMaroc-Connecte.html. Lire RECETTE-V42.md et Rapport-EduMaroc-V42.html. Chaque adulte reçoit des droits par enfant et par site. Les personnes à contacter en urgence, les autorisations de sortie, les droits financiers et l’autorité légale restent distincts. Aucun rapprochement automatique des anciens élèves. Conserver le design et les contrôles Parent et Élève. La prochaine étape prévue est la V4.3, parcours académique. Les notes précédentes restent ci-dessous.
+Ouvrir EduMaroc-Connecte.html. Lire RECETTE-V42.md et Rapport-EduMaroc-V42.html. Chaque adulte reçoit des droits par enfant et par site. Les personnes à contacter en urgence, les autorisations de sortie, les droits financiers et l’autorité légale restent distincts. Aucun rapprochement automatique des anciens élèves. Conserver le design et les contrôles Parent et Élève. V4.3 reportée. Les notes précédentes restent ci-dessous.
 
 ## V4.1 · 1er janvier 2027 · Référentiel élèves
 

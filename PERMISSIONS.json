@@ -649,5 +649,26 @@
     "action": "Familles et sorties",
     "portee": "Relations par enfant, invitations, pouvoirs, exceptions et historique",
     "controleServeur": "edu_famille"
+  },
+  {
+    "id": "CFG421",
+    "profil": "Direction",
+    "action": "Modules et personnalisation",
+    "portee": "Activer un module inclus et déléguer par site",
+    "controleServeur": "edu_options"
+  },
+  {
+    "id": "REQ421",
+    "profil": "Parent et personnel habilité",
+    "action": "Demandes personnalisées",
+    "portee": "Soumettre puis traiter selon la version publiée",
+    "controleServeur": "edu_demandes"
+  },
+  {
+    "id": "SAN44",
+    "profil": "Direction, parent ou personnel habilité",
+    "action": "Ouvrir l’espace santé",
+    "portee": "Vérifier séparément les habilitations par enfant et les droits du personnel",
+    "controleServeur": "edu_sante"
   }
 ]

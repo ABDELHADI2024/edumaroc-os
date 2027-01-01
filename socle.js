@@ -38,7 +38,7 @@ async function options421(op='lire',payload={}){
  (data.modules.demandes?section('Formulaires et procédures','<details><summary>Créer un formulaire</summary><p>Utilisez un rôle de traitement déjà attribué. Chaque étape définit un statut. Reprendre le même nom crée une nouvelle version sans modifier les demandes en cours.</p>'+box421('modele',input31('nom','Nom du formulaire','',true)+'<div id=fields421></div>'+btn('+ Champ','row421()')+'<div id=stages421></div>'+btn('+ Étape','row421(true)')+submit('Publier le formulaire'))+'</details>'+r.modeles.map(t=>'<article>'+line(esc(t.nom),'v'+t.revision)+'<p>'+t.etapes.map(x=>esc(x.nom)).join(' → ')+'</p>'+box421('publier',hidden421('id',t.id)+hidden421('actif',!t.actif)+submit(t.actif?'Suspendre':'Republier cette version'))+'</article>').join('')):'')+
  section('Journal','<details><summary>30 dernières opérations</summary>'+r.journal.map(j=>line(esc(j.acteur)+' · '+esc(j.action),date33(j.instant))).join('')+'</details>')
  if(data.modules.demandes){row421();row421(true)}
- if(op!=='lire'){data.droits=r.roles.filter(t=>t.profils.includes(data.site+'-'+data.role)).flatMap(t=>t.droits);notify('Paramètres enregistrés')}
+ if(op!=='lire'){let fresh=await send('/rest/v1/rpc/edu_assiduite',{op:'lire'});if(s===session){data=fresh;notify('Paramètres enregistrés')}}
 }
 function fields421(t){
  return t.champs.map((f,k)=>{

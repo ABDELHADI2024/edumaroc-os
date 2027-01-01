@@ -718,5 +718,32 @@
     "service": "Famille, secrétariat délégué et direction",
     "traitement": "edu_famille",
     "validationServeur": true
+  },
+  {
+    "id": "CFG421",
+    "entree": "Accueil → Modules et personnalisation",
+    "action": "Modules et personnalisation",
+    "service": "edu_options",
+    "traitement": "Activer un module inclus et déléguer par site",
+    "validationServeur": true,
+    "role": "Direction"
+  },
+  {
+    "id": "REQ421",
+    "entree": "Accueil → Demandes personnalisées",
+    "action": "Demandes personnalisées",
+    "service": "edu_demandes",
+    "traitement": "Soumettre puis traiter selon la version publiée",
+    "validationServeur": true,
+    "role": "Parent et personnel habilité"
+  },
+  {
+    "id": "SAN44",
+    "entree": "Accueil → Ouvrir l’espace santé",
+    "action": "Ouvrir l’espace santé",
+    "service": "edu_sante",
+    "traitement": "Vérifier séparément les habilitations par enfant et les droits du personnel",
+    "validationServeur": true,
+    "role": "Direction, parent ou personnel habilité"
   }
 ]

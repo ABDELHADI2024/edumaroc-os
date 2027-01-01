@@ -64,4 +64,10 @@ for role,scope in connected['familles'].items():
  routes.append(dict(id=ident,role=role,group='Familles',title=title,route='Accueil → '+title,handler='familles.js'))
  data.append(dict(id=ident,producteur='Direction',donnees=scope,destinataire=role,lecture='edu_famille'))
  perms.append(dict(id=ident,profil=role,action=title,portee=scope,controleServeur='edu_famille'))
+for x in connected['flows']:
+ if x['id'] not in ('CFG421','REQ421','SAN44'):continue
+ ident=x['id']
+ routes.append(dict(id=ident,role=x['role'],group='Établissement',title=x['action'],route=x['entree'],handler='sante.js' if ident=='SAN44' else 'socle.js'))
+ data.append(dict(id=ident,producteur=x['role'],donnees=x['traitement'],destinataire=x['role'],lecture=x['service']))
+ perms.append(dict(id=ident,profil=x['role'],action=x['action'],portee=x['traitement'],controleServeur=x['service']))
 dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)

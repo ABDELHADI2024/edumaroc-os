@@ -1,0 +1,46 @@
+begin;
+do $$
+declare n bigint;l bigint; b jsonb;r jsonb;k bigint; j bigint;
+begin
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ select h.enfant,h.id into strict n,l from edu_demo.liens42 h join edu_demo.adultes42 a on a.id=h.adulte where a.profil='agdal-parent' and h.site='agdal' limit 1;
+ update edu_demo.liens42 set droits=array_append(droits,'legal'),urgence=1 where id=l;
+ update edu_demo.adultes42 set tel='0600000000' where profil='agdal-parent' and site='agdal';
+ b:=jsonb_build_object('enfant',n,'lien',l);
+ r:=public.edu_sante('autoriser',b);
+ assert r->'fiches'='null'::jsonb;
+ perform public.edu_options('role','{"nom":"Infirmerie test","droits":["sante_lire","sante_evenement"]}');
+ select id into strict k from edu_demo.roles_site where nom='Infirmerie test' and site='agdal';
+ perform public.edu_options('attribuer',jsonb_build_object('role',k,'profil','agdal-surveillance'));
+ perform public.edu_options('role','{"nom":"Accueil test","droits":["urgence"]}');
+ select id into strict j from edu_demo.roles_site where nom='Accueil test' and site='agdal';
+ perform public.edu_options('attribuer',jsonb_build_object('role',j,'profil','agdal-enseignant'));
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-parent'),true);
+ r:=public.edu_sante('declarer',b||'{"allergies":"Test A","traitements":"Test B","precautions":"Test C"}');
+ assert r->'fiches'->0->'declaration'->>'allergies'='Test A';
+ r:=public.edu_sante('decision',b||jsonb_build_object('objet','Autorisation test','choix','accord','fin',current_date+30,'confirme','oui'));
+ j:=(r->'fiches'->0->'decisions'->0->>'id')::bigint;
+ r:=public.edu_sante('decision',b||jsonb_build_object('objet','Autorisation test','choix','retrait','precedent',j));
+ assert r->'fiches'->0->'decisions'->0->>'choix'='retrait';
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-enseignant'),true);
+ r:=public.edu_sante('appel',b||'{"resultat":"Joint"}');
+ assert r->'fiches'='null'::jsonb and r->'incidents'='null'::jsonb and jsonb_array_length(r->'appels')=1;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-surveillance'),true);
+ r:=public.edu_sante('incident',b||'{"lieu":"Cour","faits":"Test","actions":"Test fictif"}');
+ assert r->'fiches'->0->'declaration'->>'allergies'='Test A';
+ r:=public.edu_sante('clore',b||jsonb_build_object('id',r->'incidents'->0->>'id','bilan','Test terminé'));
+ assert r->'incidents'->0->>'cloture' is not null;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ perform public.edu_options('retirer',jsonb_build_object('role',k,'profil','agdal-surveillance'));
+ update edu_demo.liens42 set suspendu=true where id=l;
+ assert not exists(select 1 from edu_demo.habilitations44 where lien=l);
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-parent'),true);
+ assert not exists(select 1 from jsonb_array_elements(public.edu_sante()->'rows') where value->>'id'=n::text);
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='sale-direction'),true);
+ begin
+  perform public.edu_sante();
+  raise exception 'Module non isolé';
+ exception when raise_exception then if sqlerrm not like 'Santé non activée%' then raise;end if;end;
+end;$$;
+select 'Santé OK' as bilan;
+rollback;
