@@ -686,5 +686,13 @@
     "service": "Secrétariat délégué et direction",
     "traitement": "edu_inscription et edu_invitation",
     "validationServeur": true
+  },
+  {
+    "id": "INS02",
+    "entree": "Préinscriptions → Dossier admis",
+    "action": "Contrôler les frais, affecter ou mettre en attente, confirmer, ouvrir les accès et traiter les transferts",
+    "service": "Direction du site",
+    "traitement": "edu_inscription, edu_activation",
+    "validationServeur": true
   }
 ]

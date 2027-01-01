@@ -1,3 +1,7 @@
+## V3.2 · 1er janvier 2027
+
+Voir RECETTE-V32.md pour le parcours actuel. Le HTML connecté traite les places, le matricule, les paiements déclarés, les documents, les accès et les transferts. Validation Massar limitée aux essais synthétiques. La confirmation d’un nouveau compte par e-mail reste à tester. Les versions précédentes ci-dessous constituent l’historique.
+
 ## V3.1 · 1er janvier 2027 · environnement de développement
 
 Ouvrir EduMaroc-Connecte.html. La référence actuelle est RECETTE-V31.md. Le formulaire sur invitation, les fiches famille et élève, la fratrie, les règles de site, la délégation, les pièces, le cycle administratif et le pont XLSX sont intégrés. Le premier pilote V3 est archivé. Sa procédure de candidature a été désactivée.

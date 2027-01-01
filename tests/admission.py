@@ -47,6 +47,13 @@ async def main():
    await check(d,status)
   await refresh(p)
   await check(p,'Inscrit')
+  await card(p).get_by_text('Matricule',exact=True).wait_for()
+  for label in ['Contrat','Certificat']:
+   async with p.expect_popup() as pop:await card(p).get_by_text(label,exact=True).click()
+   doc=await pop.value
+   assert name in await doc.locator('body').inner_text()
+   await doc.close()
+  print('Matricule, contrat et certificat OK',flush=True)
   await p.fill('#search31',name)
   assert await p.locator('article:visible').count()==1
   await p.select_option('#state31','inscrit')

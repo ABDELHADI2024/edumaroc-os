@@ -24,6 +24,7 @@ function config31(){
 function card31(x){
  const {id,etat:e,fiche:f}=x,staff=reg.agent,edit=staff?x.externe&&['envoye','complement'].includes(e):['brouillon','complement'].includes(e)
  let body='<small>INS-'+id+' · '+esc(x.annee)+' · '+esc(x.niveau)+' · '+esc(x.naissance)+'</small>'
+ body+=cycle32(x)
  if(x.motif)body+=line('Message',esc(x.motif))
  let details=Object.entries(labels).map(([k,t])=>f[k]?line(t,esc(f[k])):'').join('')+x.champs.map((t,i)=>line(esc(t),esc(f['extra'+i]||'—'))).join('')
  body+='<details><summary>Fiche et historique</summary>'+details+(x.journal||[]).map(j=>line(new Date(j.date).toLocaleDateString('fr-FR'),states31[j.etat]+' '+esc(j.motif))).join('')+'</details>'
@@ -37,9 +38,9 @@ function card31(x){
  })
  if(staff){
   let ops=e=='envoye'?[...(!missing&&f.enfant?[['verifie','Valider le contrôle']]:[]),['complement','Demander un complément']]:e=='verifie'&&reg.admin?[['admis','Admettre'],['refuse','Refuser'],['complement','Demander un complément']]:e=='admis'&&reg.admin?[f.enfant?['inscrit','Confirmer l’inscription définitive']:['complement','Demander la fiche complète']]:[]
-  if(ops.length)body+=form31('decision','<label>Décision<select name=decision>'+ops.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><label>Motif ou message<textarea maxlength=500 name=motif></textarea></label>'+submit('Valider la décision'),id)
+  if(ops.length)body+=form31('decision',(e==='admis'&&f.enfant?select32(x):'')+'<label>Décision<select name=decision>'+ops.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><label>Motif ou message<textarea maxlength=500 name=motif></textarea></label>'+submit('Valider la décision'),id)
  }
- if(e=='inscrit'&&(!staff||x.externe)&&!reg.rows.some(r=>r.origine==id))body+=form31('renouveler',input31('niveau','Niveau de la prochaine rentrée','',true)+submit('Préparer la réinscription'),id)
+ if(e=='inscrit'&&!x.cycle.sortie&&(!staff||x.externe)&&!reg.rows.some(r=>r.origine==id))body+=form31('renouveler',input31('niveau','Niveau de la prochaine rentrée','',true)+submit('Préparer la réinscription'),id)
  if(!staff&&f.tel){
   let family=Object.fromEntries(Object.keys(groups[1][1]).concat('adresse').map(k=>[k,f[k]]))
   body+='<details><summary>Ajouter un frère ou une sœur</summary>'+dossier({fiche:family},id)+'</details>'
@@ -50,15 +51,17 @@ async function admissions(op='lire',payload={}){
  const stamp=session,next=await send('/rest/v1/rpc/edu_inscription',{op,payload})
  if(stamp!==session)return
  reg=next;view='inscriptions';dirty=false;epoch++;imports=null
+ if(reg.eleve)return student32()
  $('screen').innerHTML='<h1>Préinscriptions</h1>'+section(esc(data.nom),'Rentrée 2027 / 2028 · Données fictives uniquement<p>'+(reg.agent?'Contrôlez les pièces avant la décision de la direction.':'Suivez chaque enfant séparément. L’admission précède l’inscription définitive.')+'</p>','hero')+
- (reg.admin?config31():'')+(reg.agent?section('Nouvelles familles',form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
+ (reg.cle?section('Code à remettre en privé','<p>Valable 72 heures. Copiez-le avant de quitter la page.</p><code>'+esc(reg.cle)+'</code>'):'')+(reg.admin?settings32()+config31():'')+(reg.agent?section('Nouvelles familles',form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
  '<h2>Dossiers · '+reg.rows.length+'</h2>'+filters31()+reg.rows.map(card31).join('')
  $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Préinscriptions','refresh()','primary')
  window.scrollTo(0,0)
- if(op!='lire')notify('Enregistré')
+ if(op!='lire'){let row=reg.rows.find(x=>x.id===payload.id);if(row&&!reg.cle)jump32(row.id);notify(row?.cycle.attente?'Dossier en liste d’attente':'Enregistré')}
 }
 async function submitIns(form,o,choice){
  const op=form.dataset.action,id=+form.dataset.id,x=reg?.rows?.find(r=>r.id==id),base=x?{id,version:x.version}:{}
+ if(op=='activation')return activate32(o,choice)
  if(op=='ouvrir'){
   const code=o.code.trim()
   let rules=await send('/rest/v1/rpc/edu_invitation',{code_invite:code},'')
@@ -77,7 +80,7 @@ async function submitIns(form,o,choice){
   return admissions(choice||'brouillon',{...base,frere,fiche:o})
  }
  if(op=='decision'){
-  if(confirm('Confirmer cette décision ?'))return admissions(o.decision,{...base,motif:o.motif})
+  if(confirm('Confirmer cette décision ?'))return admissions(o.decision,{...base,motif:o.motif,classe:o.classe})
   return
  }
  if(op=='depot'){
@@ -135,11 +138,13 @@ function load31(file){run(async()=>{
 function map31(idx){
  imports=null;$('review').innerHTML=''
  readSheet(sheets[idx][0])
- const cols=Object.entries(grid[1]||{})
- $('mapping').innerHTML=form31('map',Object.entries(labels).map(([k,t])=>'<label>'+t+'<select name="'+k+'" onchange="imports=null;document.getElementById(\'review\').innerHTML=\'\'"><option value="">Ignorer</option>'+cols.map(([c,h])=>'<option value="'+c+'" '+(h.trim().toLowerCase()==t.toLowerCase()?'selected':'')+'>'+c+' · '+esc(h)+'</option>').join('')+'</select></label>').join('')+submit('Vérifier les lignes'))
+ headers32()
 }
 function previewRows(o){
- const list=Object.entries(grid).filter(([i,r])=>i>1&&Object.values(r).some(v=>v.trim()))
+ const strict=!!o.strictMassar
+ delete o.strictMassar
+ const codes=new Set(reg.rows.filter(x=>x.annee==='2027/2028'&&x.fiche.massar).map(x=>x.fiche.massar.trim().toUpperCase()))
+ const list=Object.entries(grid).filter(([i,r])=>i>header32&&Object.values(r).some(v=>v.trim()))
  const selected=Object.values(o).filter(Boolean)
  if(new Set(selected).size!==selected.length)throw Error('Une colonne ne peut être associée à deux champs')
  if(!list.length||list.length>200)throw Error('Sélectionnez entre 1 et 200 lignes')
@@ -149,12 +154,17 @@ function previewRows(o){
   const x=Object.fromEntries(Object.entries(o).map(([k,c])=>[k,(r[c]||'').trim()]))
   if(/^\d{5}$/.test(x.naissance))x.naissance=new Date((+x.naissance-25569)*86400000).toISOString().slice(0,10)
   x.naissance=x.naissance.replace(/^(\d\d)\/(\d\d)\/(\d{4})$/,'$3-$2-$1')
+  x.enfant=[x.enfant,x.prenom].filter(Boolean).join(' ')
+  delete x.prenom
+  x.massar=x.massar.toUpperCase()
+  const issue=strict&&!x.massar?'Code Massar absent':x.massar&&codes.has(x.massar)?'Code Massar en double':x.massar&&(/\s/.test(x.massar)||x.massar==='#FORMULE')?'Code à vérifier':''
+  if(x.massar)codes.add(x.massar)
   const key=[x.enfant.toLowerCase(),x.naissance,x.tel].join('|')
   const iso=Date.parse(x.naissance)
   const invalid=!Number.isFinite(iso)||new Date(iso).toISOString().slice(0,10)!==x.naissance||x.naissance<'2000-01-01'||iso>Date.now()||!/^([+0-9 ()-]{8,22})$/.test(x.tel)
-  const err=seen.has(key)?'Doublon':invalid||!x.enfant||!x.niveau||!/^\d{4}-\d\d-\d\d$/.test(x.naissance)||!x.tel||!(x.pere||x.mere||x.tuteur)||Object.values(x).includes('#FORMULE')?'Vérifier les données':''
+  const err=issue?issue:seen.has(key)?'Doublon':invalid||!x.enfant||!x.niveau||!/^\d{4}-\d\d-\d\d$/.test(x.naissance)||!x.tel||!(x.pere||x.mere||x.tuteur)||Object.values(x).includes('#FORMULE')?'Vérifier les données':''
   seen.add(key);rows.push(x);if(err)ok=false
-  return line('Ligne '+i,esc([x.enfant,x.niveau,x.naissance,x.tel,err||'OK'].join(' · ')))
+  return line('Ligne '+i,esc([x.enfant,x.massar,x.niveau,x.naissance,x.tel,err||'OK'].join(' · ')))
  }).join('')+(ok?form31('import',submit('Importer '+rows.length+' dossier(s)')):'Corrigez le classeur ou la correspondance.')
  imports=ok?rows:null
 }
