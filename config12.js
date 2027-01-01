@@ -12,7 +12,7 @@ function page12(op='lire',o={}){
 }
 function draw12(r){
  $('tabs').innerHTML=nav12()
- let h='<h1>Paramétrage et délégations · '+esc(r.site||'')+'</h1><p>Les délégations enregistrées ici ne sont pas encore appliquées à tous les modules.</p>'+
+ let h='<h1>Paramétrage et délégations · '+esc(r.site||'')+'</h1><p>La portée établissement limite les actions V5 à V11 dès la date de début. Prévoyez le droit consulter. Une suspension ou expiration bloque les actions sans autre délégation active. Les autres portées sont en préparation.</p>'+
   section('Modules du site',(r.modules||[]).map(m=>'<div class="row line"><span>'+m.pole+' · '+m.module+(m.sous_module?' · '+m.sous_module:'')+'</span><b>'+m.fonctionnalite+' · v'+m.version+' · '+(m.actif?'Actif':'Inactif')+'</b></div>').join('')||'<p>Aucun module.</p>')+
   section('Rôles locaux',(r.roles||[]).map(role=>
    '<article>'+row15(role.nom,role.base_role+' · '+(role.date_fin?'jusqu\'au '+date51(role.date_fin):'actif')+(role.actif?'':' · Suspendu'))+

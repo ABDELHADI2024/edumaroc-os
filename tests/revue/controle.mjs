@@ -77,6 +77,53 @@ await test('dernier mandat retiré, annonce et notification masquées',async()=>
   assert.equal(r.notifications.length,0)
  }finally{for(const {id} of links)await call('audit48','reactiver_mandat_enfant',{lien:id})}
 })
+if(!process.argv.includes('--bridge')){
+ const sa=(op,x)=>call('saas',op,x,A)
+ const refus=(f,op='lire',id=D)=>assert.rejects(()=>call(f,op,{},id),e=>e.code==='42501')
+ const sub={client:1,plan:'standard',modules:' Notes, planning '}
+ await test('site sans activation puis direction hors site',async()=>{
+  await sa('creer_site',{client:1,code:'agdal',nom:'Agdal'})
+  await refus('notes')
+  await denied('saas','creer_responsable',{ref:2,responsable_initial:S},A)
+  await sa('creer_responsable',{ref:2,responsable_initial:D})
+  await sa('activer_site',{ref:2})
+  await refus('notes')
+ })
+ await test('abonnements futurs et expirés',async()=>{
+  await sa('creer_abonnement',{...sub,date_debut:'2099-01-01'})
+  await sa('creer_abonnement',{...sub,date_debut:'2000-01-01',date_fin:'2001-01-01'})
+  await refus('notes')
+ })
+ await test('abonnement sélectif et autre école indépendante',async()=>{
+  await sa('creer_abonnement',sub)
+  await call('notes','lire')
+  const ctx=await call('contexte')
+  assert.deepEqual(ctx.disponibles,['planning','notes'])
+  assert(ctx.eleves.length>0&&ctx.eleves.every(x=>!('payeur' in x)))
+  await refus('finance')
+  await call('finance','lire',{},S)
+  await denied('saas','creer_abonnement',{...sub,modules:'inconnu'},A)
+ })
+ await test('suspension sur dix RPC puis réactivation',async()=>{
+  await sa('suspendre_site',{ref:2})
+  await refus('contexte')
+  for(const m of ['organisation','affectations','planning','cours','notes','finance','communication','services','rh','config12'])await refus(m)
+  await sa('activer_site',{ref:2})
+  await call('planning','lire',{},T)
+ })
+ await test('délégation de consultation puis suspension',async()=>{
+  await call('config12','creer_role',{nom:'Lecture',base_role:'enseignant'})
+  const x={ref:2,portee:'etablissement',valeur:'agdal',profil:T}
+  await call('config12','ajouter_permission',{...x,action:'consulter'})
+  await call('config12','attribuer_role',x)
+  await call('notes','lire',{},T)
+  await refus('notes','saisir',T)
+  await call('config12','suspendre_role',x)
+  await refus('notes','lire',T)
+  await call('notes','lire')
+ })
+ await test('point interne sans accès direct',async()=>assert.equal((await sql("select has_function_privilege('authenticated','edu_interne7.notes(text,jsonb)','execute') ok"))[0].ok,false))
+}
 console.log('RESULT',passed,failed)
 if(process.argv.includes('--bridge')){
  console.log('READY')

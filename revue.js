@@ -7,7 +7,11 @@ const task15=(label,op,fields='')=>formOrg51(fields+motif51,action31(label,op))
 const field15=(name,label,type='text')=>'<label>'+label+'<input required type="'+type+'" name="'+name+'"></label>'
 const ref15=x=>hidden421('ref',x.id)+hidden421('version',x.version||1)
 function planningHome15(){
- return ['direction','enseignant','parent','eleve'].includes(data.role)?section('Emploi du temps',btn('Mon planning','run(()=>page53())','primary')+(data.role==='direction'?btn('Affectations','run(()=>page52())'):'')):''
+ const visible=m=>!contexte15.disponibles||contexte15.disponibles.includes(m)
+ const planning=visible('planning')&&['direction','enseignant','parent','eleve'].includes(data.role)?btn('Mon planning','run(()=>page53())','primary'):''
+ const affectations=visible('affectations')&&data.role==='direction'?btn('Affectations','run(()=>page52())'):''
+ return planning||affectations?section('Emploi du temps',planning+affectations):''
+
 }
 function complete15(r){
  const admin=data.role==='direction',family=['parent','eleve'].includes(data.role),staff=['direction','enseignant'].includes(data.role)
@@ -45,7 +49,7 @@ function complete15(r){
   for(const c of r.contrats||[])if(c.etat==='actif')extra('Contrat '+c.id,task15('Suspendre','suspendre_contrat',ref15(c)))
  }
  if(view==='config')for(const a of r.roles||[])extra('Rôle · '+esc(a.nom),task15('Suspendre ce rôle','suspendre_role',ref15(a)))
- if(view==='saas')for(const a of r.sites||[])extra(esc(a.nom),task15(a.actif?'Suspendre le site':'Réactiver le site',a.actif?'suspendre_site':'activer_site',ref15(a)))
+ if(view==='saas')for(const a of r.sites||[])extra(esc(a.nom),task15('Désigner la direction','creer_responsable',ref15(a)+field15('responsable_initial','Identifiant de la direction du site'))+task15(a.actif&&(r.activation||[]).some(z=>z.site===a.id&&z.actif)?'Suspendre le site':'Activer le site',a.actif&&(r.activation||[]).some(z=>z.site===a.id&&z.actif)?'suspendre_site':'activer_site',ref15(a)))
  for(const f of target.querySelectorAll('form.org51')){
   f.classList.add('ins')
   const replace=(key,list,caption)=>{
