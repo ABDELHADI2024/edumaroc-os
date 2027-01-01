@@ -32,7 +32,7 @@ for role,block in zip(['parent','eleve'],Path('modules.txt').read_text().split('
   'offline':'Les contenus sont embarqués dans le HTML. Le navigateur conserve les références favorites localement.'
   }.get(key,'Vérifier le résultat visible de l’action puis changer de dossier. La production des données par le service indiqué appartient à une phase ultérieure.')
   lines.extend(['',f'## {ident} · {name}', '',f'**Chemin** `{route}` · {g}', '',f'- Données affichées ou attendues — {fields}.',f'- Action principale — {action}.',f'- Service à développer en amont — {source}.',f'- Vérification — {detail}'])
- assert len(cat[role])==len(set(x['slug'] for x in cat[role]))==40
+ assert len(cat[role])==len(set(x['slug'] for x in cat[role]))==(41 if role=='parent' else 40)
  Path(role.upper()+'.md').write_text('\n'.join(lines))
 dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)
 Path('EduMaroc-Assiduite.html').write_text(Path('layout').read_text()+'const catalog='+json.dumps(cat,ensure_ascii=False)+';\n'+Path('app.js').read_text().replace('// ATTENDANCE',Path('attendance.js').read_text())+'\n</script></body></html>')
