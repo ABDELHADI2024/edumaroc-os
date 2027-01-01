@@ -31,6 +31,7 @@ begin
  r:=public.edu_inscription('import',jsonb_build_object('rows',jsonb_build_array(x||'{"enfant":"Test rentrée","extra0":"Tennis"}')));
  select value into strict d from jsonb_array_elements(r->'rows') where value->>'enfant'='Test rentrée';
  n:=(d->>'id')::bigint;
+ perform public.edu_inscription('classe','{"annee":"2027/2028","niveau":"CM1","nom":"Recette","capacite":2}');
  perform public.edu_inscription('verifie',jsonb_build_object('id',n,'version',1));
  perform public.edu_inscription('admis',jsonb_build_object('id',n,'version',2));
  perform public.edu_inscription('inscrit',jsonb_build_object('id',n,'version',3));
