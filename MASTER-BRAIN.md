@@ -1,3 +1,7 @@
+## V4.1 · 1er janvier 2027 · Référentiel élèves
+
+Ouvrir EduMaroc-Connecte.html et consulter RECETTE-V41.md. L’inscription validée alimente une fiche par établissement et matricule. Les corrections, les comptes et les années restent distincts. La prochaine étape V4.2 concerne les familles, responsables et droits individuels. Les notes suivantes conservent l’historique de développement.
+
 ## V3.3 · Finalisation des inscriptions · 1er janvier 2027
 
 Référence actuelle dans RECETTE-V33.md. Utiliser EduMaroc-Connecte.html. Les confirmations par e-mail, documents personnalisés, matricules, signatures nominatives, dérogations et clôtures sont intégrés. La compatibilité officielle Massar reste ouverte. Conserver le design et la méthode Parent et Élève. Les paragraphes suivants présentent les jalons précédents.

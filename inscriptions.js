@@ -56,7 +56,7 @@ async function admissions(op='lire',payload={}){
  reg=next;view='inscriptions';dirty=false;epoch++;imports=null
  if(reg.eleve)return student32()
  $('screen').innerHTML='<h1>Préinscriptions</h1>'+section(esc(data.nom),'Rentrée 2027 / 2028 · Données fictives uniquement<p>'+(reg.agent?'Contrôlez les pièces avant la décision de la direction.':'Suivez chaque enfant séparément. L’admission précède l’inscription définitive.')+'</p>','hero')+
- (reg.cle?section('Code à remettre en privé','<p>Valable 72 heures. Copiez-le avant de quitter la page.</p><code>'+esc(reg.cle)+'</code>'):'')+(reg.admin?charte33()+settings32()+config31():'')+(reg.agent?section('Nouvelles familles',form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()+comparePanel33()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
+ (reg.cle?section('Code à remettre en privé','<p>Valable 72 heures. Copiez-le avant de quitter la page.</p><code>'+esc(reg.cle)+'</code>'):'')+(reg.admin?charte33()+settings32()+config31():'')+(reg.agent?section('Nouvelles familles','<details><summary>Saisir un dossier au secrétariat</summary>'+dossier()+'</details>'+form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()+comparePanel33()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
  '<h2>Dossiers · '+reg.rows.length+'</h2>'+filters31()+reg.rows.map(card31).join('')
  $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Préinscriptions','refresh()','primary')
  window.scrollTo(0,0)
@@ -82,6 +82,10 @@ async function submitIns(form,o,choice){
   resetIns();$('screen').innerHTML=section('Demande reçue · INS-'+r.id,'Conservez cette référence et contactez le secrétariat pour les pièces et le suivi.'+btn('Retour','login()'));return
  }
  if(op=='config')return admissions(op,{agent:o.agent,champs:o.champs.split('\n'),pieces:o.pieces.split('\n')})
+ if(op=='fiche'&&reg.agent&&!id){
+  if(confirm('Ajouter cette candidature à la liste des dossiers à contrôler ?'))return admissions('import',{rows:[o]})
+  return
+ }
  if(op=='fiche'){
   const frere=o.frere;delete o.frere
   if(choice=='envoye'&&!confirm('Envoyer le dossier au secrétariat ?'))return

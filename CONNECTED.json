@@ -1,0 +1,43 @@
+{
+  "flows": [
+    {
+      "id": "INS01",
+      "entree": "Accueil → Préinscriptions",
+      "action": "Brouillon, transmission, contrôle, complément, décision, inscription et réinscription",
+      "service": "Secrétariat délégué et direction",
+      "traitement": "edu_inscription et edu_invitation",
+      "validationServeur": true
+    },
+    {
+      "id": "INS02",
+      "entree": "Préinscriptions → Dossier admis",
+      "action": "Contrôler les frais, affecter ou mettre en attente, confirmer, ouvrir les accès et traiter les transferts",
+      "service": "Direction du site",
+      "traitement": "edu_inscription, edu_activation",
+      "validationServeur": true
+    },
+    {
+      "id": "INS03",
+      "entree": "Préinscriptions → Contrat et décisions",
+      "action": "Signatures, délais, dérogations, désistement, abandon et annulation",
+      "service": "Parent et direction du site",
+      "traitement": "edu_inscription et edu_delai",
+      "validationServeur": true
+    },
+    {
+      "id": "REF41",
+      "entree": "Accueil → Élèves et scolarité → Dossier",
+      "action": "Consulter, proposer et traiter une correction, affecter et archiver",
+      "service": "Établissement",
+      "traitement": "edu_referentiel",
+      "validationServeur": true
+    }
+  ],
+  "roles": {
+    "parent": "Dossiers des enfants liés et demandes de correction",
+    "eleve": "Identité personnelle et parcours autorisé",
+    "enseignant": "Liste et scolarité des classes attribuées",
+    "secretariat": "Données du site et corrections sur délégation",
+    "direction": "Administration du site, affectations, champs et archives"
+  }
+}

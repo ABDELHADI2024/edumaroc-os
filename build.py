@@ -34,7 +34,7 @@ for role,block in zip(['parent','eleve'],Path('modules.txt').read_text().split('
   lines.extend(['',f'## {ident} · {name}', '',f'**Chemin** `{route}` · {g}', '',f'- Données affichées ou attendues — {fields}.',f'- Action principale — {action}.',f'- Service à développer en amont — {source}.',f'- Vérification — {detail}'])
  assert len(cat[role])==len(set(x['slug'] for x in cat[role]))==40
  Path(role.upper()+'.md').write_text('\n'.join(lines))
-dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)
+
 Path('EduMaroc-Assiduite.html').write_text(Path('layout').read_text()+'const catalog='+json.dumps(cat,ensure_ascii=False)+';\n'+Path('app.js').read_text().replace('// ATTENDANCE',Path('attendance.js').read_text())+'\n</script></body></html>')
 staff=[
 ('ENS01','enseignant','appel','Feuille d’appel','Enseignant','Date, heure, groupe affecté, état et minutes','Brouillon ou transmission','Signalement à contrôler'),
@@ -50,4 +50,12 @@ for ident,role,slug,title,source,fields,action,result in staff:
  perms.append(dict(id=ident,profil=role,action=action,portee='Classe fictive sélectionnée',controleServeur='à réaliser'))
 for x in flows:
  if x['id'] in ['P04','E20','E21']:x['traitement']='Cycle local partagé documenté dans CIRCUIT-ABSENCES.md'
+# Le catalogue connecté est conservé même lors d’une reconstruction du prototype local.
+connected=json.loads(Path('CONNECTED.json').read_text())
+flows.extend(connected['flows'])
+for role,scope in connected['roles'].items():
+ ident='REF41-'+role
+ routes.append(dict(id=ident,role=role,group='Scolarité',title='Dossier élève',route='Accueil → Élèves et scolarité → Dossier',handler='referentiel.js'))
+ data.append(dict(id=ident,producteur='Inscription définitive',donnees=scope,destinataire=role,lecture='edu_referentiel'))
+ perms.append(dict(id=ident,profil=role,action='Consulter ou gérer',portee=scope,controleServeur='edu_referentiel'))
 dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)

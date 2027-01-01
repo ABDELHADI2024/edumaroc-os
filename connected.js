@@ -4,8 +4,8 @@ let token='',data,locked=false,view='accueil',filter='',last=0,session=0
 const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</section>',btn=(t,a,cls='')=>'<button type=button class="'+cls+'" onclick="'+a+'">'+t+'</button>',line=(t,v)=>'<div class="line row"><span>'+t+'</span><b>'+v+'</b></div>',submit=t=>'<button class=primary>'+t+'</button>',go=v=>{view=v;filter='';draw();window.scrollTo(0,0)}
 function notify(t){$('toast').textContent=t;clearTimeout(last);last=setTimeout(()=>$('toast').textContent='',5000)}
 function login(){
-token='';data=null;session++;resetIns();view='accueil';filter=''
-document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V3.3 · Espace scolaire</small>';$('tabs').innerHTML=''
+token='';data=null;session++;clear41();resetIns();view='accueil';filter=''
+document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V4.1 · Espace scolaire</small>';$('tabs').innerHTML=''
 $('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+activationForm()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
@@ -27,7 +27,7 @@ let s=session,result=await send('/rest/v1/rpc/edu_assiduite',{op,payload})
 if(s!==session)return
 data=result;if(op!='lire'){view='dossiers';filter='';notify('Enregistré dans Supabase')}draw()
 }
-function refresh(){run(()=>view=='inscriptions'?admissions():sync())}
+function refresh(){run(()=>view=='directory'?directory41():view=='inscriptions'?admissions():sync())}
 function logout(){let old=token;login();send('/auth/v1/logout?scope=local',{},old).catch(()=>notify('Session locale fermée. Déconnexion distante non confirmée.'))}
 function draw(){
 dirty=false;epoch++
@@ -42,7 +42,7 @@ if(role=='direction')pages.push(['bilan','Par élève'])
 $('tabs').innerHTML=pages.map(([v,t])=>btn(t,"go('"+v+"')",view==v?'primary':'')).join('')
 let body=''
 if(view=='accueil'){
-body=section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero')+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.')
+body=section('Élèves et scolarité',btn(role41(),'run(()=>directory41())','primary'))+section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero')+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.')
 }else if(view=='appel')body=roll()
 else if(view=='bilan')body='<h1>Par élève</h1>'+eleves.map(x=>stats(active.filter(y=>y.numero==x.numero),esc(x.nom))).join('')+btn('Imprimer','window.print()')
 else{
@@ -72,6 +72,7 @@ return section('Nouvel appel','<form id=roll><div class=grid><label>Date<input r
 document.addEventListener('submit',ev=>{
 ev.preventDefault();let f=ev.target,o=Object.fromEntries(new FormData(f))
 run(async()=>{
+if(f.classList.contains('ref41'))return submit41(f,o,ev.submitter?.value)
 if(f.classList.contains('ins'))return submitIns(f,o,ev.submitter?.value)
 if(f.id=='login'){
 let v=await send('/auth/v1/token?grant_type=password',{email:o.email.trim(),password:o.password},'')
@@ -116,7 +117,7 @@ function downloadProof(id){run(async()=>{
 })}
 document.addEventListener('input',e=>{if(e.target.form)dirty=true})
 async function poll(){
- if(view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
+ if(view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
  let stamp=epoch,s=session
  pending=true
  try{

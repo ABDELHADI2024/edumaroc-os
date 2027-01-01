@@ -678,5 +678,45 @@
     "title": "Bilan",
     "route": "#/direction/{dossier}/bilan",
     "handler": "attendance.js"
+  },
+  {
+    "id": "REF41-parent",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Dossier élève",
+    "route": "Accueil → Élèves et scolarité → Dossier",
+    "handler": "referentiel.js"
+  },
+  {
+    "id": "REF41-eleve",
+    "role": "eleve",
+    "group": "Scolarité",
+    "title": "Dossier élève",
+    "route": "Accueil → Élèves et scolarité → Dossier",
+    "handler": "referentiel.js"
+  },
+  {
+    "id": "REF41-enseignant",
+    "role": "enseignant",
+    "group": "Scolarité",
+    "title": "Dossier élève",
+    "route": "Accueil → Élèves et scolarité → Dossier",
+    "handler": "referentiel.js"
+  },
+  {
+    "id": "REF41-secretariat",
+    "role": "secretariat",
+    "group": "Scolarité",
+    "title": "Dossier élève",
+    "route": "Accueil → Élèves et scolarité → Dossier",
+    "handler": "referentiel.js"
+  },
+  {
+    "id": "REF41-direction",
+    "role": "direction",
+    "group": "Scolarité",
+    "title": "Dossier élève",
+    "route": "Accueil → Élèves et scolarité → Dossier",
+    "handler": "referentiel.js"
   }
 ]

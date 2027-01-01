@@ -593,5 +593,40 @@
     "action": "Consulter et exporter les cumuls",
     "portee": "Classe fictive sélectionnée",
     "controleServeur": "à réaliser"
+  },
+  {
+    "id": "REF41-parent",
+    "profil": "parent",
+    "action": "Consulter ou gérer",
+    "portee": "Dossiers des enfants liés et demandes de correction",
+    "controleServeur": "edu_referentiel"
+  },
+  {
+    "id": "REF41-eleve",
+    "profil": "eleve",
+    "action": "Consulter ou gérer",
+    "portee": "Identité personnelle et parcours autorisé",
+    "controleServeur": "edu_referentiel"
+  },
+  {
+    "id": "REF41-enseignant",
+    "profil": "enseignant",
+    "action": "Consulter ou gérer",
+    "portee": "Liste et scolarité des classes attribuées",
+    "controleServeur": "edu_referentiel"
+  },
+  {
+    "id": "REF41-secretariat",
+    "profil": "secretariat",
+    "action": "Consulter ou gérer",
+    "portee": "Données du site et corrections sur délégation",
+    "controleServeur": "edu_referentiel"
+  },
+  {
+    "id": "REF41-direction",
+    "profil": "direction",
+    "action": "Consulter ou gérer",
+    "portee": "Administration du site, affectations, champs et archives",
+    "controleServeur": "edu_referentiel"
   }
 ]

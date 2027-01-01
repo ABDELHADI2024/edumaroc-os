@@ -593,5 +593,40 @@
     "donnees": "Période, classe et cumuls",
     "destinataire": "direction",
     "stockage": "eduFamilyV2[dossier].school"
+  },
+  {
+    "id": "REF41-parent",
+    "producteur": "Inscription définitive",
+    "donnees": "Dossiers des enfants liés et demandes de correction",
+    "destinataire": "parent",
+    "lecture": "edu_referentiel"
+  },
+  {
+    "id": "REF41-eleve",
+    "producteur": "Inscription définitive",
+    "donnees": "Identité personnelle et parcours autorisé",
+    "destinataire": "eleve",
+    "lecture": "edu_referentiel"
+  },
+  {
+    "id": "REF41-enseignant",
+    "producteur": "Inscription définitive",
+    "donnees": "Liste et scolarité des classes attribuées",
+    "destinataire": "enseignant",
+    "lecture": "edu_referentiel"
+  },
+  {
+    "id": "REF41-secretariat",
+    "producteur": "Inscription définitive",
+    "donnees": "Données du site et corrections sur délégation",
+    "destinataire": "secretariat",
+    "lecture": "edu_referentiel"
+  },
+  {
+    "id": "REF41-direction",
+    "producteur": "Inscription définitive",
+    "donnees": "Administration du site, affectations, champs et archives",
+    "destinataire": "direction",
+    "lecture": "edu_referentiel"
   }
 ]

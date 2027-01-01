@@ -35,7 +35,7 @@ async def main():
   await d.get_by_text('Excel · Importer',exact=False).click()
   async with d.expect_download() as x:await d.get_by_text('Exporter les dossiers').click()
   path=await (await x.value).path()
-  await d.locator('input[accept=".xlsx"]').set_input_files(path)
+  await d.get_by_label('Ouvrir un classeur').set_input_files(path)
   await d.get_by_text('Vérifier les lignes').click()
   await d.locator('#review').get_by_text(name,exact=False).first.wait_for()
   print('Export et aperçu XLSX OK',flush=True)

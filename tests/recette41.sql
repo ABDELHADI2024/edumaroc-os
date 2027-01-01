@@ -45,6 +45,13 @@ begin
  assert (select archive from edu_demo.identites41 where id=uid41);
  perform public.edu_referentiel('restaurer',b||'{"version":6}');
  assert not (select archive from edu_demo.identites41 where id=uid41);
+ perform public.edu_referentiel('champ','{"champ":"Club QA41"}');
+ perform public.edu_referentiel('complement',b||'{"version":7,"champ":"Club QA41","valeur":"Lecture"}');
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-parent'),true);
+ select value into strict r from jsonb_array_elements(public.edu_referentiel()->'rows') where value->>'id'=uid41::text;
+ assert r->'complements'->>'Club QA41'='Lecture';
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-enseignant'),true);
+ assert not (public.edu_referentiel()?'champs41');
 end;$$;
 select 'V4.1 OK' as bilan;
 rollback;

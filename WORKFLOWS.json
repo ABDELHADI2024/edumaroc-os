@@ -702,5 +702,13 @@
     "service": "Parent et direction du site",
     "traitement": "edu_inscription et edu_delai",
     "validationServeur": true
+  },
+  {
+    "id": "REF41",
+    "entree": "Accueil → Élèves et scolarité → Dossier",
+    "action": "Consulter, proposer et traiter une correction, affecter et archiver",
+    "service": "Établissement",
+    "traitement": "edu_referentiel",
+    "validationServeur": true
   }
 ]
