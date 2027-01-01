@@ -845,5 +845,13 @@
     "route": "Accueil → Qualite des donnees",
     "handler": "dossiers47.js",
     "mode": "audit"
+  },
+  {
+    "id": "DIR51",
+    "role": "direction",
+    "group": "Organisation",
+    "title": "Organisation scolaire",
+    "route": "Accueil → Organisation scolaire",
+    "handler": "organisation51.js"
   }
 ]

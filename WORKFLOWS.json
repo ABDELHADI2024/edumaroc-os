@@ -815,5 +815,13 @@
     "traitement": "Direction uniquement · lecture des liens, mandats et documents",
     "service": "edu_dossiers",
     "validationServeur": true
+  },
+  {
+    "id": "DIR51",
+    "entree": "Accueil → Organisation scolaire",
+    "action": "Organisation scolaire",
+    "traitement": "Calendriers, référentiels et classes du site · places issues de cycle32",
+    "service": "edu_organisation",
+    "validationServeur": true
   }
 ]

@@ -77,4 +77,9 @@ for ident,role,mode,title in [('P24','parent','docs','Documents de mes enfants')
   original=next((a for a in collection if a['id']==ident),None)
   if original is None:collection.append(dict(id=ident,**entry))
   else:original['connecte']=entry
+for collection,entry in [(routes,dict(role='direction',group='Organisation',title='Organisation scolaire',route='Accueil → Organisation scolaire',handler='organisation51.js')),
+ (data,dict(producteur='Direction',donnees='Calendriers, référentiels et classes du site · places issues de cycle32',destinataire='direction',lecture='edu_organisation')),
+ (perms,dict(profil='direction',action='Organisation scolaire',portee='Direction du site · ajout, renommage, ordre, archivage',controleServeur='edu_organisation')),
+ (flows,dict(entree='Accueil → Organisation scolaire',action='Organisation scolaire',traitement='Calendriers, référentiels et classes du site · places issues de cycle32',service='edu_organisation',validationServeur=True))]:
+ if not any(a['id']=='DIR51' for a in collection):collection.append(dict(id='DIR51',**entry))
 dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)

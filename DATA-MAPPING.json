@@ -731,5 +731,12 @@
     "donnees": "Direction uniquement · lecture des liens, mandats et documents",
     "destinataire": "direction",
     "lecture": "edu_dossiers"
+  },
+  {
+    "id": "DIR51",
+    "producteur": "Direction",
+    "donnees": "Calendriers, référentiels et classes du site · places issues de cycle32",
+    "destinataire": "direction",
+    "lecture": "edu_organisation"
   }
 ]

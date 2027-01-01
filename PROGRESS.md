@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V5.1 · Référentiels (mode série)
+
+Voir RECETTE-V51.md et docs/livraisons/V5.1/REPRISE.md. Branche opencode/v5-1-referentiels issue de opencode/v4-8-coherence. Migration edu_organisation écrite non appliquée, module Direction organisation51.js, catalogue DIR51, places issues de classes32/cycle32. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS. Suite : V5.2 affectations, V5.3 planning, V5.4 conflits, V5.5 publication.
+
 ## 1er janvier 2027 · V4.8 · Tranche 1 (mode série)
 
 Voir RECETTE-V48.md et docs/livraisons/V4.8/REPRISE.md. Branche opencode/v4-8-coherence issue de develop 504afa8. Migration 202701010015_audit_liens_mandats_documents_v48.sql écrite, non appliquée au DEV partagé ; écran DIR48 et catalogue régénéré ; node tests.cjs RÉUSSI. SQL et navigateur NON TESTÉS sur edumaroc-dev. Tranches suivantes : invariants fiches/classes/places/soldes, V4.5, V4.6, V4.7, règles versionnées. V4.3 reportée.

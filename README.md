@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V5.1 · Référentiels (mode série)
+
+Voir RECETTE-V51.md et docs/livraisons/V5.1/REPRISE.md. Branche opencode/v5-1-referentiels issue de opencode/v4-8-coherence. Rejouer `python build.py`, `python build_connected.py`, `node tests.cjs`, `node tests/connected.cjs`. Migration écrite non appliquée au DEV partagé.
+
 ## 1er janvier 2027 · V4.8 · Tranche 1 (mode série)
 
 Voir RECETTE-V48.md et docs/livraisons/V4.8/REPRISE.md. Branche opencode/v4-8-coherence, base develop 504afa8. `python build.py` puis `node tests.cjs` pour rejouer les contrôles locaux. La migration edu_audit48 est écrite mais non appliquée au DEV partagé ; aucun secret dans le dépôt. V4.3 reste reportée.

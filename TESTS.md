@@ -1,3 +1,7 @@
+## V5.1 · Référentiels · Contrôles
+
+`python build.py`, `python build_connected.py`, `node tests.cjs`, `node tests/connected.cjs` : **RÉUSSI**. Migration edu_organisation et scénarios navigateur sur edumaroc-dev : **NON TESTÉ**. Voir RECETTE-V51.md et docs/livraisons/V5.1/REPRISE.md.
+
 ## V4.8 · Tranche 1 · Contrôles
 
 `node tests.cjs` : 160 pages contrôlées, scénarios partagés et séparation des dossiers, appel, catalogue DIR48, migration et fonctions audit RÉUSSI. `python build.py` : RÉUSSI. Non testé : exécution SQL de edu_audit48 sur base isolée, scénarios navigateur DIR48 et révocation sur edumaroc-dev (accès dashboard absent). Voir RECETTE-V48.md.

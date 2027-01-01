@@ -85,3 +85,21 @@ for(const fn of ['audit47','page48','detailEnfant48','renderAnomalies48']){
 }
 assert(!d47.includes('prompt('),'prompt natif interdit dans dossiers47.js')
 console.log('V4.8 · catalogs, migration et fonctions audit OK')
+
+// --- V5.1 · référentiels d'organisation ---
+for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  const d51=JSON.parse(fs.readFileSync(f,'utf8')).find(x=>x.id==='DIR51')
+  assert(d51,'DIR51 absent de '+f)
+  if(d51.role||d51.profil||d51.destinataire)assert((d51.role||d51.profil||d51.destinataire)==='direction','DIR51 pas direction dans '+f)
+}
+assert(fs.existsSync('supabase/migrations/202701010016_organisation_v51.sql'),'migration V5.1 absente')
+const sql51=fs.readFileSync('supabase/migrations/202701010016_organisation_v51.sql','utf8')
+for(const t of ['edu_org51.calendriers','edu_org51.referentiels','edu_org51.journal51','public.edu_organisation','edu_demo.classes32','edu_demo.cycle32']){
+  assert(sql51.includes(t),'référence '+t+' absente de la migration V5.1')
+}
+const org51=fs.readFileSync('organisation51.js','utf8')
+for(const fn of ['home51','page51','draw51','nav51']){
+  assert(org51.includes('function '+fn),'fonction '+fn+' absente de organisation51.js')
+}
+assert(fs.readFileSync('build_connected.py','utf8').includes("'organisation51'"),'organisation51.js non intégré au HTML connecté')
+console.log('V5.1 · référentiels, catalogue et module OK')

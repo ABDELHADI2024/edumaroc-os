@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V5.1 · Référentiels d'organisation
+
+Schéma edu_org51, fonction public.edu_organisation bornée à la direction du site, calendriers et jours ouvrés, listes administrables avec motif et journal, classes32/cycle32 conservés comme source unique des places. Module organisation51.js, onglet Direction, route DIR51, tests locaux et recette RECETTE-V51.md. Migration écrite non appliquée.
+
 ## 1er janvier 2027 · V4.8 · Tranche 1
 
 Audit des liens Auth, mandats par enfant et documents : schéma edu_audit48 (7 fonctions bornées au site et à auth.uid()), écran Qualité des données DIR48 dans dossiers47.js, route et catalogs régénérés, tests de cohérence V4.8 dans tests.cjs, recette RECETTE-V48.md et point de reprise docs/livraisons/V4.8/REPRISE.md. Aucune application au DEV partagé ni déploiement.

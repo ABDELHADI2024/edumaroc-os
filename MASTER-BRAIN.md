@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V5.1 · Référentiels d'organisation (mode série)
+
+Branche opencode/v5-1-referentiels issue de opencode/v4-8-coherence. Migration 202701010016_organisation_v51.sql écrite non appliquée, module Direction organisation51.js, onglet Organisation, route DIR51, classes32 et cycle32 conservés comme source unique des places. Recette RECETTE-V51.md et point de reprise docs/livraisons/V5.1/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.
+
 ## 1er janvier 2027 · V4.8 · Intégrité et cohérence (mode série)
 
 Base develop 504afa8, branche opencode/v4-8-coherence. Tranche 1 livrée : audit des liens Auth, mandats par enfant et documents (schéma edu_audit48, migration écrite non appliquée), écran Direction → Qualité des données (DIR48) avec vue générale, anomalies, détail et révocation journalisée. Parcours et limites dans RECETTE-V48.md, point de reprise dans docs/livraisons/V4.8/REPRISE.md. Tests locaux node tests.cjs RÉUSSI ; SQL et navigateur NON TESTÉS sur edumaroc-dev sans accès dashboard. V4.3 reste reportée.

@@ -731,5 +731,12 @@
     "action": "Qualite des donnees",
     "portee": "Direction uniquement · lecture des liens, mandats et documents",
     "controleServeur": "edu_dossiers"
+  },
+  {
+    "id": "DIR51",
+    "profil": "direction",
+    "action": "Organisation scolaire",
+    "portee": "Direction du site · ajout, renommage, ordre, archivage",
+    "controleServeur": "edu_organisation"
   }
 ]
