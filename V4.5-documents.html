@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduMaroc OS · Documents & archives V4.5</title>
+<style>
+:root{--navy:#10283f;--green:#168779;--bg:#f3f6f8;--ink:#203243;--muted:#6b7d8d;--line:#dce5eb;--white:#fff;--red:#b83c45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}header strong{font-size:18px}header small{opacity:.75;display:block}.wrap{max-width:1180px;margin:26px auto;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 5px 20px #1a38500a}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:700;color:var(--muted)}input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);min-width:0}textarea{min-height:72px}.btn{border:0;border-radius:8px;background:var(--green);color:white;padding:10px 15px;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf1f4;color:var(--navy)}.btn.danger{background:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.muted{color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:9px;cursor:pointer}.tab.active{background:var(--navy);color:#fff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{font-size:24px;display:block}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:var(--muted)}.pill{border-radius:30px;padding:3px 8px;background:#edf3f5;font-size:12px}.error{color:var(--red)}.notice{padding:10px 12px;background:#edf6f4;border-radius:8px;margin:10px 0}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0 0 12px}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}}@media(max-width:460px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.wrap{padding:0 10px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><strong>EduMaroc OS</strong><small>Documents & archivage intelligent · V4.5</small></div><div id="account" class="muted"></div></header>
+<main class="wrap">
+<section id="config" class="panel">
+<h2>Connexion au service documentaire</h2>
+<p class="muted">Renseignez la configuration publique de votre projet Supabase. Utilisez uniquement l’URL et la clé publishable/anon. Ne mettez jamais une service_role key dans cette page.</p>
+<div class="grid">
+<div class="field"><label>URL Supabase</label><input id="url" placeholder="https://xxxx.supabase.co"></div>
+<div class="field"><label>Clé publishable / anon</label><input id="key" type="password" placeholder="sb_publishable_…"></div>
+<div class="field"><label>Email</label><input id="email" type="email" autocomplete="username"></div>
+<div class="field"><label>Mot de passe</label><input id="password" type="password" autocomplete="current-password"></div>
+</div>
+<div class="actions" style="margin-top:14px"><button class="btn" id="connect">Se connecter</button><button class="btn secondary" id="saveConfig">Enregistrer la configuration sur cet appareil</button></div>
+<div id="authMsg" class="muted" role="status"></div>
+</section>
+<section id="app" class="hidden">
+<div class="panel">
+<div class="row"><div><h2>Centre documentaire</h2><div class="muted">Les résultats et téléchargements sont filtrés par les règles RLS Supabase.</div></div><div class="actions"><select id="school"></select><button class="btn secondary" id="refresh">Actualiser</button><button class="btn secondary" id="logout">Déconnexion</button></div></div>
+<div class="stats" style="margin-top:16px"><div class="stat"><b id="total">0</b><span class="muted">Documents accessibles</span></div><div class="stat"><b id="active">0</b><span class="muted">Actifs / publiés</span></div><div class="stat"><b id="archived">0</b><span class="muted">Archivés</span></div></div>
+<div class="tabs"><button class="tab active" data-scope="all">Tous</button><button class="tab" data-scope="student">Dossiers individuels</button><button class="tab" data-scope="school">Archives établissement</button></div>
+<div class="grid"><div class="field"><label>Recherche</label><input id="search" placeholder="Titre ou description"></div><div class="field"><label>Statut</label><select id="status"><option value="">Tous les statuts</option><option>draft</option><option>pending</option><option>published</option><option>active</option><option>archived</option></select></div><div class="field"><label>Catégorie</label><select id="category"><option value="">Toutes les catégories</option></select></div></div>
+</div>
+<section id="uploadPanel" class="panel hidden">
+<h2>Ajouter un document</h2>
+<p class="muted">Dépôt autorisé pour les profils direction, secrétariat et vie scolaire selon les permissions du serveur.</p>
+<div class="grid">
+<div class="field"><label>Périmètre</label><select id="scope"><option value="student">Dossier individuel</option><option value="school">Archive établissement</option></select></div>
+<div class="field" id="studentField"><label>Référence élève (identifiant interne)</label><input id="studentRef" placeholder="Référence interne de l’élève"></div>
+<div class="field"><label>Catégorie</label><select id="uploadCategory"></select></div>
+<div class="field"><label>Date du document</label><input id="docDate" type="date"></div>
+<div class="field"><label>Titre</label><input id="title" maxlength="200" required></div>
+<div class="field"><label>Confidentialité</label><select id="confidentiality"><option value="internal">Interne</option><option value="restricted">Restreint</option><option value="medical">Médical</option></select></div>
+<div class="field"><label>Fichier (PDF, JPG, PNG · 15 Mo max)</label><input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></div>
+<div class="field"><label>Description</label><textarea id="description"></textarea></div>
+</div>
+<div class="actions" style="margin-top:14px"><button class="btn" id="upload">Déposer le document</button><span id="uploadMsg" class="muted"></span></div>
+</section>
+<div class="panel table-wrap"><table><thead><tr><th>Document</th><th>Périmètre</th><th>Catégorie</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="muted">Connectez-vous pour afficher les documents.</td></tr></tbody></table></div>
+</section>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+let sb=null,docs=[],cats=[],members=[],scopeFilter='all',schoolId='';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=(id,s,err=false)=>{ $(id).textContent=s;$(id).className=err?'error':'' };
+const rolesCanUpload=['direction','secretariat','student_life'];
+function activeMembership(){return members.find(m=>m.school_id===schoolId&&m.active)}
+function canUpload(){return rolesCanUpload.includes(activeMembership()?.role)}
+function categoryOptions(scope,select){select.innerHTML=cats.filter(c=>c.scope===scope&&c.active).map(c=>'<option value="'+c.id+'">'+esc(c.label)+'</option>').join('')}
+function refreshCategories(){let scope=$('scope').value;categoryOptions(scope,$('uploadCategory'));$('studentField').classList.toggle('hidden',scope==='school');$('category').innerHTML='<option value="">Toutes les catégories</option>'+cats.filter(c=>c.school_id===schoolId&&c.scope!=='').map(c=>'<option value="'+c.id+'">'+esc(c.label)+'</option>').join('')}
+async function load(){
+ const {data:m,error:me}=await sb.from('edu_doc_memberships').select('school_id,site_id,role,active').eq('active',true);
+ if(me)throw me;members=m||[];const schools=[...new Set(members.map(x=>x.school_id))];
+ if(!schools.length){$('school').innerHTML='';throw new Error("Aucune appartenance active n'est associée à ce compte. Un administrateur doit créer le rattachement Auth → établissement.");}
+ if(!schools.includes(schoolId))schoolId=schools[0];
+ $('school').innerHTML=schools.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');$('school').value=schoolId;
+ const {data:c,error:ce}=await sb.from('edu_doc_categories').select('*').eq('school_id',schoolId).eq('active',true).order('label');
+ if(ce)throw ce;cats=c||[];refreshCategories();
+ const {data:d,error:de}=await sb.from('edu_documents').select('id,school_id,site_id,scope,student_ref,category_id,title,description,document_date,status,confidentiality,created_at,current_version_id').eq('school_id',schoolId).neq('status','deleted').order('created_at',{ascending:false}).limit(500);
+ if(de)throw de;docs=d||[];
+ $('uploadPanel').classList.toggle('hidden',!canUpload());
+ render();
+}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),st=$('status').value,cat=$('category').value;
+ const list=docs.filter(d=>(scopeFilter==='all'||d.scope===scopeFilter)&&(!q||(d.title+' '+(d.description||'')).toLowerCase().includes(q))&&(!st||d.status===st)&&(!cat||d.category_id===cat));
+ $('total').textContent=docs.length;$('active').textContent=docs.filter(d=>['active','published'].includes(d.status)).length;$('archived').textContent=docs.filter(d=>d.status==='archived').length;
+ $('rows').innerHTML=list.length?list.map(d=>{let c=cats.find(x=>x.id===d.category_id);return '<tr><td><b>'+esc(d.title)+'</b><div class="muted">'+esc(d.description||'')+'</div></td><td><span class="pill">'+(d.scope==='student'?'Individuel':'Établissement')+'</span></td><td>'+esc(c?.label||'—')+'</td><td>'+esc(d.document_date||'—')+'</td><td><span class="pill">'+esc(d.status)+'</span></td><td><div class="actions"><button class="btn secondary" data-open="'+d.id+'">Ouvrir</button>'+(canUpload()&&d.status!=='archived'?'<button class="btn secondary" data-archive="'+d.id+'">Archiver</button>':'')+'</div></td></tr>'}).join(''):'<tr><td colspan="6" class="muted">Aucun document correspondant à vos droits et filtres.</td></tr>';
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDoc(b.dataset.open));document.querySelectorAll('[data-archive]').forEach(b=>b.onclick=()=>archiveDoc(b.dataset.archive));
+}
+async function openDoc(id){
+ const d=docs.find(x=>x.id===id);if(!d?.current_version_id)return alert('Aucune version disponible.');
+ const {data:v,error}=await sb.from('edu_document_versions').select('storage_path,original_name').eq('id',d.current_version_id).single();
+ if(error)return alert(error.message);
+ const {data:u,error:ue}=await sb.storage.from('edu-documents').createSignedUrl(v.storage_path,90);
+ if(ue)return alert(ue.message);
+ await sb.from('edu_document_events').insert({document_id:id,school_id:schoolId,event_type:'downloaded',details:{version_id:d.current_version_id}});
+ window.open(u.signedUrl,'_blank','noopener');
+}
+async function archiveDoc(id){
+ if(!confirm('Archiver ce document ? Il restera dans l’historique.'))return;
+ const {error}=await sb.from('edu_documents').update({status:'archived',archived_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',id);
+ if(error)return alert(error.message);
+ await sb.from('edu_document_events').insert({document_id:id,school_id:schoolId,event_type:'archived'});
+ await load();
+}
+async function uploadDoc(){
+ const file=$('file').files[0],scope=$('scope').value,title=$('title').value.trim(),student=$('studentRef').value.trim();
+ if(!file||!title)return msg('uploadMsg','Titre et fichier obligatoires.',true);
+ if(scope==='student'&&!student)return msg('uploadMsg','Référence élève obligatoire pour un dossier individuel.',true);
+ const mime=file.type.toLowerCase(),allowed=['application/pdf','image/jpeg','image/png'];
+ if(!allowed.includes(mime)||file.size>15*1024*1024)return msg('uploadMsg','Format non autorisé ou fichier supérieur à 15 Mo.',true);
+ $('upload').disabled=true;msg('uploadMsg','Dépôt en cours…');
+ try{
+  const {data:userData}=await sb.auth.getUser(),uid=userData.user.id;
+  const {data:d,error:de}=await sb.from('edu_documents').insert({school_id:schoolId,scope,student_ref:scope==='student'?student:null,category_id:$('uploadCategory').value||null,title,description:$('description').value,document_date:$('docDate').value||null,confidentiality:$('confidentiality').value,status:'pending',created_by:uid,updated_by:uid}).select().single();
+  if(de)throw de;
+  const versionId=crypto.randomUUID(),path=schoolId+'/'+d.id+'/'+versionId;
+  const {error:ue}=await sb.storage.from('edu-documents').upload(path,file,{contentType:mime,upsert:false});
+  if(ue){await sb.from('edu_documents').update({status:'deleted',deleted_at:new Date().toISOString()}).eq('id',d.id);throw ue;}
+  const {data:v,error:ve}=await sb.from('edu_document_versions').insert({id:versionId,document_id:d.id,school_id:schoolId,storage_path:path,original_name:file.name,mime_type:mime,size_bytes:file.size,uploaded_by:uid,version_no:1}).select().single();
+  if(ve)throw ve;
+  const {error:upd}=await sb.from('edu_documents').update({current_version_id:v.id,updated_by:uid}).eq('id',d.id);
+  if(upd)throw upd;
+  await sb.from('edu_document_events').insert({document_id:d.id,school_id:schoolId,event_type:'uploaded',details:{version:1}});
+  msg('uploadMsg','Document déposé. Il est en attente de validation.');$('title').value='';$('description').value='';$('file').value='';await load();
+ }catch(e){msg('uploadMsg,e.message||'Erreur de dépôt.',true)}finally{$('upload').disabled=false}
+}
+function setup(){
+ $('connect').onclick=async()=>{try{let url=$('url').value.trim(),key=$('key').value.trim();if(!url||!key)throw new Error('URL et clé publique requises.');sb=createClient(url,key);const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)throw error;$('config').classList.add('hidden');$('app').classList.remove('hidden');$('account').textContent=$('email').value;await load()}catch(e){msg('authMsg',e.message,true)}};
+ $('saveConfig').onclick=()=>{localStorage.setItem('edumaroc_doc_url',$('url').value.trim());localStorage.setItem('edumaroc_doc_key',$('key').value.trim());msg('authMsg','Configuration enregistrée sur cet appareil.')};
+ $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+ $('refresh').onclick=()=>load().catch(e=>alert(e.message));$('school').onchange=()=>{schoolId=$('school').value;load().catch(e=>alert(e.message))};
+ $('scope').onchange=refreshCategories;$('upload').onclick=uploadDoc;
+ ['search','status','category'].forEach(id=>$(id).addEventListener('input',render));
+ document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scopeFilter=b.dataset.scope;document.querySelectorAll('[data-scope]').forEach(x=>x.classList.toggle('active',x===b));render()});
+ $('url').value=localStorage.getItem('edumaroc_doc_url')||'';$('key').value=localStorage.getItem('edumaroc_doc_key')||'';
+}
+setup();
+</script>
+</body></html>
