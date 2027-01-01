@@ -1,3 +1,7 @@
+## V14 · Applications iOS et Android · Contrôles
+
+python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs : **RÉUSSI**. Tests navigateur mobile et appareils physiques : **NON TESTÉ**. Voir RECETTE-V14.md et docs/livraisons/V14/REPRISE.md.
+
 ## V13 · Super Admin et abonnements · Contrôles
 
 python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs : **RÉUSSI**. Migration edu_saas et navigateur sur edumaroc-dev : **NON TESTÉ**. Voir RECETTE-V13.md et docs/livraisons/V13/REPRISE.md.

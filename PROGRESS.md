@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V14 · Applications iOS et Android (mode série)
+
+Voir RECETTE-V14.md et docs/livraisons/V14/REPRISE.md. Branche opencode/v14-mobile issue de opencode/v13-superadmin. PWA manifest + service worker intégrés. Tests locaux RÉUSSI ; tests mobile et appareils physiques NON TESTÉS. Suite : V15 validation générale et production.
+
 ## 1er janvier 2027 · V13 · Super Admin, clients et abonnements (mode série)
 
 Voir RECETTE-V13.md et docs/livraisons/V13/REPRISE.md. Branche opencode/v13-superadmin issue de opencode/v12-config. Migration edu_saas13 écrite non appliquée, module saas13.js, route SA13. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS. Suite : V14 applications mobiles, V15 production.

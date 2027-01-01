@@ -1563,4 +1563,6 @@ function nav13(){
  return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
 }
 
-</script></body></html>
+</script><link rel="manifest" href="manifest.json">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/service-worker.js").catch(()=>{})}</script>
+</body></html>

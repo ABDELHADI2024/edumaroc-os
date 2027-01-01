@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V14 · Applications iOS et Android (mode série)
+
+Branche opencode/v14-mobile issue de opencode/v13-superadmin. Aucune migration SQL. PWA : manifest.json, service-worker.js, intégration dans EduMaroc-Connecte.html (manifest + enregistrement service worker). Choix d'intégration documenté : PWA, application installée, binaire de test, publication réelle distincts. Recette RECETTE-V14.md, reprise docs/livraisons/V14/REPRISE.md. Tests locaux RÉUSSI ; tests navigateur mobile et appareils physiques NON TESTÉS.
+
 ## 1er janvier 2027 · V13 · Super Admin, clients et abonnements (mode série)
 
 Branche opencode/v13-superadmin issue de opencode/v12-config. Migration 202701010026_saas_v13.sql écrite non appliquée, fonction public.edu_saas, clients, sites, abonnements, offres catalogue, facturation SaaS simulée, module saas13.js, route SA13. Recette RECETTE-V13.md, reprise docs/livraisons/V13/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.

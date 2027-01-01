@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V14 · Applications iOS et Android
+
+PWA : manifest.json, service-worker.js, intégration dans EduMaroc-Connecte.html. Choix d'intégration documenté. Aucun certificat ni publication.
+
 ## 1er janvier 2027 · V13 · Super Admin et abonnements
 
 Schéma edu_saas13, fonction public.edu_saas, clients, sites, abonnements, offres catalogue, facturation SaaS simulée, module saas13.js, route SA13. Migration écrite non appliquée.

@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V14 · Applications iOS et Android (mode série)
+
+Voir RECETTE-V14.md et docs/livraisons/V14/REPRISE.md. Branche opencode/v14-mobile issue de opencode/v13-superadmin. Rejouer python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs. Aucun secret dans le dépôt.
+
 ## 1er janvier 2027 · V13 · Super Admin, clients et abonnements (mode série)
 
 Voir RECETTE-V13.md et docs/livraisons/V13/REPRISE.md. Branche opencode/v13-superadmin issue de opencode/v12-config. Rejouer python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs. Migration écrite non appliquée.
