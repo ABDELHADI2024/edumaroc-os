@@ -1,3 +1,7 @@
+## V12 · Paramétrage et délégations · Contrôles
+
+python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs : **RÉUSSI**. Migration edu_cfg12 et navigateur sur edumaroc-dev : **NON TESTÉ**. Voir RECETTE-V12.md et docs/livraisons/V12/REPRISE.md.
+
 ## V11 · Personnel et RH · Contrôles
 
 python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs : **RÉUSSI**. Migration edu_rh et navigateur sur edumaroc-dev : **NON TESTÉ**. Voir RECETTE-V11.md et docs/livraisons/V11/REPRISE.md.

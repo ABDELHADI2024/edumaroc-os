@@ -194,3 +194,14 @@ for(const t of ['edu_rh11.personnes','edu_rh11.contrats','public.edu_rh']){
 }
 assert(fs.readFileSync('rh11.js','utf8').includes('function page11'),'page11 absente')
 console.log('V11 · personnel et RH OK')
+
+// --- V12 · paramétrage et délégations ---
+for(const id of ['DIR12'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
+}
+const sql12=fs.readFileSync('supabase/migrations/202701010025_config_v12.sql','utf8')
+for(const t of ['edu_cfg12.roles','edu_cfg12.role_permissions','public.edu_config12']){
+  assert(sql12.includes(t),'référence '+t+' absente de la migration V12')
+}
+assert(fs.readFileSync('config12.js','utf8').includes('function page12'),'page12 absente')
+console.log('V12 · paramétrage et délégations OK')

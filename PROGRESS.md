@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V12 · Paramétrage et délégations (mode série)
+
+Voir RECETTE-V12.md et docs/livraisons/V12/REPRISE.md. Branche opencode/v12-config issue de opencode/v11-rh. Migration edu_cfg12 écrite non appliquée, module config12.js, route DIR12. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS. Suite : V13 Super Admin, V14 mobile, V15 production.
+
 ## 1er janvier 2027 · V11 · Personnel et RH (mode série)
 
 Voir RECETTE-V11.md et docs/livraisons/V11/REPRISE.md. Branche opencode/v11-rh issue de opencode/v10-services. Migration edu_rh écrite non appliquée, module rh11.js, route DIR11. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS. Suite : V12 paramétrage, V13 Super Admin, V14 mobile, V15 production.

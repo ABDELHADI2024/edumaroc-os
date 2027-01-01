@@ -871,6 +871,14 @@
     "handler": "services10.js"
   },
   {
+    "id": "DIR12",
+    "role": "direction",
+    "group": "Paramétrage",
+    "title": "Paramétrage et délégations",
+    "route": "Accueil → Paramétrage et délégations",
+    "handler": "config12.js"
+  },
+  {
     "id": "DIR11",
     "role": "direction",
     "group": "Personnel",

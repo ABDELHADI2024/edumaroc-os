@@ -754,6 +754,13 @@
     "lecture": "edu_services"
   },
   {
+    "id": "DIR12",
+    "producteur": "Direction",
+    "donnees": "Catalogue de modules, rôles, permissions et identité visuelle",
+    "destinataire": "direction",
+    "lecture": "edu_config12"
+  },
+  {
     "id": "DIR11",
     "producteur": "Direction",
     "donnees": "Personnel, contrats, congés et remplacements du site",

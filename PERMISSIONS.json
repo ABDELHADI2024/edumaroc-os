@@ -754,6 +754,13 @@
     "controleServeur": "edu_services"
   },
   {
+    "id": "DIR12",
+    "profil": "direction",
+    "action": "Paramétrage et délégations",
+    "portee": "Direction du site · refus par défaut et règles de priorité",
+    "controleServeur": "edu_config12"
+  },
+  {
     "id": "DIR11",
     "profil": "direction",
     "action": "Ressources humaines",

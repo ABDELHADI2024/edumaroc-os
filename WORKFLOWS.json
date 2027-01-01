@@ -841,6 +841,14 @@
     "validationServeur": true
   },
   {
+    "id": "DIR12",
+    "entree": "Accueil → Paramétrage et délégations",
+    "action": "Paramétrage et délégations",
+    "traitement": "Catalogue de modules, rôles et permissions",
+    "service": "edu_config12",
+    "validationServeur": true
+  },
+  {
     "id": "DIR11",
     "entree": "Accueil → Ressources humaines",
     "action": "Ressources humaines",

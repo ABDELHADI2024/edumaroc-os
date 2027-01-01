@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V12 · Paramétrage et délégations
+
+Schéma edu_cfg12, fonction public.edu_config12, modules, rôles, permissions, assignations, identité visuelle, module config12.js, route DIR12. Migration écrite non appliquée.
+
 ## 1er janvier 2027 · V11 · Personnel et RH
 
 Schéma edu_rh11, fonction public.edu_rh, personnes, contrats, congés, remplacements avec périmètre et révocation, module rh11.js, route DIR11. Migration écrite non appliquée.

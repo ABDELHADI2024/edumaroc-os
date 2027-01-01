@@ -28,6 +28,7 @@ V4.3 · Dossier scolaire et parcours académique. Peut être repris après livra
 - V9 · Communication et notifications sur opencode/v9-communication
 - V10 · Transport, cantine, garderie et activités sur opencode/v10-services
 - V11 · Personnel et ressources humaines sur opencode/v11-rh
+- V12 · Paramétrage, permissions et délégations avancées sur opencode/v12-config
 
 - V5 · Classes, matières, salles et emplois du temps
 - V6 · Devoirs et corrections
