@@ -103,3 +103,17 @@ for(const fn of ['home51','page51','draw51','nav51']){
 }
 assert(fs.readFileSync('build_connected.py','utf8').includes("'organisation51'"),'organisation51.js non intégré au HTML connecté')
 console.log('V5.1 · référentiels, catalogue et module OK')
+
+// --- V5.2 · affectations ---
+for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  const d52=JSON.parse(fs.readFileSync(f,'utf8')).find(x=>x.id==='DIR52')
+  assert(d52,'DIR52 absent de '+f)
+  if(d52.role||d52.profil||d52.destinataire)assert((d52.role||d52.profil||d52.destinataire)==='direction','DIR52 pas direction dans '+f)
+}
+assert(fs.existsSync('supabase/migrations/202701010017_affectations_v52.sql'),'migration V5.2 absente')
+const sql52=fs.readFileSync('supabase/migrations/202701010017_affectations_v52.sql','utf8')
+for(const t of ['edu_org51.affectations','public.edu_affectations','edu_demo.classes32','edu_demo.profils']){
+  assert(sql52.includes(t),'référence '+t+' absente de la migration V5.2')
+}
+for(const fn of ['page52','draw52'])assert(org51.includes('function '+fn),'fonction '+fn+' absente de organisation51.js')
+console.log('V5.2 · affectations et catalogue OK')

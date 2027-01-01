@@ -1,3 +1,7 @@
+## V5.2 · Affectations · Contrôles
+
+`python build.py`, `python build_connected.py`, `node tests.cjs`, `node tests/connected.cjs` : **RÉUSSI**. Migration edu_affectations et navigateur sur edumaroc-dev : **NON TESTÉ**. Voir RECETTE-V52.md et docs/livraisons/V5.2/REPRISE.md.
+
 ## V5.1 · Référentiels · Contrôles
 
 `python build.py`, `python build_connected.py`, `node tests.cjs`, `node tests/connected.cjs` : **RÉUSSI**. Migration edu_organisation et scénarios navigateur sur edumaroc-dev : **NON TESTÉ**. Voir RECETTE-V51.md et docs/livraisons/V5.1/REPRISE.md.

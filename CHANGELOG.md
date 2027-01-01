@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V5.2 · Affectations
+
+Table edu_org51.affectations, fonction public.edu_affectations bornée à la direction du site, contrôle de classe/année/niveau/matière/enseignant/salles, modification avec vérification de version, archivage journalisé, écran Direction DIR52 et catalogue. Migration écrite non appliquée.
+
 ## 1er janvier 2027 · V5.1 · Référentiels d'organisation
 
 Schéma edu_org51, fonction public.edu_organisation bornée à la direction du site, calendriers et jours ouvrés, listes administrables avec motif et journal, classes32/cycle32 conservés comme source unique des places. Module organisation51.js, onglet Direction, route DIR51, tests locaux et recette RECETTE-V51.md. Migration écrite non appliquée.

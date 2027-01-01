@@ -733,6 +733,13 @@
     "controleServeur": "edu_dossiers"
   },
   {
+    "id": "DIR52",
+    "profil": "direction",
+    "action": "Affectations",
+    "portee": "Direction du site · référentiels et classe vérifiés",
+    "controleServeur": "edu_affectations"
+  },
+  {
     "id": "DIR51",
     "profil": "direction",
     "action": "Organisation scolaire",

@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V5.2 · Affectations (mode série)
+
+Voir RECETTE-V52.md et docs/livraisons/V5.2/REPRISE.md. Branche opencode/v5-2-affectations issue de opencode/v5-1-referentiels. Migration edu_affectations écrite non appliquée, écran DIR52, catalogue régénéré. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS. Suite : V5.3 planning, V5.4 conflits, V5.5 publication.
+
 ## 1er janvier 2027 · V5.1 · Référentiels (mode série)
 
 Voir RECETTE-V51.md et docs/livraisons/V5.1/REPRISE.md. Branche opencode/v5-1-referentiels issue de opencode/v4-8-coherence. Migration edu_organisation écrite non appliquée, module Direction organisation51.js, catalogue DIR51, places issues de classes32/cycle32. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS. Suite : V5.2 affectations, V5.3 planning, V5.4 conflits, V5.5 publication.

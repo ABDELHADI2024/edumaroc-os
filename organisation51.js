@@ -50,6 +50,40 @@ function draw51(r){
 const date51=v=>String(v??'').slice(0,10).split('-').reverse().join('/')
 function nav51(){
  let pages=[['accueil','Accueil'],['dossiers','Registre']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['bilan','Par élève'])
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['bilan','Par élève'])
  return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+function page52(op='lire',o={}){
+ const s=session
+ return run(async()=>{
+  const r=await send('/rest/v1/rpc/edu_affectations',{op,payload:o})
+  if(s!==session)return
+  view='affectations';draw52(r)
+ })
+}
+function draw52(r){
+ const ref=t=>(r.referentiels||[]).filter(x=>x.liste===t)
+ $('tabs').innerHTML=nav51()
+ $('screen').innerHTML='<h1>Affectations · '+esc(r.site)+'</h1>'+
+  section('Affectations actives · '+(r.affectations||[]).length,(r.affectations||[]).map(a=>'<article>'+
+   line(a.annee+' · '+a.niveau+' · '+esc(a.groupe_code||'Classe entière'),a.matiere_code)+
+   line('Classe',esc((r.classes||[]).find(c=>c.id===a.classe)?.nom||a.classe))+
+   line('Volume',a.volume_horaire+' h · '+a.duree_minutes+' min')+
+   line('Salles',(a.salles||[]).join(', ')||'Non fixées')+
+   formOrg51(hidden421('ref',a.id)+hidden421('version',a.version)+motif51,action31('Archiver','archiver',false))+
+   '<details><summary>Modifier le volume</summary>'+formOrg51(hidden421('ref',a.id)+hidden421('version',a.version)+
+    '<label>Volume horaire<input required type=number min=1 max=40 name=volume_horaire value="'+a.volume_horaire+'"></label>'+
+    '<label>Durée<input required type=number min=15 max=240 name=duree_minutes value="'+a.duree_minutes+'"></label>'+motif51,
+    action31('Enregistrer','modifier'))+'</details></article>').join('')||'<p>Aucune affectation.</p>')+
+  section('Nouvelle affectation',formOrg51(
+   '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee value="2026/2027"></label>'+
+   '<label>Classe<select required name=classe>'+(r.classes||[]).map(c=>'<option value="'+c.id+'">'+esc(c.annee)+' · '+esc(c.niveau)+' · '+esc(c.nom)+'</option>').join('')+'</select></label>'+
+   '<label>Niveau<input required name=niveau placeholder="2AC"></label>'+
+   '<label>Matière<select required name=matiere_code>'+ref('matiere').map(x=>'<option value="'+esc(x.code)+'">'+esc(x.libelle)+'</option>').join('')+'</select></label>'+
+   '<label>Enseignant<select required name=enseignant>'+(r.enseignants||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.email)+'</option>').join('')+'</select></label>'+
+   '<label>Groupe<select name=groupe_code><option value="">Classe entière</option>'+ref('groupe').map(x=>'<option value="'+esc(x.code)+'">'+esc(x.libelle)+'</option>').join('')+'</select></label>'+
+   '<label>Volume horaire<input required type=number min=1 max=40 name=volume_horaire value="2"></label>'+
+   '<label>Durée en minutes<input required type=number min=15 max=240 name=duree_minutes value="60"></label>'+
+   '<label>Salles (codes séparés par des virgules)<input name=salles></label>'+
+   '<label>Contraintes<input maxlength=300 name=contraintes></label>'+motif51,action31('Créer l’affectation','ajouter')))
 }

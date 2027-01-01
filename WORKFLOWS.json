@@ -817,6 +817,14 @@
     "validationServeur": true
   },
   {
+    "id": "DIR52",
+    "entree": "Accueil → Affectations",
+    "action": "Affectations",
+    "traitement": "Année, site, niveau, classe, matière, enseignant et volume horaire",
+    "service": "edu_affectations",
+    "validationServeur": true
+  },
+  {
     "id": "DIR51",
     "entree": "Accueil → Organisation scolaire",
     "action": "Organisation scolaire",

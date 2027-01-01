@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V5.2 · Affectations (mode série)
+
+Voir RECETTE-V52.md et docs/livraisons/V5.2/REPRISE.md. Branche opencode/v5-2-affectations issue de opencode/v5-1-referentiels. Rejouer `python build.py`, `python build_connected.py`, `node tests.cjs`, `node tests/connected.cjs`. Migration écrite non appliquée.
+
 ## 1er janvier 2027 · V5.1 · Référentiels (mode série)
 
 Voir RECETTE-V51.md et docs/livraisons/V5.1/REPRISE.md. Branche opencode/v5-1-referentiels issue de opencode/v4-8-coherence. Rejouer `python build.py`, `python build_connected.py`, `node tests.cjs`, `node tests/connected.cjs`. Migration écrite non appliquée au DEV partagé.

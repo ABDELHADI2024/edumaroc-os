@@ -847,6 +847,14 @@
     "mode": "audit"
   },
   {
+    "id": "DIR52",
+    "role": "direction",
+    "group": "Organisation",
+    "title": "Affectations",
+    "route": "Accueil → Affectations",
+    "handler": "organisation51.js"
+  },
+  {
     "id": "DIR51",
     "role": "direction",
     "group": "Organisation",

@@ -77,6 +77,13 @@ for ident,role,mode,title in [('P24','parent','docs','Documents de mes enfants')
   original=next((a for a in collection if a['id']==ident),None)
   if original is None:collection.append(dict(id=ident,**entry))
   else:original['connecte']=entry
+for ident,collection,entry in [
+ ('DIR52',routes,dict(role='direction',group='Organisation',title='Affectations',route='Accueil → Affectations',handler='organisation51.js')),
+ ('DIR52',data,dict(producteur='Direction',donnees='Année, site, niveau, classe, matière, enseignant et volume horaire',destinataire='direction',lecture='edu_affectations')),
+ ('DIR52',perms,dict(profil='direction',action='Affectations',portee='Direction du site · référentiels et classe vérifiés',controleServeur='edu_affectations')),
+ ('DIR52',flows,dict(entree='Accueil → Affectations',action='Affectations',traitement='Année, site, niveau, classe, matière, enseignant et volume horaire',service='edu_affectations',validationServeur=True))
+]:
+ if not any(a['id']==ident for a in collection):collection.append(dict(id=ident,**entry))
 for collection,entry in [(routes,dict(role='direction',group='Organisation',title='Organisation scolaire',route='Accueil → Organisation scolaire',handler='organisation51.js')),
  (data,dict(producteur='Direction',donnees='Calendriers, référentiels et classes du site · places issues de cycle32',destinataire='direction',lecture='edu_organisation')),
  (perms,dict(profil='direction',action='Organisation scolaire',portee='Direction du site · ajout, renommage, ordre, archivage',controleServeur='edu_organisation')),
