@@ -847,6 +847,38 @@
     "mode": "audit"
   },
   {
+    "id": "DIR61",
+    "role": "direction",
+    "group": "Cours",
+    "title": "Cours et devoirs",
+    "route": "Accueil → Cours et devoirs",
+    "handler": "cours6.js"
+  },
+  {
+    "id": "ENS61",
+    "role": "enseignant",
+    "group": "Cours",
+    "title": "Mes cours et devoirs",
+    "route": "Accueil → Cours et devoirs",
+    "handler": "cours6.js"
+  },
+  {
+    "id": "E61",
+    "role": "eleve",
+    "group": "Travail",
+    "title": "Mes devoirs et remises",
+    "route": "Accueil → Cours et devoirs",
+    "handler": "cours6.js"
+  },
+  {
+    "id": "P61",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Devoirs de mes enfants",
+    "route": "Accueil → Cours et devoirs",
+    "handler": "cours6.js"
+  },
+  {
     "id": "DIR53",
     "role": "direction",
     "group": "Organisation",

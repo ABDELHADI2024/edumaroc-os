@@ -733,6 +733,34 @@
     "controleServeur": "edu_dossiers"
   },
   {
+    "id": "DIR61",
+    "profil": "direction",
+    "action": "Cours et devoirs",
+    "portee": "Supervision du site",
+    "controleServeur": "edu_cours"
+  },
+  {
+    "id": "ENS61",
+    "profil": "enseignant",
+    "action": "Mes cours et devoirs",
+    "portee": "Classes attribuées",
+    "controleServeur": "edu_cours"
+  },
+  {
+    "id": "E61",
+    "profil": "eleve",
+    "action": "Mes devoirs et remises",
+    "portee": "Ses seules remises",
+    "controleServeur": "edu_cours"
+  },
+  {
+    "id": "P61",
+    "profil": "parent",
+    "action": "Devoirs de mes enfants",
+    "portee": "Mandat scolarité actif, aucun dépôt au nom de l’enfant",
+    "controleServeur": "edu_cours"
+  },
+  {
     "id": "DIR53",
     "profil": "direction",
     "action": "Planning",

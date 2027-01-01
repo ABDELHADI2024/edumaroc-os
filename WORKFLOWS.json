@@ -817,6 +817,38 @@
     "validationServeur": true
   },
   {
+    "id": "DIR61",
+    "entree": "Accueil → Cours et devoirs",
+    "action": "Cours et devoirs",
+    "traitement": "Devoirs, remises et corrections du site",
+    "service": "edu_cours",
+    "validationServeur": true
+  },
+  {
+    "id": "ENS61",
+    "entree": "Accueil → Cours et devoirs",
+    "action": "Mes cours et devoirs",
+    "traitement": "Consigne, échéance, remises et corrections",
+    "service": "edu_cours",
+    "validationServeur": true
+  },
+  {
+    "id": "E61",
+    "entree": "Accueil → Cours et devoirs",
+    "action": "Mes devoirs et remises",
+    "traitement": "Devoirs publiés et ses remises",
+    "service": "edu_cours",
+    "validationServeur": true
+  },
+  {
+    "id": "P61",
+    "entree": "Accueil → Cours et devoirs",
+    "action": "Devoirs de mes enfants",
+    "traitement": "Suivi des devoirs de l’enfant",
+    "service": "edu_cours",
+    "validationServeur": true
+  },
+  {
     "id": "DIR53",
     "entree": "Accueil → Planning",
     "action": "Planning",

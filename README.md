@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V6 · Cours, devoirs et remises (mode série)
+
+Branche opencode/v6-cours-devoirs issue de opencode/v5-3-planning. Migration 202701010019_cours_v6.sql écrite non appliquée, fonction public.edu_cours, remises idempotentes, corrections diffusées uniquement après publication, module cours6.js, routes DIR61/ENS61/E61/P61. Recette RECETTE-V6.md, reprise docs/livraisons/V6/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.
+
 ## 1er janvier 2027 · V5.3–V5.5 · Planning, conflits et publication (mode série)
 
 Branche opencode/v5-3-planning issue de opencode/v5-2-affectations. Migration 202701010018_planning_v53.sql écrite non appliquée, fonction public.edu_planning, moteur de conflits bloquants, publication versionnée, routes DIR53/P53/E53. Recette RECETTE-V53.md et reprise docs/livraisons/V5.3/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.

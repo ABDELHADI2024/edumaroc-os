@@ -733,6 +733,34 @@
     "lecture": "edu_dossiers"
   },
   {
+    "id": "DIR61",
+    "producteur": "Enseignant",
+    "donnees": "Devoirs, remises et corrections du site",
+    "destinataire": "direction",
+    "lecture": "edu_cours"
+  },
+  {
+    "id": "ENS61",
+    "producteur": "Enseignant",
+    "donnees": "Consigne, échéance, remises et corrections",
+    "destinataire": "enseignant",
+    "lecture": "edu_cours"
+  },
+  {
+    "id": "E61",
+    "producteur": "Enseignant",
+    "donnees": "Devoirs publiés, ses remises et corrections diffusées",
+    "destinataire": "eleve",
+    "lecture": "edu_cours"
+  },
+  {
+    "id": "P61",
+    "producteur": "Enseignant",
+    "donnees": "Suivi des devoirs et corrections diffusées de l’enfant",
+    "destinataire": "parent",
+    "lecture": "edu_cours"
+  },
+  {
     "id": "DIR53",
     "producteur": "Direction",
     "donnees": "Séances, conflits et publications versionnées",

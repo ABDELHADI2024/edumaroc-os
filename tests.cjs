@@ -128,3 +128,14 @@ for(const t of ['edu_interne51.conflits53','public.edu_planning','edu_org51.sean
 }
 for(const fn of ['page53','draw53'])assert(org51.includes('function '+fn),'fonction '+fn+' absente de organisation51.js')
 console.log('V5.3–V5.5 · planning, conflits et publication OK')
+
+// --- V6 · cours, devoirs, remises ---
+for(const id of ['DIR61','ENS61','E61','P61'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
+}
+const sql6=fs.readFileSync('supabase/migrations/202701010019_cours_v6.sql','utf8')
+for(const t of ['edu_cours6.remises','edu_cours6.corrections','cle_idempotence','public.edu_cours']){
+  assert(sql6.includes(t),'référence '+t+' absente de la migration V6')
+}
+assert(fs.readFileSync('cours6.js','utf8').includes('function page6'),'page6 absente')
+console.log('V6 · cours, devoirs et remises OK')

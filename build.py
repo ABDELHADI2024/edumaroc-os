@@ -78,6 +78,22 @@ for ident,role,mode,title in [('P24','parent','docs','Documents de mes enfants')
   if original is None:collection.append(dict(id=ident,**entry))
   else:original['connecte']=entry
 for ident,collection,entry in [
+ ('DIR61',routes,dict(role='direction',group='Cours',title='Cours et devoirs',route='Accueil → Cours et devoirs',handler='cours6.js')),
+ ('DIR61',data,dict(producteur='Enseignant',donnees='Devoirs, remises et corrections du site',destinataire='direction',lecture='edu_cours')),
+ ('DIR61',perms,dict(profil='direction',action='Cours et devoirs',portee='Supervision du site',controleServeur='edu_cours')),
+ ('DIR61',flows,dict(entree='Accueil → Cours et devoirs',action='Cours et devoirs',traitement='Devoirs, remises et corrections du site',service='edu_cours',validationServeur=True)),
+ ('ENS61',routes,dict(role='enseignant',group='Cours',title='Mes cours et devoirs',route='Accueil → Cours et devoirs',handler='cours6.js')),
+ ('ENS61',data,dict(producteur='Enseignant',donnees='Consigne, échéance, remises et corrections',destinataire='enseignant',lecture='edu_cours')),
+ ('ENS61',perms,dict(profil='enseignant',action='Mes cours et devoirs',portee='Classes attribuées',controleServeur='edu_cours')),
+ ('ENS61',flows,dict(entree='Accueil → Cours et devoirs',action='Mes cours et devoirs',traitement='Consigne, échéance, remises et corrections',service='edu_cours',validationServeur=True)),
+ ('E61',routes,dict(role='eleve',group='Travail',title='Mes devoirs et remises',route='Accueil → Cours et devoirs',handler='cours6.js')),
+ ('E61',data,dict(producteur='Enseignant',donnees='Devoirs publiés, ses remises et corrections diffusées',destinataire='eleve',lecture='edu_cours')),
+ ('E61',perms,dict(profil='eleve',action='Mes devoirs et remises',portee='Ses seules remises',controleServeur='edu_cours')),
+ ('E61',flows,dict(entree='Accueil → Cours et devoirs',action='Mes devoirs et remises',traitement='Devoirs publiés et ses remises',service='edu_cours',validationServeur=True)),
+ ('P61',routes,dict(role='parent',group='Scolarité',title='Devoirs de mes enfants',route='Accueil → Cours et devoirs',handler='cours6.js')),
+ ('P61',data,dict(producteur='Enseignant',donnees='Suivi des devoirs et corrections diffusées de l’enfant',destinataire='parent',lecture='edu_cours')),
+ ('P61',perms,dict(profil='parent',action='Devoirs de mes enfants',portee='Mandat scolarité actif, aucun dépôt au nom de l’enfant',controleServeur='edu_cours')),
+ ('P61',flows,dict(entree='Accueil → Cours et devoirs',action='Devoirs de mes enfants',traitement='Suivi des devoirs de l’enfant',service='edu_cours',validationServeur=True)),
  ('DIR53',routes,dict(role='direction',group='Organisation',title='Planning',route='Accueil → Planning',handler='organisation51.js')),
  ('DIR53',data,dict(producteur='Direction',donnees='Séances, conflits et publications versionnées',destinataire='direction',lecture='edu_planning')),
  ('DIR53',perms,dict(profil='direction',action='Planning',portee='Direction du site · conflits bloquants',controleServeur='edu_planning')),
