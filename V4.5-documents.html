@@ -114,7 +114,7 @@ async function uploadDoc(){
   if(upd)throw upd;
   await sb.from('edu_document_events').insert({document_id:d.id,school_id:schoolId,event_type:'uploaded',details:{version:1}});
   msg('uploadMsg','Document déposé. Il est en attente de validation.');$('title').value='';$('description').value='';$('file').value='';await load();
- }catch(e){msg('uploadMsg,e.message||'Erreur de dépôt.',true)}finally{$('upload').disabled=false}
+ }catch(e){msg('uploadMsg',e.message||'Erreur de dépôt.',true)}finally{$('upload').disabled=false}
 }
 function setup(){
  $('connect').onclick=async()=>{try{let url=$('url').value.trim(),key=$('key').value.trim();if(!url||!key)throw new Error('URL et clé publique requises.');sb=createClient(url,key);const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)throw error;$('config').classList.add('hidden');$('app').classList.remove('hidden');$('account').textContent=$('email').value;await load()}catch(e){msg('authMsg',e.message,true)}};
