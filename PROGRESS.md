@@ -18,3 +18,15 @@ Appel et brouillon, transmission, contrôle, justification, nouvelle version, re
 ## Prochaine étape
 
 P08 et P09 vers E06 à E10. Relier publication du devoir par l’enseignant, remise par l’élève, correction et visibilité du retour au parent.
+
+
+## V4.5 · Documents et archivage intelligent
+
+- Spécification fonctionnelle et de sécurité : V4.5-DOCUMENTS.md.
+- Interface web autonome : V4.5-documents.html. Elle utilise Supabase Auth, les tables documentaires et le bucket privé.
+- Base de données edumaroc-dev : tables edu_doc_memberships, edu_doc_student_links, edu_doc_categories, edu_documents, edu_document_versions et edu_document_events créées avec RLS.
+- Bucket privé edu-documents créé, PDF/JPEG/PNG, 15 Mo maximum.
+- Politiques Storage et RLS ajoutées ; les comptes doivent encore recevoir leurs appartenances école/rôle et liens parent-élève/enseignant-élève.
+- Publication, archivage et restauration disponibles dans l'interface ; dépôt et lecture via Storage privé.
+- Non terminé pour production : intégration dans les routes générées P24/E32, tests de bout en bout avec plusieurs comptes Auth, gestion avancée des versions, OCR/IA et validation des règles de conservation.
+- Ne pas utiliser de données scolaires réelles avant onboarding des comptes et tests d'isolation.
