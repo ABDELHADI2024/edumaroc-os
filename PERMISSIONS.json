@@ -733,6 +733,27 @@
     "controleServeur": "edu_dossiers"
   },
   {
+    "id": "DIR91",
+    "profil": "direction",
+    "action": "Messages et notifications",
+    "portee": "Destinataires autorisés du site",
+    "controleServeur": "edu_communication"
+  },
+  {
+    "id": "P91",
+    "profil": "parent",
+    "action": "Notifications et messages",
+    "portee": "Destinataire explicitement autorisé",
+    "controleServeur": "edu_communication"
+  },
+  {
+    "id": "E91",
+    "profil": "eleve",
+    "action": "Notifications et messages",
+    "portee": "Destinataire explicitement autorisé",
+    "controleServeur": "edu_communication"
+  },
+  {
     "id": "DIR81",
     "profil": "direction",
     "action": "Facturation et encaissement",

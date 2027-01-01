@@ -78,6 +78,18 @@ for ident,role,mode,title in [('P24','parent','docs','Documents de mes enfants')
   if original is None:collection.append(dict(id=ident,**entry))
   else:original['connecte']=entry
 for ident,collection,entry in [
+ ('DIR91',routes,dict(role='direction',group='Communication',title='Messages et notifications',route='Accueil → Messages et notifications',handler='communication9.js')),
+ ('DIR91',data,dict(producteur='Direction et personnel',donnees='Annonces, messages autorisés et notifications internes',destinataire='direction',lecture='edu_communication')),
+ ('DIR91',perms,dict(profil='direction',action='Messages et notifications',portee='Destinataires autorisés du site',controleServeur='edu_communication')),
+ ('DIR91',flows,dict(entree='Accueil → Messages et notifications',action='Messages et notifications',traitement='Composition, vérification des droits et remise interne',service='edu_communication',validationServeur=True)),
+ ('P91',routes,dict(role='parent',group='Messages',title='Notifications et messages',route='Accueil → Messages et notifications',handler='communication9.js')),
+ ('P91',data,dict(producteur='Établissement',donnees='Messages remis et notifications génériques',destinataire='parent',lecture='edu_communication')),
+ ('P91',perms,dict(profil='parent',action='Notifications et messages',portee='Destinataire explicitement autorisé',controleServeur='edu_communication')),
+ ('P91',flows,dict(entree='Accueil → Messages et notifications',action='Notifications et messages',traitement='Lecture et accusé de lecture',service='edu_communication',validationServeur=True)),
+ ('E91',routes,dict(role='eleve',group='Échanges',title='Notifications et messages',route='Accueil → Messages et notifications',handler='communication9.js')),
+ ('E91',data,dict(producteur='Établissement',donnees='Messages remis et notifications génériques',destinataire='eleve',lecture='edu_communication')),
+ ('E91',perms,dict(profil='eleve',action='Notifications et messages',portee='Destinataire explicitement autorisé',controleServeur='edu_communication')),
+ ('E91',flows,dict(entree='Accueil → Messages et notifications',action='Notifications et messages',traitement='Lecture et accusé de lecture',service='edu_communication',validationServeur=True)),
  ('DIR81',routes,dict(role='direction',group='Finance',title='Facturation et encaissement',route='Accueil → Facturation et encaissement',handler='finance8.js')),
  ('DIR81',data,dict(producteur='Finance',donnees='Tarifs, factures, encaissements et mouvements en centimes',destinataire='direction',lecture='edu_finance')),
  ('DIR81',perms,dict(profil='direction',action='Facturation et encaissement',portee='Finance du site, pièces émises immuables',controleServeur='edu_finance')),

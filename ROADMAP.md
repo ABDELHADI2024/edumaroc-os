@@ -25,6 +25,7 @@ V4.3 · Dossier scolaire et parcours académique. Peut être repris après livra
 - V6 · Cours, devoirs et remises sur opencode/v6-cours-devoirs
 - V7 · Évaluations, notes et bulletins sur opencode/v7-evaluations
 - V8 · Facturation, encaissement et comptabilité sur opencode/v8-finance
+- V9 · Communication et notifications sur opencode/v9-communication
 
 - V5 · Classes, matières, salles et emplois du temps
 - V6 · Devoirs et corrections

@@ -161,3 +161,14 @@ for(const t of ['edu_interne8.solde_cents','public.edu_finance','edu_fin8.reconc
 }
 assert(fs.readFileSync('finance8.js','utf8').includes('function page8'),'page8 absente')
 console.log('V8 · finance, centimes et idempotence OK')
+
+// --- V9 · communication ---
+for(const id of ['DIR91','P91','E91'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
+}
+const sql9=fs.readFileSync('supabase/migrations/202701010022_communication_v9.sql','utf8')
+for(const t of ['edu_comm9.notifications','edu_interne9.destinataires_autorises','unique(destinataire,cle_evenement)','public.edu_communication']){
+  assert(sql9.includes(t),'référence '+t+' absente de la migration V9')
+}
+assert(fs.readFileSync('communication9.js','utf8').includes('function page9'),'page9 absente')
+console.log('V9 · communication et notifications OK')

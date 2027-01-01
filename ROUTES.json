@@ -847,6 +847,30 @@
     "mode": "audit"
   },
   {
+    "id": "DIR91",
+    "role": "direction",
+    "group": "Communication",
+    "title": "Messages et notifications",
+    "route": "Accueil → Messages et notifications",
+    "handler": "communication9.js"
+  },
+  {
+    "id": "P91",
+    "role": "parent",
+    "group": "Messages",
+    "title": "Notifications et messages",
+    "route": "Accueil → Messages et notifications",
+    "handler": "communication9.js"
+  },
+  {
+    "id": "E91",
+    "role": "eleve",
+    "group": "Échanges",
+    "title": "Notifications et messages",
+    "route": "Accueil → Messages et notifications",
+    "handler": "communication9.js"
+  },
+  {
     "id": "DIR81",
     "role": "direction",
     "group": "Finance",

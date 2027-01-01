@@ -733,6 +733,27 @@
     "lecture": "edu_dossiers"
   },
   {
+    "id": "DIR91",
+    "producteur": "Direction et personnel",
+    "donnees": "Annonces, messages autorisés et notifications internes",
+    "destinataire": "direction",
+    "lecture": "edu_communication"
+  },
+  {
+    "id": "P91",
+    "producteur": "Établissement",
+    "donnees": "Messages remis et notifications génériques",
+    "destinataire": "parent",
+    "lecture": "edu_communication"
+  },
+  {
+    "id": "E91",
+    "producteur": "Établissement",
+    "donnees": "Messages remis et notifications génériques",
+    "destinataire": "eleve",
+    "lecture": "edu_communication"
+  },
+  {
     "id": "DIR81",
     "producteur": "Finance",
     "donnees": "Tarifs, factures, encaissements et mouvements en centimes",

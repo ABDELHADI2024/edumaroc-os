@@ -817,6 +817,30 @@
     "validationServeur": true
   },
   {
+    "id": "DIR91",
+    "entree": "Accueil → Messages et notifications",
+    "action": "Messages et notifications",
+    "traitement": "Composition, vérification des droits et remise interne",
+    "service": "edu_communication",
+    "validationServeur": true
+  },
+  {
+    "id": "P91",
+    "entree": "Accueil → Messages et notifications",
+    "action": "Notifications et messages",
+    "traitement": "Lecture et accusé de lecture",
+    "service": "edu_communication",
+    "validationServeur": true
+  },
+  {
+    "id": "E91",
+    "entree": "Accueil → Messages et notifications",
+    "action": "Notifications et messages",
+    "traitement": "Lecture et accusé de lecture",
+    "service": "edu_communication",
+    "validationServeur": true
+  },
+  {
     "id": "DIR81",
     "entree": "Accueil → Facturation et encaissement",
     "action": "Facturation et encaissement",
