@@ -1,11 +1,11 @@
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),names={parent:'Parent',eleve:'Élève',enseignant:'Enseignant',direction:'Direction',surveillance:'Vie scolaire'},state={present:'Présent',controle:'À contrôler',attente:'À justifier',depose:'En cours d’examen',refuse:'Refusé',complement:'Complément demandé',accepte:'Justifié',annule:'Annulé'}
 let dirty=false,pending=false,epoch=0
 let token='',data,locked=false,view='accueil',filter='',last=0,session=0
-const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</section>',btn=(t,a,cls='')=>'<button type=button class="'+cls+'" onclick="'+a+'">'+t+'</button>',line=(t,v)=>'<div class="line row"><span>'+t+'</span><b>'+v+'</b></div>',submit=t=>'<button class=primary>'+t+'</button>',go=v=>{health44=null;settings421=null;tickets421=null;view=v;filter='';draw();window.scrollTo(0,0)}
+const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</section>',btn=(t,a,cls='')=>'<button type=button class="'+cls+'" onclick="'+a+'">'+t+'</button>',line=(t,v)=>'<div class="line row"><span>'+t+'</span><b>'+v+'</b></div>',submit=t=>'<button class=primary>'+t+'</button>',go=v=>{if(Object.hasOwn(routes15,v))return run(()=>routes15[v]());health44=null;settings421=null;tickets421=null;view=v;filter='';draw();window.scrollTo(0,0)}
 function notify(t){$('toast').textContent=t;clearTimeout(last);last=setTimeout(()=>$('toast').textContent='',5000)}
 function login(){
 token='';data=null;alerte47=null;settings421=tickets421=health44=null;session++;clear41();reset42();resetIns();view='accueil';filter=''
-document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V4.7 · Espace scolaire</small>';$('tabs').innerHTML=''
+document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>Revue V15 · Espace scolaire</small>';$('tabs').innerHTML=''
 $('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+activationForm()+familyAccess42()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
@@ -18,9 +18,9 @@ if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session t
 return val}
 async function run(f){
 if(locked)return
-locked=true;document.querySelectorAll('form.case47').forEach(f=>f.inert=true);document.querySelectorAll('button').forEach(b=>b.disabled=true)
+locked=true;document.querySelectorAll('form.case47,form.org51').forEach(f=>f.inert=true);document.querySelectorAll('button').forEach(b=>b.disabled=true)
 try{await f()}catch(err){notify(err instanceof TypeError?'Connexion impossible. Contrôlez le réseau et actualisez avant de réessayer.':err.message)}
-finally{locked=false;document.querySelectorAll('form.case47').forEach(f=>f.inert=false);document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+finally{locked=false;document.querySelectorAll('form.case47,form.org51').forEach(f=>f.inert=false);document.querySelectorAll('button').forEach(b=>b.disabled=false)}
 }
 async function sync(op='lire',payload={}){
 let s=session,result=await send('/rest/v1/rpc/edu_assiduite',{op,payload})
@@ -52,7 +52,7 @@ if(view=='communication'){page9();return}
 if(view=='services'){page10();return}
 if(view=='rh'){page11();return}
 if(view=='accueil'){
-body=home51()+home6()+home7()+home8()+home9()+home10()+home11()+home12()+home13()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
+body=planningHome15()+home51()+home6()+home7()+home8()+home9()+home10()+home11()+home12()+home13()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
 }else if(view=='appel')body=roll()
 else if(view=='bilan')body='<h1>Par élève</h1>'+eleves.map(x=>stats(active.filter(y=>y.numero==x.numero),esc(x.nom))).join('')+btn('Imprimer','window.print()')
 else{
@@ -83,7 +83,16 @@ document.addEventListener('submit',ev=>{
 ev.preventDefault();let f=ev.target,o=Object.fromEntries(new FormData(f))
 run(async()=>{
 if(f.classList.contains('case47'))return page47(view,ev.submitter.value,o)
-if(f.classList.contains('org51'))return view==='affectations'?page52(ev.submitter.value,o):view==='planning'?page53(ev.submitter.value,o):view==='cours'?page6(ev.submitter.value,o):view==='notes'?page7(ev.submitter.value,o):view==='finance'?page8(ev.submitter.value,o):view==='communication'?page9(ev.submitter.value,o):view==='services'?page10(ev.submitter.value,o):view==='rh'?page11(ev.submitter.value,o):view==='config'?page12(ev.submitter.value,o):view==='saas'?page13(ev.submitter.value,o):page51(ev.submitter.value,o)
+if(f.classList.contains('org51')){
+ const action=ev.submitter.value
+ if(['suspendre_site','suspendre_role','suspendre_contrat','avoir','annuler','archiver','publier_bulletin'].includes(action)&&!confirm('Confirmer cette opération ?'))return
+ if(view==='planning'&&action==='creer'){
+  const a=planningChoices.find(a=>String(a.id)===o.affectation)
+  if(!a)throw Error('Affectation requise')
+  Object.assign(o,{classe:a.classe,annee:a.annee,matiere_code:a.matiere_code,enseignant:a.enseignant})
+ }
+ return routes15[view](action,o)
+}
 if(f.classList.contains('config421'))return submit421(f,o,ev.submitter?.value)
 if(f.classList.contains('health44'))return submit44(f,o,ev.submitter?.value)
 if(f.classList.contains('form42'))return submit42(f,o,ev.submitter?.value)
@@ -92,6 +101,13 @@ if(f.classList.contains('ins'))return submitIns(f,o,ev.submitter?.value)
 if(f.id=='login'){
 let v=await send('/auth/v1/token?grant_type=password',{email:o.email.trim(),password:o.password},'')
 userId=v.user.id;token=v.access_token;f.reset()
+const context=await send('/rest/v1/rpc/edu_contexte',{})
+if(context.role==='super_admin'){
+ data={role:'super_admin',site:null,eleves:[],lignes:[]}
+ $('head').innerHTML='<div class=row>EduMaroc · Plateforme '+btn('Déconnexion','logout()')+'</div>'
+ return page13()
+}
+contexte15=context
 try{await sync()}catch(e){
  if(e.message!=='Profil non affecté')throw e
  $('screen').innerHTML=section('Adresse confirmée','<p>Votre compte est créé. Pour protéger les dossiers, votre école doit encore vous attribuer un accès Parent ou Élève.</p><p>Demandez à la direction le code individuel correspondant à cette adresse, puis ouvrez « Activer le compte confirmé » ci-dessous.</p>'+btn('Déconnexion','logout()'))+activationForm()
@@ -132,7 +148,7 @@ function downloadProof(id){run(async()=>{
 })}
 document.addEventListener('input',e=>{if(e.target.form)dirty=true})
 async function poll(){
- if(Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||view==='communication'||view==='services'||view==='rh'||view==='config'||view==='saas'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
+ if(data?.role==="super_admin"||Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||view==='communication'||view==='services'||view==='rh'||view==='config'||view==='saas'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
  let stamp=epoch,s=session
  pending=true
  try{

@@ -1,11 +1,23 @@
-// EduMaroc OS · Service Worker V14 · PWA limité (pas de cache de dossiers sensibles)
-const CACHE='edumaroc-v14'
-const ASSETS=['/','manifest.json','icon-192.png','icon-512.png']
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))})
+// Cache propre au chemin de cette installation. Jamais de requête Auth ou RPC.
+const prefix='edumaroc-'+self.registration.scope+'-'
+const cacheName=prefix+'revue-1'
+const shell=['EduMaroc-Connecte.html','manifest.json','edu-icon.svg'].map(x=>new URL(x,self.registration.scope).href)
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(shell))))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k)
+ await self.clients.claim()
+})()))
 self.addEventListener('fetch',e=>{
-  const url=new URL(e.request.url)
-  if(url.origin!==location.origin)return
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>new Response('Hors ligne · EduMaroc OS',{status:503}))))
+ const req=e.request
+ if(req.method!=='GET'||!shell.includes(req.url)||req.headers.has('authorization'))return
+ e.respondWith((async()=>{
+  const cache=await caches.open(cacheName)
+  try{
+   const res=await fetch(req)
+   if(res.ok&&res.type==='basic'&&!res.redirected&&!/no-store|private/i.test(res.headers.get('cache-control')||''))await cache.put(req,res.clone())
+   return res
+  }catch{
+   return await cache.match(req)||new Response('Connexion nécessaire',{status:503})
+  }
+ })())
 })
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))))})
-// Pas de push, pas de synchronisation de dossiers médicaux/financiers hors ligne.

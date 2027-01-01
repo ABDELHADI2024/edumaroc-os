@@ -1,3 +1,7 @@
+## Revue V4.8 à V15 · Production bloquée
+
+12 migrations validées en base isolée, 42 contrôles SQL, 8 recettes historiques et 28 vues Chromium. Auth simulée. Priorités restantes — droits V12, activation effective V13 et recette Supabase avec comptes de test. V4.3 reportée. Les indications historiques ci-dessous sont à lire avec la [roadmap révisée](docs/livraisons/REVUE/REPRISE.md) et les [preuves](docs/livraisons/REVUE/preuves.txt).
+
 # V15 · Dossier de décision · Préparation de production
 
 ## État de la livraison

@@ -3,20 +3,21 @@ function home9(){
 }
 function page9(op='lire',o={}){
  const s=session
- return run(async()=>{
+ return (async()=>{
+  epoch++;dirty=false
   const r=await send('/rest/v1/rpc/edu_communication',{op,payload:o})
   if(s!==session)return
-  view='communication';draw9(r)
- })
+  view='communication';draw9(r);complete15(r)
+ })()
 }
 function draw9(r){
  $('tabs').innerHTML=nav9()
  const staff=['direction','secretariat','enseignant'].includes(data.role)
  let h='<h1>Communication · '+esc(r.site||'')+'</h1>'+
   section('Notifications · '+(r.non_lues??0)+' non lues',(r.notifications||[]).map(n=>
-   '<article>'+line(n.titre,n.etat)+'<small>'+esc(n.corps)+'</small>'+
+   '<article>'+row15(n.titre,n.etat)+'<small>'+esc(n.corps)+'</small>'+
    formOrg51(hidden421('cle',n.cle_evenement),action31('Marquer lu','marquer_lu',false))+'</article>').join('')||'<p>Aucune notification.</p>')+
-  section('Boîte de réception',(r.messages||[]).map(m=>'<article>'+line(m.objet,m.type)+'<p>'+esc(m.corps)+'</p></article>').join('')||'<p>Aucun message.</p>')
+  section('Boîte de réception',(r.messages||[]).map(m=>'<article>'+row15(m.objet,m.type)+'<p>'+esc(m.corps)+'</p></article>').join('')||'<p>Aucun message.</p>')
  if(staff)h+=section('Composer un message',formOrg51(
   '<label>Type<select name=type><option>annonce</option><option>circulaire</option><option>conversation</option></select></label>'+
   '<label>Objet<input required maxlength=180 name=objet></label><label>Corps<textarea required maxlength=4000 name=corps></textarea></label>'+

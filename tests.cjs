@@ -73,8 +73,8 @@ for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.
   if(d48.role||d48.profil||d48.destinataire)assert((d48.role||d48.profil||d48.destinataire)==='direction','DIR48 pas direction dans '+f)
   if(d48.validationServeur!==undefined)assert(d48.validationServeur===true,'DIR48 sans contrôle serveur')
 }
-assert(fs.existsSync('supabase/migrations/202701010015_audit_liens_mandats_documents_v48.sql'),'migration V4.8 absente')
-const sql=fs.readFileSync('supabase/migrations/202701010015_audit_liens_mandats_documents_v48.sql','utf8')
+assert(fs.existsSync('supabase/migrations/20270101210015_audit_liens_mandats_documents_v48.sql'),'migration V4.8 absente')
+const sql=fs.readFileSync('supabase/migrations/20270101210015_audit_liens_mandats_documents_v48.sql','utf8')
 for(const fn of ['audit_auth_profils','audit_mandats_enfant','audit_documents','detail_enfant','revoquer_mandat_enfant','reactiver_mandat_enfant','revoquer_lien_document']){
   assert(sql.includes('edu_audit48.'+fn),'fonction '+fn+' absente de la migration')
 }
@@ -92,8 +92,8 @@ for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.
   assert(d51,'DIR51 absent de '+f)
   if(d51.role||d51.profil||d51.destinataire)assert((d51.role||d51.profil||d51.destinataire)==='direction','DIR51 pas direction dans '+f)
 }
-assert(fs.existsSync('supabase/migrations/202701010016_organisation_v51.sql'),'migration V5.1 absente')
-const sql51=fs.readFileSync('supabase/migrations/202701010016_organisation_v51.sql','utf8')
+assert(fs.existsSync('supabase/migrations/20270101210016_organisation_v51.sql'),'migration V5.1 absente')
+const sql51=fs.readFileSync('supabase/migrations/20270101210016_organisation_v51.sql','utf8')
 for(const t of ['edu_org51.calendriers','edu_org51.referentiels','edu_org51.journal51','public.edu_organisation','edu_demo.classes32','edu_demo.cycle32']){
   assert(sql51.includes(t),'référence '+t+' absente de la migration V5.1')
 }
@@ -110,8 +110,8 @@ for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.
   assert(d52,'DIR52 absent de '+f)
   if(d52.role||d52.profil||d52.destinataire)assert((d52.role||d52.profil||d52.destinataire)==='direction','DIR52 pas direction dans '+f)
 }
-assert(fs.existsSync('supabase/migrations/202701010017_affectations_v52.sql'),'migration V5.2 absente')
-const sql52=fs.readFileSync('supabase/migrations/202701010017_affectations_v52.sql','utf8')
+assert(fs.existsSync('supabase/migrations/20270101210017_affectations_v52.sql'),'migration V5.2 absente')
+const sql52=fs.readFileSync('supabase/migrations/20270101210017_affectations_v52.sql','utf8')
 for(const t of ['edu_org51.affectations','public.edu_affectations','edu_demo.classes32','edu_demo.profils']){
   assert(sql52.includes(t),'référence '+t+' absente de la migration V5.2')
 }
@@ -122,7 +122,7 @@ console.log('V5.2 · affectations et catalogue OK')
 for(const id of ['DIR53','P53','E53'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql53=fs.readFileSync('supabase/migrations/202701010018_planning_v53.sql','utf8')
+const sql53=fs.readFileSync('supabase/migrations/20270101210018_planning_v53.sql','utf8')
 for(const t of ['edu_interne51.conflits53','public.edu_planning','edu_org51.seance_exceptions','edu_org51.publications']){
   assert(sql53.includes(t),'référence '+t+' absente de la migration planning')
 }
@@ -133,7 +133,7 @@ console.log('V5.3–V5.5 · planning, conflits et publication OK')
 for(const id of ['DIR61','ENS61','E61','P61'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql6=fs.readFileSync('supabase/migrations/202701010019_cours_v6.sql','utf8')
+const sql6=fs.readFileSync('supabase/migrations/20270101210019_cours_v6.sql','utf8')
 for(const t of ['edu_cours6.remises','edu_cours6.corrections','cle_idempotence','public.edu_cours']){
   assert(sql6.includes(t),'référence '+t+' absente de la migration V6')
 }
@@ -144,7 +144,7 @@ console.log('V6 · cours, devoirs et remises OK')
 for(const id of ['DIR71','ENS71','E71','P71'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql7=fs.readFileSync('supabase/migrations/202701010020_notes_v7.sql','utf8')
+const sql7=fs.readFileSync('supabase/migrations/20270101210020_notes_v7.sql','utf8')
 for(const t of ['edu_notes7.moyenne_identite','public.edu_notes','statut in (','round(sum((n.valeur*20/e.bareme)*e.coefficient)/sum(e.coefficient),2)']){
   assert(sql7.includes(t),'référence '+t+' absente de la migration V7')
 }
@@ -155,7 +155,7 @@ console.log('V7 · évaluations, notes et bulletins OK')
 for(const id of ['DIR81','P81'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql8=fs.readFileSync('supabase/migrations/202701010021_finance_v8.sql','utf8')
+const sql8=fs.readFileSync('supabase/migrations/20270101210021_finance_v8.sql','utf8')
 for(const t of ['edu_interne8.solde_cents','public.edu_finance','edu_fin8.reconciliation32','montant_cents bigint not null check(montant_cents>0)']){
   assert(sql8.includes(t),'référence '+t+' absente de la migration V8')
 }
@@ -166,7 +166,7 @@ console.log('V8 · finance, centimes et idempotence OK')
 for(const id of ['DIR91','P91','E91'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql9=fs.readFileSync('supabase/migrations/202701010022_communication_v9.sql','utf8')
+const sql9=fs.readFileSync('supabase/migrations/20270101210022_communication_v9.sql','utf8')
 for(const t of ['edu_comm9.notifications','edu_interne9.destinataires_autorises','unique(destinataire,cle_evenement)','public.edu_communication']){
   assert(sql9.includes(t),'référence '+t+' absente de la migration V9')
 }
@@ -177,7 +177,7 @@ console.log('V9 · communication et notifications OK')
 for(const id of ['DIR101','P101','E101'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql10=fs.readFileSync('supabase/migrations/202701010023_services_v10.sql','utf8')
+const sql10=fs.readFileSync('supabase/migrations/20270101210023_services_v10.sql','utf8')
 for(const t of ['edu_serv10.parametres','edu_serv10.inscriptions','public.edu_services','Aucune inscription automatique']){
   assert(sql10.includes(t),'référence '+t+' absente de la migration V10')
 }
@@ -188,7 +188,7 @@ console.log('V10 · services activables et capacité OK')
 for(const id of ['DIR11'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql11=fs.readFileSync('supabase/migrations/202701010024_rh_v11.sql','utf8')
+const sql11=fs.readFileSync('supabase/migrations/20270101210024_rh_v11.sql','utf8')
 for(const t of ['edu_rh11.personnes','edu_rh11.contrats','public.edu_rh']){
   assert(sql11.includes(t),'référence '+t+' absente de la migration V11')
 }
@@ -199,7 +199,7 @@ console.log('V11 · personnel et RH OK')
 for(const id of ['DIR12'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql12=fs.readFileSync('supabase/migrations/202701010025_config_v12.sql','utf8')
+const sql12=fs.readFileSync('supabase/migrations/20270101210025_config_v12.sql','utf8')
 for(const t of ['edu_cfg12.roles','edu_cfg12.role_permissions','public.edu_config12']){
   assert(sql12.includes(t),'référence '+t+' absente de la migration V12')
 }
@@ -210,7 +210,7 @@ console.log('V12 · paramétrage et délégations OK')
 for(const id of ['SA13'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
   assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
 }
-const sql13=fs.readFileSync('supabase/migrations/202701010026_saas_v13.sql','utf8')
+const sql13=fs.readFileSync('supabase/migrations/20270101210026_saas_v13.sql','utf8')
 for(const t of ['edu_saas13.clients','edu_saas13.sites','public.edu_saas','edu_saas13.est_super_admin']){
   assert(sql13.includes(t),'référence '+t+' absente de la migration V13')
 }

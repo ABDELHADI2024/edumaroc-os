@@ -1,0 +1,183 @@
+160 pages contrôlées
+V4.8 · catalogs, migration et fonctions audit OK
+V5.1 · référentiels, catalogue et module OK
+V5.2 · affectations et catalogue OK
+V5.3–V5.5 · planning, conflits et publication OK
+V6 · cours, devoirs et remises OK
+V7 · évaluations, notes et bulletins OK
+V8 · finance, centimes et idempotence OK
+V9 · communication et notifications OK
+V10 · services activables et capacité OK
+V11 · personnel et RH OK
+V12 · paramétrage et délégations OK
+V13 · Super Admin et abonnements OK
+Scénarios partagés et séparation des dossiers OK
+Appel, doublons, restriction, complément, refus, acceptation, annulation et statistiques OK
+HTML connecté : connexion et 5 profils simulés OK
+=== webnative ===
+PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+OK 20270101210015_audit_liens_mandats_documents_v48.sql
+OK 20270101210016_organisation_v51.sql
+OK 20270101210017_affectations_v52.sql
+OK 20270101210018_planning_v53.sql
+OK 20270101210019_cours_v6.sql
+OK 20270101210020_notes_v7.sql
+OK 20270101210021_finance_v8.sql
+OK 20270101210022_communication_v9.sql
+OK 20270101210023_services_v10.sql
+OK 20270101210024_rh_v11.sql
+OK 20270101210025_config_v12.sql
+OK 20270101210026_saas_v13.sql
+PASS organisation lecture
+PASS affectations lecture
+PASS planning lecture
+PASS cours lecture
+PASS notes lecture
+PASS finance lecture
+PASS communication lecture
+PASS services lecture
+PASS rh lecture
+PASS config12 lecture
+PASS saas lecture
+PASS audit Auth + documents + mandats
+PASS audit refus Salé et Riad
+PASS suspension et reprise
+PASS contexte
+PASS référentiels
+PASS affectation
+PASS séance conflit publication
+PASS devoir et doublon de remise
+PASS correction privée
+PASS notes 13,33 et bulletin
+PASS facture 1000 - 100 - 300 - 600 MAD et rejeu
+PASS annonce classe et lecture parent
+PASS cantine et réinscription
+PASS RH contrat suspension
+PASS rôle délégation suspension
+PASS console client site abonnement suspension activation
+PASS organisation refus deux sites
+PASS affectations refus deux sites
+PASS planning refus deux sites
+PASS cours refus deux sites
+PASS notes refus deux sites
+PASS finance refus deux sites
+PASS communication refus deux sites
+PASS services refus deux sites
+PASS rh refus deux sites
+PASS config12 refus deux sites
+PASS saas refus deux sites
+PASS super admin hors métier
+PASS refus de modification après publication
+PASS révocation immédiate famille et réactivation
+PASS dernier mandat retiré, annonce et notification masquées
+RESULT 42 0
+WEB OK agdal-direction audit
+WEB OK agdal-direction organisation
+WEB OK agdal-direction affectations
+WEB OK agdal-direction planning
+WEB OK agdal-direction cours
+WEB OK agdal-direction notes
+WEB OK agdal-direction finance
+WEB OK agdal-direction communication
+WEB OK agdal-direction services
+WEB OK agdal-direction rh
+WEB OK agdal-direction config
+WEB OK agdal-parent planning
+WEB OK agdal-parent cours
+WEB OK agdal-parent notes
+WEB OK agdal-parent finance
+WEB OK agdal-parent communication
+WEB OK agdal-parent services
+WEB OK agdal-eleve planning
+WEB OK agdal-eleve cours
+WEB OK agdal-eleve notes
+WEB OK agdal-eleve communication
+WEB OK agdal-eleve services
+WEB OK agdal-enseignant planning
+WEB OK agdal-enseignant cours
+WEB OK agdal-enseignant notes
+WEB OK sale-direction planning
+WEB OK sale-direction finance
+WEB OK plateforme saas
+ERREURS []
+=== histnative ===
+PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+OK 20270101210015_audit_liens_mandats_documents_v48.sql
+OK 20270101210016_organisation_v51.sql
+OK 20270101210017_affectations_v52.sql
+OK 20270101210018_planning_v53.sql
+OK 20270101210019_cours_v6.sql
+OK 20270101210020_notes_v7.sql
+OK 20270101210021_finance_v8.sql
+OK 20270101210022_communication_v9.sql
+OK 20270101210023_services_v10.sql
+OK 20270101210024_rh_v11.sql
+OK 20270101210025_config_v12.sql
+OK 20270101210026_saas_v13.sql
+PASS historique 31
+PASS historique 32
+PASS historique 33
+PASS historique 41
+PASS historique 42
+PASS historique 421
+PASS historique 44
+PASS historique 47
+=== pglite ===
+OK 20270101210015_audit_liens_mandats_documents_v48.sql
+OK 20270101210016_organisation_v51.sql
+OK 20270101210017_affectations_v52.sql
+OK 20270101210018_planning_v53.sql
+OK 20270101210019_cours_v6.sql
+OK 20270101210020_notes_v7.sql
+OK 20270101210021_finance_v8.sql
+OK 20270101210022_communication_v9.sql
+OK 20270101210023_services_v10.sql
+OK 20270101210024_rh_v11.sql
+OK 20270101210025_config_v12.sql
+OK 20270101210026_saas_v13.sql
+PASS organisation lecture
+PASS affectations lecture
+PASS planning lecture
+PASS cours lecture
+PASS notes lecture
+PASS finance lecture
+PASS communication lecture
+PASS services lecture
+PASS rh lecture
+PASS config12 lecture
+PASS saas lecture
+PASS audit Auth + documents + mandats
+PASS audit refus Salé et Riad
+PASS suspension et reprise
+PASS contexte
+PASS référentiels
+PASS affectation
+PASS séance conflit publication
+PASS devoir et doublon de remise
+PASS correction privée
+PASS notes 13,33 et bulletin
+PASS facture 1000 - 100 - 300 - 600 MAD et rejeu
+PASS annonce classe et lecture parent
+PASS cantine et réinscription
+PASS RH contrat suspension
+PASS rôle délégation suspension
+PASS console client site abonnement suspension activation
+PASS organisation refus deux sites
+PASS affectations refus deux sites
+PASS planning refus deux sites
+PASS cours refus deux sites
+PASS notes refus deux sites
+PASS finance refus deux sites
+PASS communication refus deux sites
+PASS services refus deux sites
+PASS rh refus deux sites
+PASS config12 refus deux sites
+PASS saas refus deux sites
+PASS super admin hors métier
+PASS refus de modification après publication
+PASS révocation immédiate famille et réactivation
+PASS dernier mandat retiré, annonce et notification masquées
+RESULT 42 0
+=== pwa2 ===
+158.0.8127.0 ['/test/EduMaroc-Connecte.html', '/test/manifest.json', '/test/edu-icon.svg']
+PASS coque hors ligne sans dossier

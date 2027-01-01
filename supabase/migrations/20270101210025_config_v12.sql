@@ -78,6 +78,7 @@ declare
 begin
  select * into strict p from edu_demo.profils where auth_id=auth.uid();
  if op is null or length(payload::text)>4500 then raise exception 'Requête invalide';end if;
+ if p.fonction<>'direction' then raise exception 'Direction requise';end if;
  if op='lire' then
   return jsonb_build_object('site',p.site,'role',p.fonction,
    'modules',coalesce((select jsonb_agg(to_jsonb(z) order by z.pole,z.module) from edu_cfg12.modules z where z.site=p.site),'[]'),
@@ -90,7 +91,7 @@ begin
  if op='creer_role' then
   if payload->>'nom' is null then raise exception 'Nom du rôle requis';end if;
   insert into edu_cfg12.roles(site,nom,base_role,date_debut,date_fin)
-  values(p.site,payload->>'nom',coalesce(payload->>'base_role','direction'),nullif(payload->>'date_debut','')::date,nullif(payload->>'date_fin','')::date)
+  values(p.site,payload->>'nom',coalesce(payload->>'base_role','surveillance'),coalesce(nullif(payload->>'date_debut','')::date,current_date),nullif(payload->>'date_fin','')::date)
   returning * into r;
  elsif op='ajouter_permission' then
   select * into r from edu_cfg12.roles where id=ref and site=p.site for update;
@@ -99,12 +100,13 @@ begin
   values(r.id,payload->>'action',payload->>'portee')
   on conflict do nothing;
  elsif op='attribuer_role' then
+  if not exists(select from edu_cfg12.roles where id=ref and site=p.site and actif) or not exists(select from edu_demo.profils where id=payload->>'profil' and site=p.site and id<>p.id and fonction<>'super_admin') then raise exception 'Délégation refusée';end if;
   insert into edu_cfg12.role_assignments(role,profil,portee,valeur,date_debut,date_fin)
   values(ref,payload->>'profil',payload->>'portee',payload->>'valeur',
-   nullif(payload->>'date_debut','')::date,nullif(payload->>'date_fin','')::date);
+   coalesce(nullif(payload->>'date_debut','')::date,current_date),nullif(payload->>'date_fin','')::date);
  elsif op='suspendre_role' then
   update edu_cfg12.roles set actif=false,date_fin=coalesce(nullif(payload->>'date_fin','')::date,current_date)
-  where id=ref and site=p.site returning *;
+  where id=ref and site=p.site ;
   if not found then raise exception 'Rôle introuvable';end if;
  elsif op='activer_module' then
   if payload->>'module' is null then raise exception 'Module requis';end if;

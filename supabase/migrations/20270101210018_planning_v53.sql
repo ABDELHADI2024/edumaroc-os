@@ -71,7 +71,7 @@ returns text[] language sql stable security definer set search_path='' as $$
  )x;
 $$;
 revoke all on function edu_interne51.conflits53(text,text,bigint,int,time,time,text,text,text,date,date) from public,anon,authenticated;
-grant execute on function edu_interne51.conflits53(text,text,bigint,int,time,time,text,text,text,date,date) to authenticated;
+
 
 create function edu_interne51.planning(op text,payload jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
@@ -82,22 +82,26 @@ declare
  ref bigint:=(payload->>'ref')::bigint;
 begin
  select * into strict p from edu_demo.profils where auth_id=auth.uid();
+ if p.fonction='super_admin' then raise exception 'Console plateforme uniquement';end if;
  if op is null or length(payload::text)>4500 then raise exception 'Requête invalide';end if;
  if op='lire' then
   return jsonb_build_object('site',p.site,'role',p.fonction,
    'seances',coalesce((select jsonb_agg(to_jsonb(z) order by z.jour_semaine,z.debut,z.id)
     from edu_org51.seances z where z.site=p.site and z.etat=(case when p.fonction='direction' then z.etat else 'publie' end)
-      and (p.fonction='direction' or exists(select 1 from edu_demo.parcours41 u
-       where u.identite=(payload->>'enfant')::bigint and u.classe=z.classe and u.sortie is null
+      and (p.fonction='direction' or p.fonction='enseignant' and z.enseignant=p.id or exists(select 1 from edu_demo.parcours41 u
+       where edu_demo.enfant_ok(p,u.identite) and (payload->>'enfant' is null or u.identite=(payload->>'enfant')::bigint) and u.classe=z.classe and u.sortie is null
        and (p.fonction='eleve' and u.eleve=p.id or p.fonction='parent' and exists(
         select 1 from edu_demo.liens42 l join edu_demo.adultes42 a on a.id=l.adulte
         where l.enfant=u.identite and a.profil=p.id and edu_demo.actif42(l) and 'scolarite'=any(l.droits)))))),'[]'),
    'publications',(select coalesce(jsonb_agg(to_jsonb(q) order by q.id desc),'[]') from
-    (select * from edu_org51.publications where site=p.site order by id desc limit 10)q));
+    (select * from edu_org51.publications where site=p.site and p.fonction='direction' order by id desc limit 10)q));
  end if;
  if p.fonction<>'direction' then raise exception 'Accès réservé à la direction';end if;
  if motif is null or length(motif)>300 then raise exception 'Motif obligatoire';end if;
+ perform 1 from edu_demo.sites where id=p.site for update;
  if op='creer' then
+  if not exists(select from edu_org51.affectations a where a.site=p.site and a.id=(payload->>'affectation')::bigint and a.actif and not a.archive and a.classe=(payload->>'classe')::bigint and a.annee=payload->>'annee' and a.enseignant=payload->>'enseignant' and a.matiere_code=payload->>'matiere_code' and (cardinality(a.salles)=0 or payload->>'salle_code'=any(a.salles))) then raise exception 'Affectation incompatible';end if;
+  if nullif(payload->>'salle_code','') is not null and not exists(select from edu_org51.referentiels where site=p.site and liste='salle' and code=payload->>'salle_code' and actif and not archive) then raise exception 'Salle indisponible';end if;
   if (payload->>'fin')::time<=(payload->>'debut')::time then raise exception 'Horaires invalides';end if;
   select edu_interne51.conflits53(p.site,payload->>'annee',(payload->>'classe')::bigint,
    (payload->>'jour')::int,(payload->>'debut')::time,(payload->>'fin')::time,coalesce(payload->>'semaine','T'),

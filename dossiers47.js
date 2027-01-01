@@ -1,4 +1,4 @@
-const titles47={docs:'Documents',trans:'Transferts',fusion:'Doublons et fusion',audit:'Qualite des donnees'}
+const titles47={docs:'Documents',trans:'Transferts',fusion:'Doublons et fusion',audit:'Qualité des données'}
 function home47(){
  const role=data.role
  const items=role==='direction'?['docs','trans','fusion','audit']:role==='surveillance'?['fusion']:['parent','eleve'].includes(role)?['docs','trans']:[]
@@ -96,7 +96,7 @@ function audit47(r,admin,op){
     line('Profils e-mail non confirmé',(auth.profils_email_non_confirme||[]).length)+
     line('Documents orphelins',(docs.documents_orphelins||[]).length)+
     line('Documents sans version',(docs.documents_sans_version||[]).length)+
-    line('Brouillons exposés',(docs.brouillons_visibles||[]).length)+
+    line('Brouillons à contrôler',(docs.brouillons_visibles||[]).length)+
     line('Documents d’enfants archivés',(docs.documents_enfants_archives||[]).length))
   html+=section('Anomalies',renderAnomalies48(auth,docs))
   if(r.detail)html+=section('Détail · '+esc(r.detail.identite.matricule)+' · '+esc(r.detail.identite.site),detailEnfant48(r.detail,admin))
@@ -111,7 +111,7 @@ function renderAnomalies48(auth,docs){
     ['Profils e-mail non confirmé',auth.profils_email_non_confirme,z=>line(esc(z.email),z.fonction+' · '+z.site)],
     ['Documents orphelins',docs.documents_orphelins,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)],
     ['Documents sans version',docs.documents_sans_version,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)],
-    ['Brouillons exposés aux familles',docs.brouillons_visibles,z=>line(esc(z.titre),'réf. '+z.student_ref)],
+    ['Brouillons à contrôler aux familles',docs.brouillons_visibles,z=>line(esc(z.titre),'réf. '+z.student_ref)],
     ['Documents d’enfants archivés',docs.documents_enfants_archives,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)]
   ]
   for(const [t,rows,fn] of groups)if(rows&&rows.length)a+='<h4>'+t+'</h4>'+rows.map(fn).join('')
@@ -126,33 +126,34 @@ function detailEnfant48(d,admin){
   h+=(d.mandats&&d.mandats.length?d.mandats.map(m=>{
     let act=admin?(m.suspendu?form47({lien:m.id,identite:d.identite.id},reason48+action31('Réactiver le mandat','reactiver_mandat',false)):
       form47({lien:m.id,identite:d.identite.id},reason48+action31('Révoquer le mandat','revoquer_mandat',false))):''
-    return '<article>'+line(m.adulte,m.relation+' · '+(m.droits||[]).join(', '))+badgeEtat48(m.actif,m.suspendu)+
+    return '<article>'+row15(m.adulte,m.relation+' · '+(m.droits||[]).join(', '))+badgeEtat48(m.actif,m.suspendu)+
       (m.compte_connecte?'<span>Compte connecté</span>':'<span>Aucun compte</span>')+
       (m.fin?line('Échéance',date33(m.fin)):'')+act+'</article>'
   }).join(''):'<p>Aucun mandat enregistré.</p>')
+  for(const dl of d.liens_documents_obsoletes||[])h+=form47({user_id:dl.user_id,student_ref:dl.student_ref,identite:d.identite.id},action31('Retirer le lien documentaire obsolète','revoquer_document'))
   h+='<h4>Documents</h4>'
   h+=(d.documents&&d.documents.length?d.documents.map(doc=>
-    '<article>'+line(doc.titre,doc.status+' · '+doc.confidentialite)+
+    '<article>'+row15(doc.titre,doc.status+' · '+doc.confidentialite)+
     (doc.version_courante?'<span>Version courante présente</span>':'<span>Aucune version courante</span>')+
     line('Mis à jour',date33(doc.mis_a_jour))+'</article>').join(''):'<p>Aucun document.</p>')
   return h
 }
 async function page48(op='lire',x={}){
   const s=session,key=token
-  const rpc=(fn,args)=>send('/rest/v1/rpc/'+fn,args||{},key)
+  const rpc=(fn,args)=>fn.startsWith('edu_audit48.')?send('/rest/v1/rpc/edu_audit48',{op:fn.split('.')[1],payload:args},key):send('/rest/v1/rpc/'+fn,args||{},key)
   const ok=()=>data.role==='direction'
   if(op!=='lire'&&op!=='detail'&&!ok())throw Error('Accès réservé à la direction')
   if(['revoquer_mandat','revoquer_document'].includes(op)&&!confirm('Confirmer cette révocation ?'))return
   let r={}
   try{
-    if(op==='lire'){
+    {
       const [auth,docRes,dossier]=await Promise.all([
         rpc('edu_audit48.audit_auth_profils',{}),
         rpc('edu_audit48.audit_documents',{}),
         rpc('edu_dossiers',{mode:'docs',op:'lire',x:{}})
       ])
       r.auth=auth;r.documents=docRes;r.enfants=dossier.enfants||[]
-    } else if(op==='detail'){
+    } if(op==='detail'){
       r.detail=await rpc('edu_audit48.detail_enfant',{identite:x.identite})
     } else if(op==='revoquer_mandat'){
       await rpc('edu_audit48.revoquer_mandat_enfant',{lien:x.lien,motif:x.motif})

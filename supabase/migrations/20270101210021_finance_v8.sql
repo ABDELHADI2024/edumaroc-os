@@ -35,7 +35,7 @@ create index factures_site_identite_idx on edu_fin8.factures(site,identite,etat)
 create table edu_fin8.encaissements (
  id bigint generated always as identity primary key,
  facture bigint not null references edu_fin8.factures,
- reference text not null unique,
+ reference text not null,unique(facture,reference),
  montant_cents bigint not null check(montant_cents>0),
  mode text not null check(mode in ('carte','virement','espeches','cheque')),
  etat text not null default 'verifie' check(etat in ('declare','verifie','annule','rapproche','rembourse')),
@@ -48,7 +48,7 @@ create table edu_fin8.mouvements (
  site text not null, facture bigint not null references edu_fin8.factures,
  type text not null check(type in ('facture','remise','encaissement','avoir','remboursement')),
  montant_cents bigint not null,
- reference text not null unique,
+ reference text not null,unique(site,reference),
  acteur text not null references edu_demo.profils,
  instant timestamptz not null default clock_timestamp()
 );
@@ -82,26 +82,27 @@ language sql stable security definer set search_path='' as $$
      where facture=p_facture and type in ('encaissement','avoir')),0);
 $$;
 revoke all on function edu_interne8.solde_cents(bigint) from public,anon,authenticated;
-grant execute on function edu_interne8.solde_cents(bigint) to authenticated;
+
 
 create function edu_interne8.finance(op text,payload jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
  p edu_demo.profils%rowtype; f edu_fin8.factures%rowtype;
  ref bigint:=(payload->>'ref')::bigint;
- reference text:=nullif(btrim(payload->>'reference'),'');
+ vref text:=nullif(btrim(payload->>'reference'),'');
  montant bigint:=(payload->>'montant_cents')::bigint;
  motif text:=nullif(btrim(payload->>'motif'),'');
  solde bigint;
 begin
  select * into strict p from edu_demo.profils where auth_id=auth.uid();
+ if p.fonction='super_admin' then raise exception 'Console plateforme uniquement';end if;
  if op is null or length(payload::text)>4500 then raise exception 'Requête invalide';end if;
  if op='lire' then
   return jsonb_build_object('site',p.site,'role',p.fonction,
-   'factures',coalesce((select jsonb_agg(to_jsonb(z)||jsonb_build_object('solde_cents',edu_interne8.solde_cents(z.id))
+   'factures',coalesce((select jsonb_agg(to_jsonb(z)||jsonb_build_object('solde_cents',edu_interne8.solde_cents(z.id)))
     from edu_fin8.factures z where z.site=p.site and z.etat='emise'
-     and (p.fonction in ('direction','secretariat') or p.fonction='parent' and z.payeur=p.id
-      or exists(select 1 from edu_demo.profils q where q.id=z.payeur and q.auth_id=auth.uid()))),'[]'));
+     and (p.fonction in ('direction','secretariat') or p.fonction='parent' and z.payeur=p.id and edu_demo.enfant_ok(p,z.identite,'finance')
+      )),'[]'));
  end if;
  if p.fonction not in ('direction','secretariat') then raise exception 'Accès réservé à la finance du site';end if;
  if motif is null or length(motif)>300 then raise exception 'Motif obligatoire';end if;
@@ -112,33 +113,36 @@ begin
    'acompte_cents',coalesce((payload->>'acompte_cents')::bigint,0),
    'reste_cents',(payload->>'base_cents')::bigint-coalesce((payload->>'remise_cents')::bigint,0)-coalesce((payload->>'acompte_cents')::bigint,0));
  elsif op='emettre' then
-  if reference is null or montant is null or montant<=0 then raise exception 'Référence et montant requis';end if;
-  if exists(select 1 from edu_fin8.reconciliation32 where reference=reference) then raise exception 'Paiement déjà rapproché, aucune seconde dette';end if;
+  if not exists(select from edu_demo.parcours41 u join edu_demo.identites41 i on u.identite=i.id where u.site=p.site and u.annee=payload->>'annee' and u.identite=(payload->>'identite')::bigint and not i.archive and u.sortie is null) then raise exception 'Élève hors périmètre';end if;
+  if nullif(payload->>'payeur','') is not null and not exists(select from edu_demo.profils q where q.id=payload->>'payeur' and q.site=p.site and q.fonction='parent' and edu_demo.enfant_ok(q,(payload->>'identite')::bigint,'finance')) then raise exception 'Payeur non habilité';end if;
+  if vref is null or coalesce((payload->>'base_cents')::bigint,0)<=0 then raise exception 'Référence et montant requis';end if;
+  if exists(select 1 from edu_fin8.reconciliation32 r join edu_demo.candidatures c on c.id=r.dossier where r.reference=vref and c.site=p.site) then raise exception 'Paiement déjà rapproché, aucune seconde dette';end if;
   insert into edu_fin8.factures(site,annee,identite,payeur,objet,reference,base_cents,remise_cents,net_cents,echeance,etat,cree_par,emise_le)
   values(p.site,payload->>'annee',(payload->>'identite')::bigint,nullif(payload->>'payeur',''),
-   payload->>'objet',reference,(payload->>'base_cents')::bigint,coalesce((payload->>'remise_cents')::bigint,0),
+   payload->>'objet' ,vref,(payload->>'base_cents')::bigint,coalesce((payload->>'remise_cents')::bigint,0),
    (payload->>'base_cents')::bigint-coalesce((payload->>'remise_cents')::bigint,0),
    nullif(payload->>'echeance','')::date,'emise',p.id,now()) returning * into f;
   insert into edu_fin8.mouvements(site,facture,type,montant_cents,reference,acteur)
-  values(p.site,f.id,'facture',f.net_cents,reference||'-F',p.id);
+  values(p.site,f.id,'facture',f.net_cents,vref||'-F',p.id);
  elsif op='encaisser' then
-  if ref is null or reference is null or montant is null or montant<=0 then raise exception 'Facture, référence et montant requis';end if;
-  if exists(select 1 from edu_fin8.encaissements where reference=reference) then return jsonb_build_object('deja',true);end if;
+  if ref is null or vref is null or montant is null or montant<=0 then raise exception 'Facture, référence et montant requis';end if;
   select * into f from edu_fin8.factures where id=ref and site=p.site and etat='emise' for update;
   if f.id is null then raise exception 'Facture indisponible';end if;
+  if exists(select from edu_fin8.encaissements en where en.facture=f.id and en.reference=vref and en.montant_cents=montant and en.mode=coalesce(payload->>'mode','virement')) then return edu_interne8.finance('lire','{}');end if;
+  if exists(select from edu_fin8.mouvements m where m.site=p.site and m.reference=vref) then raise exception 'Référence déjà utilisée';end if;
   solde:=edu_interne8.solde_cents(f.id);
   if montant>solde then raise exception 'Montant supérieur au solde';end if;
   insert into edu_fin8.encaissements(facture,reference,montant_cents,mode,acteur)
-  values(f.id,reference,montant,coalesce(payload->>'mode','virement'),p.id);
+  values(f.id,vref,montant,coalesce(payload->>'mode','virement'),p.id);
   insert into edu_fin8.mouvements(site,facture,type,montant_cents,reference,acteur)
-  values(p.site,f.id,'encaissement',-montant,reference,p.id);
+  values(p.site,f.id,'encaissement',-montant,vref,p.id);
  elsif op='avoir' then
-  if ref is null or reference is null or montant is null or montant<=0 then raise exception 'Avoir et référence requis';end if;
+  if ref is null or vref is null or montant is null or montant<=0 then raise exception 'Avoir et référence requis';end if;
   select * into f from edu_fin8.factures where id=ref and site=p.site and etat='emise' for update;
   if f.id is null or montant>edu_interne8.solde_cents(f.id)+coalesce((select sum(montant_cents) from edu_fin8.encaissements where facture=f.id),0) then
    raise exception 'Avoir incohérent';end if;
   insert into edu_fin8.mouvements(site,facture,type,montant_cents,reference,acteur)
-  values(p.site,f.id,'avoir',-montant,reference,p.id);
+  values(p.site,f.id,'avoir',-montant,vref,p.id);
  else raise exception 'Opération refusée';end if;
  return edu_interne8.finance('lire',payload);
 end;$$;

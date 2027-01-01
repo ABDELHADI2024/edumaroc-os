@@ -1,0 +1,1 @@
+{"name":"edumaroc-recette","private":true,"dependencies":{"@electric-sql/pglite":"0.3.14","pg":"8.16.3"}}

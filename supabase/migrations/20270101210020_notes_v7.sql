@@ -64,16 +64,16 @@ revoke all on edu_notes7.regles,edu_notes7.evaluations,edu_notes7.notes,edu_note
 
 -- Normalisation vers /20 et moyenne pondérée : seules les notes 'note' entrent dans le calcul.
 -- Exemple : 8/10 coeff 1 et 12/20 coeff 2 => (16*1 + 12*2)/3 = 13,33/20.
-create function edu_notes7.moyenne_identite(p_identite bigint,p_periode text) returns numeric
+create function edu_notes7.moyenne_identite(p_identite bigint,p_periode text,p_annee text) returns numeric
 language sql stable security definer set search_path='' as $$
  select case when sum(e.coefficient)>0 then
   round(sum((n.valeur*20/e.bareme)*e.coefficient)/sum(e.coefficient),2)
   else null end
  from edu_notes7.notes n join edu_notes7.evaluations e on e.id=n.evaluation
- where n.identite=p_identite and e.periode=p_periode and e.publie and n.statut='note';
+ join edu_demo.classes32 h on h.id=e.classe where h.annee=p_annee and n.identite=p_identite and e.periode=p_periode and e.publie and n.statut='note';
 $$;
-revoke all on function edu_notes7.moyenne_identite(bigint,text) from public,anon,authenticated;
-grant execute on function edu_notes7.moyenne_identite(bigint,text) to authenticated;
+revoke all on function edu_notes7.moyenne_identite(bigint,text,text) from public,anon,authenticated;
+
 
 create schema if not exists edu_interne7;
 revoke all on schema edu_interne7 from public,anon,authenticated;
@@ -87,33 +87,18 @@ declare
  ref bigint:=(payload->>'ref')::bigint;
 begin
  select * into strict p from edu_demo.profils where auth_id=auth.uid();
+ if p.fonction='super_admin' then raise exception 'Console plateforme uniquement';end if;
  if op is null or length(payload::text)>4500 then raise exception 'Requête invalide';end if;
  if op='lire' then
   return jsonb_build_object('site',p.site,'role',p.fonction,
-   'evaluations',coalesce((select jsonb_agg(to_jsonb(z) order by z.date desc,z.id)
-    from edu_notes7.evaluations z where z.site=p.site
-     and (p.fonction in ('direction','enseignant') or z.publie)),'[]'),
-   'notes',case when p.fonction in ('direction','enseignant') then
-     coalesce((select jsonb_agg(to_jsonb(z)||jsonb_build_object('normalise20',round(z.valeur*20/e2.bareme,2))
-      from edu_notes7.notes z join edu_notes7.evaluations e2 on e2.id=z.evaluation
-      where e2.site=p.site),'[]')
-    else coalesce((select jsonb_agg(to_jsonb(z)||jsonb_build_object('normalise20',round(z.valeur*20/e2.bareme,2))
-      from edu_notes7.notes z join edu_notes7.evaluations e2 on e2.id=z.evaluation
-      where e2.site=p.site and e2.publie and z.identite=ident
-       and (p.fonction='eleve' and exists(select 1 from edu_demo.parcours41 u where u.identite=ident and u.eleve=p.id and u.sortie is null)
-        or p.fonction='parent' and exists(select 1 from edu_demo.liens42 l join edu_demo.adultes42 a on a.id=l.adulte
-         where l.enfant=ident and a.profil=p.id and edu_demo.actif42(l) and 'scolarite'=any(l.droits)))),'[]') end,
-   'moyenne',case when ident is not null then edu_notes7.moyenne_identite(ident,payload->>'periode') else null end,
-   'bulletins',coalesce((select jsonb_agg(to_jsonb(b) order by b.id desc)
-    from edu_notes7.bulletins b where b.site=p.site
-     and (p.fonction in ('direction','enseignant') and b.etat='brouillon'
-      or b.etat='publie' and (p.fonction in ('direction','enseignant')
-       or exists(select 1 from edu_demo.parcours41 u where u.identite=b.identite and u.sortie is null
-        and (p.fonction='eleve' and u.eleve=p.id or p.fonction='parent' and exists(
-         select 1 from edu_demo.liens42 l join edu_demo.adultes42 a on a.id=l.adulte
-         where l.enfant=b.identite and a.profil=p.id and edu_demo.actif42(l) and 'scolarite'=any(l.droits)))))),'[]'));
+   'evaluations',coalesce((select jsonb_agg(to_jsonb(z)) from edu_notes7.evaluations z where z.site=p.site and (edu_demo.matiere_ok(p,z.classe,z.matiere_code) or z.publie and exists(select from edu_demo.parcours41 u where u.classe=z.classe and u.sortie is null and edu_demo.enfant_ok(p,u.identite) and (ident is null or ident=u.identite)))),'[]'),
+   'notes',coalesce((select jsonb_agg(to_jsonb(z)||jsonb_build_object('normalise20',round(z.valeur*20/e2.bareme,2))) from edu_notes7.notes z join edu_notes7.evaluations e2 on e2.id=z.evaluation
+    where e2.site=p.site and (edu_demo.matiere_ok(p,e2.classe,e2.matiere_code) or e2.publie and edu_demo.enfant_ok(p,z.identite) and (ident is null or z.identite=ident))),'[]'),
+   'moyenne',case when edu_demo.enfant_ok(p,ident) then edu_notes7.moyenne_identite(ident,payload->>'periode',payload->>'annee') end,
+   'bulletins',coalesce((select jsonb_agg(to_jsonb(b)) from edu_notes7.bulletins b where b.site=p.site and (p.fonction='direction' or b.etat='publie' and edu_demo.enfant_ok(p,b.identite) and (ident is null or ident=b.identite))),'[]'));
  end if;
  if p.fonction='direction' and op='creer_evaluation' then
+  if not edu_demo.matiere_ok(p,(payload->>'classe')::bigint,payload->>'matiere_code') then raise exception 'Classe ou matière incompatible';end if;
   insert into edu_notes7.evaluations(site,classe,matiere_code,periode,type,bareme,coefficient,date,auteur)
   values(p.site,(payload->>'classe')::bigint,payload->>'matiere_code',payload->>'periode',
    coalesce(payload->>'type','controle'),(payload->>'bareme')::numeric,(payload->>'coefficient')::numeric,
@@ -123,7 +108,7 @@ begin
  if op='saisir' then
   if p.fonction not in ('enseignant','direction') then raise exception 'Réservé à l’enseignant';end if;
   select * into e from edu_notes7.evaluations where id=ref and site=p.site for update;
-  if e.id is null or e.etat='verrouille' then raise exception 'Évaluation indisponible ou verrouillée';end if;
+  if e.id is null or not edu_demo.matiere_ok(p,e.classe,e.matiere_code) or e.etat<>'brouillon' or not exists(select from edu_demo.parcours41 u join edu_demo.identites41 i on i.id=u.identite where u.classe=e.classe and u.identite=ident and u.sortie is null and not i.archive) then raise exception 'Évaluation indisponible ou verrouillée';end if;
   if (payload->>'statut')='note' and (payload->>'valeur')::numeric is not null
    and (payload->>'valeur')::numeric>e.bareme then raise exception 'Valeur supérieure au barème';end if;
   insert into edu_notes7.notes(evaluation,identite,statut,valeur,commentaire,auteur)
@@ -136,6 +121,7 @@ begin
  if op in ('valider','publier_evaluation','verrouiller') and p.fonction in ('enseignant','direction') then
   select * into e from edu_notes7.evaluations where id=ref and site=p.site for update;
   if e.id is null or e.version is distinct from (payload->>'version')::int then raise exception 'Évaluation modifiée, actualisez';end if;
+  if e.publie or not edu_demo.matiere_ok(p,e.classe,e.matiere_code) or (op='verrouiller' and e.etat<>'valide') or (op='publier_evaluation' and e.etat<>'verrouille') then raise exception 'Transition refusée';end if;
   if op='publier_evaluation' and p.fonction<>'direction' then raise exception 'Publication par la direction';end if;
   if op='valider' and e.etat<>'brouillon' then raise exception 'Déjà validée';end if;
   update edu_notes7.evaluations set
@@ -144,9 +130,10 @@ begin
   return edu_interne7.notes('lire',payload);
  end if;
  if op='publier_bulletin' and p.fonction='direction' then
+  if not edu_demo.enfant_ok(p,ident) then raise exception 'Élève indisponible';end if;
   insert into edu_notes7.bulletins(site,annee,periode,identite,moyenne,appreciation,etat,version,publie_par,publie_le)
   values(p.site,payload->>'annee',payload->>'periode',ident,
-   edu_notes7.moyenne_identite(ident,payload->>'periode'),nullif(payload->>'appreciation',''),'publie',1,p.id,now())
+   edu_notes7.moyenne_identite(ident,payload->>'periode',payload->>'annee'),nullif(payload->>'appreciation',''),'publie',1,p.id,now())
   on conflict(site,annee,periode,identite,version) do nothing;
   return edu_interne7.notes('lire',payload);
  end if;

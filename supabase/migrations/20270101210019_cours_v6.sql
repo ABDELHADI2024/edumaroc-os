@@ -86,48 +86,38 @@ declare
  ref bigint:=(payload->>'ref')::bigint;
 begin
  select * into strict p from edu_demo.profils where auth_id=auth.uid();
+ if p.fonction='super_admin' then raise exception 'Console plateforme uniquement';end if;
  if op is null or length(payload::text)>4500 then raise exception 'Requête invalide';end if;
  if op='lire' then
   return jsonb_build_object('site',p.site,'role',p.fonction,
-   'devoirs',coalesce((select jsonb_agg(to_jsonb(z) order by z.echeance)
-    from edu_cours6.devoirs z where z.site=p.site and z.etat='publie'
-     and (p.fonction in ('direction','enseignant') or exists(select 1 from edu_demo.parcours41 u
-      where u.identite=ident and u.classe=z.classe and u.sortie is null
-      and (p.fonction='eleve' and u.eleve=p.id or p.fonction='parent' and exists(
-       select 1 from edu_demo.liens42 l join edu_demo.adultes42 a on a.id=l.adulte
-       where l.enfant=u.identite and a.profil=p.id and edu_demo.actif42(l) and 'scolarite'=any(l.droits)))))),'[]'),
-   'remises',case when p.fonction in ('eleve','parent') then coalesce((select jsonb_agg(
-     to_jsonb(x)||case when y.publie then jsonb_build_object('commentaire_public',y.commentaire_public,'note',y.note) else '{}' end)
-     from edu_cours6.remises x left join edu_cours6.corrections y on y.remise=x.id
-     where x.identite=ident and (p.fonction='eleve' and x.auteur=p.id or p.fonction='parent')),'[]') else '[]' end,
-   'corriges_visibles',p.fonction in ('direction','enseignant'));
- end if;
- if ident is not null and p.fonction='parent' then
-  if not exists(select 1 from edu_demo.liens42 l join edu_demo.adultes42 a on a.id=l.adulte
-   where l.enfant=ident and a.profil=p.id and edu_demo.actif42(l) and 'scolarite'=any(l.droits)) then
-   raise exception 'Mandat scolarité requis';end if;
+   'devoirs',coalesce((select jsonb_agg(to_jsonb(z) order by z.echeance) from edu_cours6.devoirs z where z.site=p.site and
+   (p.fonction='direction' or edu_demo.matiere_ok(p,z.classe,z.matiere_code) or z.etat='publie' and z.ouverture<=now() and exists(select from edu_demo.parcours41 u where u.classe=z.classe and edu_demo.enfant_ok(p,u.identite) and u.sortie is null and (ident is null or u.identite=ident)))),'[]'),
+   'remises',coalesce((select jsonb_agg(to_jsonb(x)||case when y.publie or edu_demo.matiere_ok(p,z.classe,z.matiere_code) then jsonb_build_object('commentaire_public',y.commentaire_public,'note',y.note) else '{}'::jsonb end)
+   from edu_cours6.remises x join edu_cours6.devoirs z on z.id=x.devoir left join edu_cours6.corrections y on y.remise=x.id
+   where z.site=p.site and (edu_demo.matiere_ok(p,z.classe,z.matiere_code) or edu_demo.enfant_ok(p,x.identite) and (ident is null or x.identite=ident))),'[]'));
  end if;
  if op='creer_devoir' then
+  if not edu_demo.matiere_ok(p,(payload->>'classe')::bigint,payload->>'matiere_code') then raise exception 'Affectation requise';end if;
   if p.fonction not in ('enseignant','direction') then raise exception 'Réservé aux enseignants';end if;
   if motif is null or length(motif)>300 then raise exception 'Motif obligatoire';end if;
   select * into cl from edu_demo.classes32 where id=(payload->>'classe')::bigint and site=p.site;
   if cl.id is null then raise exception 'Classe indisponible';end if;
   insert into edu_cours6.devoirs(site,classe,matiere_code,auteur,consigne,ouverture,echeance,tolerance_min,bareme,tentatives,retard_accepte,hors_ligne)
-  values(p.site,cl.id,payload->>'matiere_code',p.id,motif,coalesce((payload->>'ouverture')::timestamptz,now()),
-   (payload->>'echeance')::timestamptz,(payload->>'tolerance')::int,nullif(payload->>'bareme','')::numeric,
-   coalesce((payload->>'tentatives')::int,1),(payload->>'retard')='on',(payload->>'hors_ligne')='on')
+  values(p.site,cl.id,payload->>'matiere_code',p.id,motif,coalesce(nullif(payload->>'ouverture','')::timestamptz,now()),
+   (payload->>'echeance')::timestamptz,coalesce((payload->>'tolerance')::int,0),nullif(payload->>'bareme','')::numeric,
+   coalesce((payload->>'tentatives')::int,1),coalesce(payload->>'retard','')='on',coalesce(payload->>'hors_ligne','')='on')
   returning * into d;
  elsif op='publier_devoir' then
   if p.fonction not in ('enseignant','direction') then raise exception 'Réservé aux enseignants';end if;
   if motif is null then raise exception 'Motif obligatoire';end if;
   select * into d from edu_cours6.devoirs where id=ref and site=p.site for update;
-  if d.id is null or d.etat<>'brouillon' or d.version is distinct from (payload->>'version')::int then raise exception 'Devoir modifié, actualisez';end if;
+  if d.id is null or not edu_demo.matiere_ok(p,d.classe,d.matiere_code) or d.etat<>'brouillon' or d.version is distinct from (payload->>'version')::int then raise exception 'Devoir modifié, actualisez';end if;
   update edu_cours6.devoirs set etat='publie',version=version+1 where id=d.id;
  elsif op='remettre' then
   if p.fonction<>'eleve' then raise exception 'Seul l’élève peut remettre';end if;
   if cle is null or length(cle)<8 then raise exception 'Clé de remise requise';end if;
-  select * into d from edu_cours6.devoirs where id=ref and site=p.site and etat='publie';
-  if d.id is null or now()>d.echeance+d.tolerance_min*interval '1 minute' then raise exception 'Devoir indisponible ou échéance dépassée';end if;
+  select * into d from edu_cours6.devoirs where id=ref and site=p.site and etat='publie' for update;
+  if d.id is null or not edu_demo.enfant_ok(p,ident) or now()<d.ouverture or (not d.retard_accepte and now()>d.echeance+d.tolerance_min*interval '1 minute') then raise exception 'Devoir indisponible ou échéance dépassée';end if;
   if not exists(select 1 from edu_demo.parcours41 u where u.identite=ident and u.classe=d.classe and u.eleve=p.id and u.sortie is null) then raise exception 'Classe incompatible';end if;
   select * into r from edu_cours6.remises where devoir=d.id and identite=ident and cle_idempotence=cle;
   if r.id is not null then return jsonb_build_object('deja',true,'remise',r.id);end if;
@@ -139,9 +129,9 @@ begin
   if p.fonction not in ('enseignant','direction') then raise exception 'Réservé aux enseignants';end if;
   if motif is null or length(motif)>3000 then raise exception 'Commentaire requis';end if;
   select * into r from edu_cours6.remises where id=ref for update;
-  if r.id is null then raise exception 'Remise introuvable';end if;
+  if r.id is null or not exists(select from edu_cours6.devoirs z where z.id=r.devoir and z.site=p.site and edu_demo.matiere_ok(p,z.classe,z.matiere_code)) then raise exception 'Remise introuvable';end if;
   insert into edu_cours6.corrections(remise,auteur,commentaire_prive,commentaire_public,note,publie)
-  values(r.id,p.id,motif,nullif(payload->>'public',''),nullif(payload->>'note','')::numeric,(payload->>'diffuser')='on')
+  values(r.id,p.id,motif,nullif(payload->>'public',''),nullif(payload->>'note','')::numeric,coalesce(payload->>'diffuser','')='on')
   on conflict(remise) do update set commentaire_prive=excluded.commentaire_prive,
    commentaire_public=excluded.commentaire_public,note=excluded.note,publie=excluded.publie,updated_at=now();
  else raise exception 'Opération refusée';end if;

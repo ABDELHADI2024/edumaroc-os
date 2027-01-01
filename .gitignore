@@ -4,3 +4,4 @@ evidence/
 .venv/
 Acces-EduMaroc*.json
 Acces-prive*.json
+node_modules

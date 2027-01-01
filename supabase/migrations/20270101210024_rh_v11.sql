@@ -77,6 +77,7 @@ declare
  ref bigint:=(payload->>'ref')::bigint;
 begin
  select * into strict p from edu_demo.profils where auth_id=auth.uid();
+ if p.fonction='super_admin' then raise exception 'Console plateforme uniquement';end if;
  if op is null or length(payload::text)>4500 then raise exception 'Requête invalide';end if;
  if op='lire' then
   return jsonb_build_object('site',p.site,'role',p.fonction,
@@ -98,28 +99,33 @@ begin
  if p.fonction<>'direction' then raise exception 'Gestion RH réservée à la direction';end if;
  if op='creer_personne' then
   if payload->>'nom' is null or payload->>'matricule_interne' is null then raise exception 'Nom et identifiant interne requis';end if;
+  if nullif(payload->>'profil','') is not null and not exists(select from edu_demo.profils where site=p.site and id=payload->>'profil' and fonction not in ('parent','eleve','super_admin')) then raise exception 'Profil hors périmètre';end if;
   insert into edu_rh11.personnes(site,matricule_interne,nom,email,profil)
   values(p.site,payload->>'matricule_interne',payload->>'nom',nullif(payload->>'email',''),nullif(payload->>'profil',''))
   returning * into per;
  elsif op='creer_contrat' then
+  if not exists(select from edu_rh11.personnes where site=p.site and id=ref and not archive) then raise exception 'Personnel hors site';end if;
   insert into edu_rh11.contrats(personne,site,fonction,debut,fin,volume_horaire)
   values(ref,p.site,payload->>'fonction',(payload->>'debut')::date,nullif(payload->>'fin','')::date,(payload->>'volume_horaire')::int);
  elsif op='suspendre_contrat' then
-  update edu_rh11.contrats set etat='suspendu' where id=ref and site=p.site returning *;
+  update edu_rh11.contrats set etat='suspendu' where id=ref and site=p.site;
   if not found then raise exception 'Contrat introuvable';end if;
  elsif op='decider_conge' then
   if payload->>'etat' not in ('accorde','refuse') then raise exception 'Décision invalide';end if;
   update edu_rh11.conges set etat=payload->>'etat',decide_par=p.id
-  where id=ref and exists(select 1 from edu_rh11.contrats c where c.id=conge and c.site=p.site) returning *;
+  where id=ref and exists(select 1 from edu_rh11.contrats c where c.id=contrat and c.site=p.site);
   if not found then raise exception 'Congé introuvable';end if;
  elsif op='remplacer' then
+  if not exists(select from edu_rh11.conges g join edu_rh11.contrats c on g.contrat=c.id where g.id=ref and c.site=p.site)
+   or not exists(select from edu_rh11.personnes where id=(payload->>'remplacement')::bigint and site=p.site and not archive)
+   or exists(select from unnest(string_to_array(payload->>'classes',',')) v where not exists(select from edu_demo.classes32 where id=v::bigint and site=p.site)) then raise exception 'Remplacement hors périmètre';end if;
   insert into edu_rh11.remplacements(conge,remplacement,debut,fin,perimetre_classes,acteur)
   values(ref,(payload->>'remplacement')::bigint,(payload->>'debut')::date,(payload->>'fin')::date,
    coalesce(array(select x::bigint from unnest(string_to_array(coalesce(payload->>'classes',''),','))x),'{}'::bigint[]),p.id);
  elsif op='revoquer_remplacement' then
   update edu_rh11.remplacements set revoque_le=now()
   where id=ref and revoque_le is null and exists(select 1 from edu_rh11.conges g
-   join edu_rh11.contrats c on c.id=g.contrat where g.id=conge and c.site=p.site) returning *;
+   join edu_rh11.contrats c on c.id=g.contrat where g.id=conge and c.site=p.site);
   if not found then raise exception 'Remplacement introuvable';end if;
  else raise exception 'Opération refusée';end if;
  return edu_interne11.rh('lire',payload);

@@ -62,13 +62,13 @@ language sql stable security definer set search_path='' as $$
   or (m.cible_classe is not null and exists(
     select 1 from edu_demo.parcours41 u join edu_demo.liens42 l on l.enfant=u.identite
     join edu_demo.adultes42 a on a.id=l.adulte and a.profil=q.id
-    where u.classe=m.cible_classe and u.sortie is null and edu_demo.actif42(l) and q.fonction='parent')
+    where u.classe=m.cible_classe and u.sortie is null and edu_demo.actif42(l) and q.fonction='parent' and 'scolarite'=any(l.droits)))
     or (m.cible_classe is not null and exists(
     select 1 from edu_demo.parcours41 u where u.classe=m.cible_classe and u.eleve=q.id and u.sortie is null))
  )
 $$;
 revoke all on function edu_interne9.destinataires_autorises(bigint) from public,anon,authenticated;
-grant execute on function edu_interne9.destinataires_autorises(bigint) to authenticated;
+
 
 create function edu_interne9.communication(op text,payload jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
@@ -78,15 +78,17 @@ declare
  cle text:=nullif(btrim(payload->>'cle'),'');
 begin
  select * into strict p from edu_demo.profils where auth_id=auth.uid();
+ if p.fonction='super_admin' then raise exception 'Console plateforme uniquement';end if;
  if op is null or length(payload::text)>4500 then raise exception 'Requête invalide';end if;
  if op='lire' then
   return jsonb_build_object('site',p.site,'role',p.fonction,
+   'brouillons',coalesce((select jsonb_agg(to_jsonb(z)) from edu_comm9.messages z where z.auteur=p.id and z.site=p.site and z.etat in ('brouillon','programme')),'[]'),
    'messages',coalesce((select jsonb_agg(to_jsonb(z) order by z.created_at desc)
-    from edu_comm9.messages z where z.site=p.site and z.etat='publie'
+    from edu_comm9.messages z where z.site=p.site and z.etat='publie' and exists(select from edu_interne9.destinataires_autorises(z.id) a where a.profil=p.id)
      and exists(select 1 from edu_comm9.destinataires d where d.message=z.id and d.profil=p.id
       and d.etat in ('remis','lu'))),'[]'),
    'notifications',coalesce((select jsonb_agg(to_jsonb(z) order by z.cree_le desc)
-    from edu_comm9.notifications z where z.destinataire=p.id),'[]'),
+    from edu_comm9.notifications z where z.destinataire=p.id and z.site=p.site and (z.source<>'communication' or exists(select from edu_comm9.messages mm join lateral edu_interne9.destinataires_autorises(mm.id) a on a.profil=p.id where mm.site=p.site and z.cle_evenement='comm-'||mm.id||'-'||p.id))),'[]'),
    'non_lues',(select count(*) from edu_comm9.notifications where destinataire=p.id and etat<>'lu'));
  end if;
  if op='marquer_lu' then
@@ -99,21 +101,24 @@ begin
  end if;
  if p.fonction not in ('direction','secretariat','enseignant') then raise exception 'Envoi réservé au personnel habilité';end if;
  if op='composer' then
+  if num_nonnulls(nullif(payload->>'classe',''),nullif(payload->>'fonction',''))<>1 then raise exception 'Choisir une classe ou un rôle';end if;
+  if nullif(payload->>'classe','') is not null and not exists(select from edu_demo.classes32 where id=(payload->>'classe')::bigint and site=p.site) then raise exception 'Classe hors site';end if;
+  if p.fonction='enseignant' and not exists(select from edu_org51.affectations where enseignant=p.id and site=p.site and classe=nullif(payload->>'classe','')::bigint and actif and not archive) then raise exception 'Classe non affectée';end if;
   if payload->>'objet' is null or payload->>'corps' is null then raise exception 'Objet et corps requis';end if;
   insert into edu_comm9.messages(site,auteur,type,objet,corps,cible_classe,cible_fonction,programme_le,etat)
   values(p.site,p.id,coalesce(payload->>'type','annonce'),payload->>'objet',payload->>'corps',
    nullif(payload->>'classe','')::bigint,nullif(payload->>'fonction',''),
-   nullif(payload->>'programme_le','')::timestamptz,case when payload->>'programme_le' is not null then 'programme' else 'brouillon' end)
+   nullif(payload->>'programme_le','')::timestamptz,case when nullif(payload->>'programme_le','') is not null then 'programme' else 'brouillon' end)
   returning * into m;
   insert into edu_comm9.destinataires(message,profil)
   select m.id,x.profil from edu_interne9.destinataires_autorises(m.id)x;
-  return jsonb_build_object('message',m.id,'destinataires',(select count(*) from edu_comm9.destinataires where message=m.id));
+  return edu_interne9.communication('lire','{}')||jsonb_build_object('message',m.id);
  elsif op='revoquer_destinataire' then
   update edu_comm9.destinataires set etat='revoue'
-  where message=ref and profil=payload->>'profil' and etat='en_attente';
+  where exists(select from edu_comm9.messages z where z.site=p.site and z.id=ref and (p.fonction='direction' or z.auteur=p.id)) and message=ref and profil=payload->>'profil' and etat='en_attente';
   return edu_interne9.communication('lire',payload);
  elsif op='publier' then
-  select * into m from edu_comm9.messages where id=ref and site=p.site and etat in ('brouillon','programme') for update;
+  select * into m from edu_comm9.messages where id=ref and site=p.site and (p.fonction='direction' or auteur=p.id) and (programme_le is null or programme_le<=now()) and etat in ('brouillon','programme') for update;
   if m.id is null then raise exception 'Message indisponible';end if;
   -- Re-vérification des droits à l'envoi : mandats révoqués entre programmation et envoi.
   delete from edu_comm9.destinataires d where d.message=m.id

@@ -8,11 +8,11 @@ const cfg={"url": "https://kosfzocxrqqpnonpmqeg.supabase.co", "key": "sb_publish
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),names={parent:'Parent',eleve:'Élève',enseignant:'Enseignant',direction:'Direction',surveillance:'Vie scolaire'},state={present:'Présent',controle:'À contrôler',attente:'À justifier',depose:'En cours d’examen',refuse:'Refusé',complement:'Complément demandé',accepte:'Justifié',annule:'Annulé'}
 let dirty=false,pending=false,epoch=0
 let token='',data,locked=false,view='accueil',filter='',last=0,session=0
-const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</section>',btn=(t,a,cls='')=>'<button type=button class="'+cls+'" onclick="'+a+'">'+t+'</button>',line=(t,v)=>'<div class="line row"><span>'+t+'</span><b>'+v+'</b></div>',submit=t=>'<button class=primary>'+t+'</button>',go=v=>{health44=null;settings421=null;tickets421=null;view=v;filter='';draw();window.scrollTo(0,0)}
+const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</section>',btn=(t,a,cls='')=>'<button type=button class="'+cls+'" onclick="'+a+'">'+t+'</button>',line=(t,v)=>'<div class="line row"><span>'+t+'</span><b>'+v+'</b></div>',submit=t=>'<button class=primary>'+t+'</button>',go=v=>{if(Object.hasOwn(routes15,v))return run(()=>routes15[v]());health44=null;settings421=null;tickets421=null;view=v;filter='';draw();window.scrollTo(0,0)}
 function notify(t){$('toast').textContent=t;clearTimeout(last);last=setTimeout(()=>$('toast').textContent='',5000)}
 function login(){
 token='';data=null;alerte47=null;settings421=tickets421=health44=null;session++;clear41();reset42();resetIns();view='accueil';filter=''
-document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V4.7 · Espace scolaire</small>';$('tabs').innerHTML=''
+document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>Revue V15 · Espace scolaire</small>';$('tabs').innerHTML=''
 $('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+activationForm()+familyAccess42()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
@@ -25,9 +25,9 @@ if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session t
 return val}
 async function run(f){
 if(locked)return
-locked=true;document.querySelectorAll('form.case47').forEach(f=>f.inert=true);document.querySelectorAll('button').forEach(b=>b.disabled=true)
+locked=true;document.querySelectorAll('form.case47,form.org51').forEach(f=>f.inert=true);document.querySelectorAll('button').forEach(b=>b.disabled=true)
 try{await f()}catch(err){notify(err instanceof TypeError?'Connexion impossible. Contrôlez le réseau et actualisez avant de réessayer.':err.message)}
-finally{locked=false;document.querySelectorAll('form.case47').forEach(f=>f.inert=false);document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+finally{locked=false;document.querySelectorAll('form.case47,form.org51').forEach(f=>f.inert=false);document.querySelectorAll('button').forEach(b=>b.disabled=false)}
 }
 async function sync(op='lire',payload={}){
 let s=session,result=await send('/rest/v1/rpc/edu_assiduite',{op,payload})
@@ -59,7 +59,7 @@ if(view=='communication'){page9();return}
 if(view=='services'){page10();return}
 if(view=='rh'){page11();return}
 if(view=='accueil'){
-body=home51()+home6()+home7()+home8()+home9()+home10()+home11()+home12()+home13()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
+body=planningHome15()+home51()+home6()+home7()+home8()+home9()+home10()+home11()+home12()+home13()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
 }else if(view=='appel')body=roll()
 else if(view=='bilan')body='<h1>Par élève</h1>'+eleves.map(x=>stats(active.filter(y=>y.numero==x.numero),esc(x.nom))).join('')+btn('Imprimer','window.print()')
 else{
@@ -90,7 +90,16 @@ document.addEventListener('submit',ev=>{
 ev.preventDefault();let f=ev.target,o=Object.fromEntries(new FormData(f))
 run(async()=>{
 if(f.classList.contains('case47'))return page47(view,ev.submitter.value,o)
-if(f.classList.contains('org51'))return view==='affectations'?page52(ev.submitter.value,o):view==='planning'?page53(ev.submitter.value,o):view==='cours'?page6(ev.submitter.value,o):view==='notes'?page7(ev.submitter.value,o):view==='finance'?page8(ev.submitter.value,o):view==='communication'?page9(ev.submitter.value,o):view==='services'?page10(ev.submitter.value,o):view==='rh'?page11(ev.submitter.value,o):view==='config'?page12(ev.submitter.value,o):view==='saas'?page13(ev.submitter.value,o):page51(ev.submitter.value,o)
+if(f.classList.contains('org51')){
+ const action=ev.submitter.value
+ if(['suspendre_site','suspendre_role','suspendre_contrat','avoir','annuler','archiver','publier_bulletin'].includes(action)&&!confirm('Confirmer cette opération ?'))return
+ if(view==='planning'&&action==='creer'){
+  const a=planningChoices.find(a=>String(a.id)===o.affectation)
+  if(!a)throw Error('Affectation requise')
+  Object.assign(o,{classe:a.classe,annee:a.annee,matiere_code:a.matiere_code,enseignant:a.enseignant})
+ }
+ return routes15[view](action,o)
+}
 if(f.classList.contains('config421'))return submit421(f,o,ev.submitter?.value)
 if(f.classList.contains('health44'))return submit44(f,o,ev.submitter?.value)
 if(f.classList.contains('form42'))return submit42(f,o,ev.submitter?.value)
@@ -99,6 +108,13 @@ if(f.classList.contains('ins'))return submitIns(f,o,ev.submitter?.value)
 if(f.id=='login'){
 let v=await send('/auth/v1/token?grant_type=password',{email:o.email.trim(),password:o.password},'')
 userId=v.user.id;token=v.access_token;f.reset()
+const context=await send('/rest/v1/rpc/edu_contexte',{})
+if(context.role==='super_admin'){
+ data={role:'super_admin',site:null,eleves:[],lignes:[]}
+ $('head').innerHTML='<div class=row>EduMaroc · Plateforme '+btn('Déconnexion','logout()')+'</div>'
+ return page13()
+}
+contexte15=context
 try{await sync()}catch(e){
  if(e.message!=='Profil non affecté')throw e
  $('screen').innerHTML=section('Adresse confirmée','<p>Votre compte est créé. Pour protéger les dossiers, votre école doit encore vous attribuer un accès Parent ou Élève.</p><p>Demandez à la direction le code individuel correspondant à cette adresse, puis ouvrez « Activer le compte confirmé » ci-dessous.</p>'+btn('Déconnexion','logout()'))+activationForm()
@@ -139,7 +155,7 @@ function downloadProof(id){run(async()=>{
 })}
 document.addEventListener('input',e=>{if(e.target.form)dirty=true})
 async function poll(){
- if(Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||view==='communication'||view==='services'||view==='rh'||view==='config'||view==='saas'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
+ if(data?.role==="super_admin"||Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||view==='communication'||view==='services'||view==='rh'||view==='config'||view==='saas'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
  let stamp=epoch,s=session
  pending=true
  try{
@@ -752,7 +768,7 @@ function submit44(f,o){
  if(confirm('Confirmer pour cet élève ?'))return open44(f.dataset.op,o)
 }
 
-const titles47={docs:'Documents',trans:'Transferts',fusion:'Doublons et fusion',audit:'Qualite des donnees'}
+const titles47={docs:'Documents',trans:'Transferts',fusion:'Doublons et fusion',audit:'Qualité des données'}
 function home47(){
  const role=data.role
  const items=role==='direction'?['docs','trans','fusion','audit']:role==='surveillance'?['fusion']:['parent','eleve'].includes(role)?['docs','trans']:[]
@@ -850,7 +866,7 @@ function audit47(r,admin,op){
     line('Profils e-mail non confirmé',(auth.profils_email_non_confirme||[]).length)+
     line('Documents orphelins',(docs.documents_orphelins||[]).length)+
     line('Documents sans version',(docs.documents_sans_version||[]).length)+
-    line('Brouillons exposés',(docs.brouillons_visibles||[]).length)+
+    line('Brouillons à contrôler',(docs.brouillons_visibles||[]).length)+
     line('Documents d’enfants archivés',(docs.documents_enfants_archives||[]).length))
   html+=section('Anomalies',renderAnomalies48(auth,docs))
   if(r.detail)html+=section('Détail · '+esc(r.detail.identite.matricule)+' · '+esc(r.detail.identite.site),detailEnfant48(r.detail,admin))
@@ -865,7 +881,7 @@ function renderAnomalies48(auth,docs){
     ['Profils e-mail non confirmé',auth.profils_email_non_confirme,z=>line(esc(z.email),z.fonction+' · '+z.site)],
     ['Documents orphelins',docs.documents_orphelins,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)],
     ['Documents sans version',docs.documents_sans_version,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)],
-    ['Brouillons exposés aux familles',docs.brouillons_visibles,z=>line(esc(z.titre),'réf. '+z.student_ref)],
+    ['Brouillons à contrôler aux familles',docs.brouillons_visibles,z=>line(esc(z.titre),'réf. '+z.student_ref)],
     ['Documents d’enfants archivés',docs.documents_enfants_archives,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)]
   ]
   for(const [t,rows,fn] of groups)if(rows&&rows.length)a+='<h4>'+t+'</h4>'+rows.map(fn).join('')
@@ -880,33 +896,34 @@ function detailEnfant48(d,admin){
   h+=(d.mandats&&d.mandats.length?d.mandats.map(m=>{
     let act=admin?(m.suspendu?form47({lien:m.id,identite:d.identite.id},reason48+action31('Réactiver le mandat','reactiver_mandat',false)):
       form47({lien:m.id,identite:d.identite.id},reason48+action31('Révoquer le mandat','revoquer_mandat',false))):''
-    return '<article>'+line(m.adulte,m.relation+' · '+(m.droits||[]).join(', '))+badgeEtat48(m.actif,m.suspendu)+
+    return '<article>'+row15(m.adulte,m.relation+' · '+(m.droits||[]).join(', '))+badgeEtat48(m.actif,m.suspendu)+
       (m.compte_connecte?'<span>Compte connecté</span>':'<span>Aucun compte</span>')+
       (m.fin?line('Échéance',date33(m.fin)):'')+act+'</article>'
   }).join(''):'<p>Aucun mandat enregistré.</p>')
+  for(const dl of d.liens_documents_obsoletes||[])h+=form47({user_id:dl.user_id,student_ref:dl.student_ref,identite:d.identite.id},action31('Retirer le lien documentaire obsolète','revoquer_document'))
   h+='<h4>Documents</h4>'
   h+=(d.documents&&d.documents.length?d.documents.map(doc=>
-    '<article>'+line(doc.titre,doc.status+' · '+doc.confidentialite)+
+    '<article>'+row15(doc.titre,doc.status+' · '+doc.confidentialite)+
     (doc.version_courante?'<span>Version courante présente</span>':'<span>Aucune version courante</span>')+
     line('Mis à jour',date33(doc.mis_a_jour))+'</article>').join(''):'<p>Aucun document.</p>')
   return h
 }
 async function page48(op='lire',x={}){
   const s=session,key=token
-  const rpc=(fn,args)=>send('/rest/v1/rpc/'+fn,args||{},key)
+  const rpc=(fn,args)=>fn.startsWith('edu_audit48.')?send('/rest/v1/rpc/edu_audit48',{op:fn.split('.')[1],payload:args},key):send('/rest/v1/rpc/'+fn,args||{},key)
   const ok=()=>data.role==='direction'
   if(op!=='lire'&&op!=='detail'&&!ok())throw Error('Accès réservé à la direction')
   if(['revoquer_mandat','revoquer_document'].includes(op)&&!confirm('Confirmer cette révocation ?'))return
   let r={}
   try{
-    if(op==='lire'){
+    {
       const [auth,docRes,dossier]=await Promise.all([
         rpc('edu_audit48.audit_auth_profils',{}),
         rpc('edu_audit48.audit_documents',{}),
         rpc('edu_dossiers',{mode:'docs',op:'lire',x:{}})
       ])
       r.auth=auth;r.documents=docRes;r.enfants=dossier.enfants||[]
-    } else if(op==='detail'){
+    } if(op==='detail'){
       r.detail=await rpc('edu_audit48.detail_enfant',{identite:x.identite})
     } else if(op==='revoquer_mandat'){
       await rpc('edu_audit48.revoquer_mandat_enfant',{lien:x.lien,motif:x.motif})
@@ -940,6 +957,584 @@ async function surveiller47(){
  finally{veille47=false}
 }
 if(typeof setInterval==='function')setInterval(surveiller47,30000)
+
+let planningChoices=[]
+const listes51={
+ periode:'Périodes',cycle:'Cycles',niveau:'Niveaux',filiere:'Filières',option:'Options',
+ batiment:'Bâtiments',salle:'Salles',matiere:'Matières',creneau:'Créneaux',
+ jour_ferie:'Jours fériés et exceptions',groupe:'Groupes',sous_groupe:'Sous-groupes'
+}
+const motif51='<label>Motif de la modification<input required maxlength="300" name="motif"></label>'
+const formOrg51=(champs,bouton)=>'<form class="org51">'+champs+bouton+'</form>'
+function home51(){
+ return data.role==='direction'?section('Organisation scolaire','<p>Calendriers, référentiels, classes et capacités du site '+esc(data.nom)+'.</p>'+btn('Ouvrir l’organisation','run(()=>page51())','primary')):''
+}
+function page51(op='lire',o={}){
+ const s=session
+ const rpc=(action,payload)=>send('/rest/v1/rpc/edu_organisation',{op:action,payload})
+ return (async()=>{
+  epoch++;dirty=false
+  const ctx=await send('/rest/v1/rpc/edu_contexte',{})
+  if(s!==session)return
+  contexte15=ctx
+  if(['parent','eleve'].includes(data.role)&&['cours','notes','planning'].includes('planning')){
+   if(!ctx.eleves.some(x=>String(x.id)===enfant15))enfant15=String(ctx.eleves[0]?.id||'')
+   if(enfant15)o.enfant=enfant15
+  }
+  const r=await rpc(op,o)
+  if(s!==session)return
+  view='organisation';draw51(r);complete15(r)
+ })()
+}
+function draw51(r){
+ $('tabs').innerHTML=nav51()
+ $('screen').innerHTML='<h1>Organisation scolaire · '+esc(r.site)+'</h1>'+
+  section('Calendriers',(r.calendriers||[]).map(c=>'<article>'+row15(c.nom,c.annee+' · '+c.fuseau)+
+   (c.debut?'<small>'+date51(c.debut)+' → '+date51(c.fin)+'</small>':'')+
+   '<div class="scroll41">'+[1,2,3,4,5,6,7].map(j=>{
+    const x=(r.jours_ouvres||[]).find(y=>y.calendrier===c.id&&y.jour_semaine===j)
+    const nom=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'][j]
+    return formOrg51(hidden421('ref',c.id)+hidden421('calendrier',c.id)+hidden421('jour',j)+
+     (!x?.ouvert?'<input type=hidden name=ouvert value=on>':'')+motif51,
+     '<button class="'+(!x?.ouvert?'primary':'')+'" value="jour_ouvre">'+nom+'</button>')
+   }).join('')+'</div></article>').join('')||
+   formOrg51('<label>Nom<input required maxlength=80 name=nom></label><label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee placeholder="2026/2027"></label><label>Fuseau<input name=fuseau value="Africa/Casablanca"></label><label>Début<input type=date name=debut></label><label>Fin<input type=date name=fin></label><label><input type=checkbox name=courant> Calendrier courant</label>'+motif51,action31('Créer un calendrier','calendrier')))
+  +section('Classes · source unique des places',(r.classes||[]).map(c=>
+   '<article>'+row15(c.nom+' · '+c.niveau,c.annee)+row15('Places occupées',c.places+' / '+c.capacite)+
+   (c.places>=c.capacite?'<i class=wait>Classe pleine</i>':'')+'</article>').join('')||'<p>Aucune classe.</p>')
+  +Object.entries(listes51).map(([cle,titre])=>{
+   const rows=(r.referentiels||[]).filter(x=>x.liste===cle)
+   return section(titre+' · '+rows.length,rows.map(x=>'<article>'+row15(x.libelle,x.code)+
+    formOrg51(hidden421('liste',cle)+hidden421('ref',x.id)+motif51,action31('Archiver','archiver',false))+
+    '<details><summary>Modifier</summary>'+formOrg51(hidden421('liste',cle)+hidden421('ref',x.id)+
+     '<label>Libellé<input required maxlength=120 name=libelle value="'+esc(x.libelle)+'"></label>'+
+     '<label>Ordre<input type=number name=ordre value="'+x.ordre+'"></label>'+motif51,
+     action31('Enregistrer le libellé','renommer')+action31('Enregistrer l’ordre','ordonner',false))+'</details></article>').join('')||'<p>Aucun élément.</p>')+
+    formOrg51(hidden421('liste',cle)+
+     '<label>Code<input required maxlength=40 name=code></label><label>Libellé<input required maxlength=120 name=libelle></label>'+
+     '<label>Ordre<input type=number name=ordre value=0></label>'+motif51,action31('Ajouter','ajouter'))
+  }).join('')
+  +section('Historique',(r.journal||[]).slice(0,20).map(j=>row15(j.liste+' · '+j.action,date51(j.instant))).join('')||'<p>Aucune modification.</p>')
+}
+const date51=v=>String(v??'').slice(0,10).split('-').reverse().join('/')
+function nav51(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['bilan','Par élève'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+function page53(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const ctx=await send('/rest/v1/rpc/edu_contexte',{})
+  if(s!==session)return
+  contexte15=ctx
+  if(['parent','eleve'].includes(data.role)&&['cours','notes','planning'].includes('planning')){
+   if(!ctx.eleves.some(x=>String(x.id)===enfant15))enfant15=String(ctx.eleves[0]?.id||'')
+   if(enfant15)o.enfant=enfant15
+  }
+  const r=await send('/rest/v1/rpc/edu_planning',{op,payload:o})
+  if(s!==session)return
+  if(r.conflits?.length){notify(r.conflits.join(' · '));return}
+  if(data.role==='direction')planningChoices=(await send('/rest/v1/rpc/edu_affectations',{op:'lire',payload:{}})).affectations
+  if(s!==session)return
+  view='planning';draw53(r);complete15(r)
+ })()
+}
+function draw53(r){
+ $('tabs').innerHTML=nav51()
+ const admin=data.role==='direction'
+ const jours=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche']
+ let h='<h1>Planning · '+esc(r.site||'')+'</h1>'
+ if(r.conflits&&r.conflits.length)h+=section('Conflits bloquants',r.conflits.map(c=>'<p>'+esc(c)+'</p>').join(''))
+ h+=section('Séances · '+(r.seances||[]).length,(r.seances||[]).map(x=>'<article>'+
+  row15(jours[x.jour_semaine]+' '+x.debut+'–'+x.fin+' · '+x.semaine,x.matiere_code)+
+  row15('État',x.etat)+' <small>'+esc(x.salle_code||'Salle non fixée')+'</small>'+
+  (admin?formOrg51(hidden421('ref',x.id)+hidden421('version',x.version)+motif51,
+   action31('Publier','publier',false)+action31('Annuler','annuler',false)):'')+'</article>').join('')||'<p>Aucune séance.</p>')
+ if(admin)h+=section('Nouvelle séance',formOrg51(
+  select15('affectation','Classe · matière · enseignant',planningChoices,a=>a.annee+' · '+(contexte15.classes.find(c=>c.id===a.classe)?.nom||a.classe)+' · '+a.matiere_code+' · '+a.enseignant)+
+  '<label>Salle<input name=salle_code></label><label>Jour<select required name=jour>'+jours.map((j,i)=>i?'<option value="'+i+'">'+j+'</option>':'').join('')+'</select></label>'+
+  '<label>Début<input required type=time name=debut value="08:00"></label><label>Fin<input required type=time name=fin value="09:00"></label>'+
+  '<label>Semaine<select name=semaine><option>T</option><option>A</option><option>B</option></select></label>'+
+  '<label>Type<select name=type><option>cours</option><option>soutien</option><option>examen</option><option>remplacement</option><option>distance</option></select></label>'+
+  motif51,action31('Contrôler et créer','creer')))
+ $('screen').innerHTML=h
+}
+function page52(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const ctx=await send('/rest/v1/rpc/edu_contexte',{})
+  if(s!==session)return
+  contexte15=ctx
+  if(['parent','eleve'].includes(data.role)&&['cours','notes','planning'].includes('planning')){
+   if(!ctx.eleves.some(x=>String(x.id)===enfant15))enfant15=String(ctx.eleves[0]?.id||'')
+   if(enfant15)o.enfant=enfant15
+  }
+  const r=await send('/rest/v1/rpc/edu_affectations',{op,payload:o})
+  if(s!==session)return
+  view='affectations';draw52(r);complete15(r)
+ })()
+}
+function draw52(r){
+ const ref=t=>(r.referentiels||[]).filter(x=>x.liste===t)
+ $('tabs').innerHTML=nav51()
+ $('screen').innerHTML='<h1>Affectations · '+esc(r.site)+'</h1>'+
+  section('Affectations actives · '+(r.affectations||[]).length,(r.affectations||[]).map(a=>'<article>'+
+   row15(a.annee+' · '+a.niveau+' · '+esc(a.groupe_code||'Classe entière'),a.matiere_code)+
+   row15('Classe',esc((r.classes||[]).find(c=>c.id===a.classe)?.nom||a.classe))+
+   row15('Volume',a.volume_horaire+' h · '+a.duree_minutes+' min')+
+   row15('Salles',(a.salles||[]).join(', ')||'Non fixées')+
+   formOrg51(hidden421('ref',a.id)+hidden421('version',a.version)+motif51,action31('Archiver','archiver',false))+
+   '<details><summary>Modifier le volume</summary>'+formOrg51(hidden421('ref',a.id)+hidden421('version',a.version)+
+    '<label>Volume horaire<input required type=number min=1 max=40 name=volume_horaire value="'+a.volume_horaire+'"></label>'+
+    '<label>Durée<input required type=number min=15 max=240 name=duree_minutes value="'+a.duree_minutes+'"></label>'+motif51,
+    action31('Enregistrer','modifier'))+'</details></article>').join('')||'<p>Aucune affectation.</p>')+
+  section('Nouvelle affectation',formOrg51(
+   '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee placeholder="2027/2028"></label>'+
+   '<label>Classe<select required name=classe>'+(r.classes||[]).map(c=>'<option value="'+c.id+'">'+esc(c.annee)+' · '+esc(c.niveau)+' · '+esc(c.nom)+'</option>').join('')+'</select></label>'+
+   '<label>Niveau<input required name=niveau placeholder="2AC"></label>'+
+   '<label>Matière<select required name=matiere_code>'+ref('matiere').map(x=>'<option value="'+esc(x.code)+'">'+esc(x.libelle)+'</option>').join('')+'</select></label>'+
+   '<label>Enseignant<select required name=enseignant>'+(r.enseignants||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.email)+'</option>').join('')+'</select></label>'+
+   '<label>Groupe<select name=groupe_code><option value="">Classe entière</option>'+ref('groupe').map(x=>'<option value="'+esc(x.code)+'">'+esc(x.libelle)+'</option>').join('')+'</select></label>'+
+   '<label>Volume horaire<input required type=number min=1 max=40 name=volume_horaire value="2"></label>'+
+   '<label>Durée en minutes<input required type=number min=15 max=240 name=duree_minutes value="60"></label>'+
+   '<label>Salles (codes séparés par des virgules)<input name=salles></label>'+
+   '<label>Contraintes<input maxlength=300 name=contraintes></label>'+motif51,action31('Créer l’affectation','ajouter')))
+}
+
+const cleRemise6=()=>crypto.randomUUID()
+function home6(){
+ return ['direction','enseignant','eleve','parent'].includes(data.role)?section('Cours et devoirs','<p>Devoirs publiés, remises et corrections selon votre rôle.</p>'+btn('Ouvrir','run(()=>page6())','primary')):''
+}
+function page6(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const ctx=await send('/rest/v1/rpc/edu_contexte',{})
+  if(s!==session)return
+  contexte15=ctx
+  if(['parent','eleve'].includes(data.role)&&['cours','notes','planning'].includes('cours')){
+   if(!ctx.eleves.some(x=>String(x.id)===enfant15))enfant15=String(ctx.eleves[0]?.id||'')
+   if(enfant15)o.enfant=enfant15
+  }
+  const r=await send('/rest/v1/rpc/edu_cours',{op,payload:o})
+  if(s!==session)return
+  view='cours';draw6(r);complete15(r)
+ })()
+}
+function draw6(r){
+ $('tabs').innerHTML=nav6()
+ const enseignant=['enseignant','direction'].includes(data.role)
+ const h='<h1>Cours, devoirs et remises · '+esc(r.site||'')+'</h1>'+
+  section('Devoirs · '+(r.devoirs||[]).length,(r.devoirs||[]).map(d=>'<article>'+
+   row15(d.matiere_code+' · échéance '+date51(d.echeance),d.etat)+
+   '<p>'+esc(d.consigne)+'</p>'+
+   (data.role==='eleve'?formOrg51(hidden421('ref',d.id)+hidden421('cle',cleRemise6())+
+    '<label>Votre réponse<textarea required maxlength=2000 name=texte></textarea></label>'+motif51,action31('Remettre','remettre')):'')+
+   (enseignant&&d.etat==='brouillon'?formOrg51(hidden421('ref',d.id)+hidden421('version',d.version)+motif51,action31('Publier','publier_devoir',false)):'')+
+   '</article>').join('')||'<p>Aucun devoir publié.</p>')+
+  (enseignant?section('Nouveau devoir',formOrg51(
+   '<label>Classe<select required name=classe>'+(contexte15.classes||[]).map(c=>'<option value="'+c.id+'">'+esc(c.nom)+'</option>').join('')+'</select></label>'+
+   '<label>Matière<input required name=matiere_code></label><label>Échéance<input required type=datetime-local name=echeance></label>'+
+   '<label>Tolérance (min)<input type=number name=tolerance value=0></label><label>Barème<input type=number step=0.01 name=bareme></label>'+
+   '<label>Tentatives<input type=number min=1 max=10 name=tentatives value=1></label>'+
+   '<label><input type=checkbox name=retard> Retard accepté</label><label><input type=checkbox name=hors_ligne> Hors ligne</label>'+
+   '<label>Consigne<textarea required maxlength=4000 name=motif></textarea></label>',action31('Créer en brouillon','creer_devoir')))+
+   section('Corriger une remise',formOrg51(''+
+    '<label>Remise n°<input required type=number name=ref></label><label>Commentaire privé<textarea required name=motif></textarea></label>'+
+    '<label>Commentaire public<input name=public></label><label>Note<input type=number step=0.01 name=note></label>'+
+    '<label><input type=checkbox name=diffuser> Diffuser au parent et à l’élève</label>',action31('Enregistrer la correction','corriger'))) : '')+
+  (['eleve','parent'].includes(data.role)?section('Mes remises',(r.remises||[]).map(x=>
+   '<article>'+row15('Devoir n° '+x.devoir,x.etat)+'<p>'+esc(x.texte)+'</p><small>'+date51(x.horodatage)+'</small>'+
+   (x.commentaire_public?'<p>'+esc(x.commentaire_public)+'</p>':'')+'</article>').join('')||'<p>Aucune remise.</p>'):'')
+ $('screen').innerHTML=h
+}
+function nav6(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['bilan','Par élève'])
+ else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['appel','Faire l’appel'])
+ else pages.push(['cours','Cours et devoirs'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+function home7(){
+ return ['direction','enseignant','eleve','parent'].includes(data.role)?section('Notes et bulletins','<p>Évaluations publiées, moyenne et bulletins selon vos droits.</p>'+btn('Ouvrir','run(()=>page7())','primary')):''
+}
+function page7(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const ctx=await send('/rest/v1/rpc/edu_contexte',{})
+  if(s!==session)return
+  contexte15=ctx
+  if(['parent','eleve'].includes(data.role)&&['cours','notes','planning'].includes('notes')){
+   if(!ctx.eleves.some(x=>String(x.id)===enfant15))enfant15=String(ctx.eleves[0]?.id||'')
+   if(enfant15)o.enfant=enfant15
+  }
+  const r=await send('/rest/v1/rpc/edu_notes',{op,payload:o})
+  if(s!==session)return
+  view='notes';draw7(r);complete15(r)
+ })()
+}
+function draw7(r){
+ $('tabs').innerHTML=nav7()
+ const admin=['direction','enseignant'].includes(data.role)
+ let h='<h1>Notes et bulletins · '+esc(r.site||'')+'</h1>'
+ h+=section('Moyenne publiée',row15('Moyenne /20',r.moyenne==null?'Non calculée':r.moyenne))
+ h+=section('Évaluations · '+(r.evaluations||[]).length,(r.evaluations||[]).map(e=>
+  '<article>'+row15('N° '+e.id+' · '+e.matiere_code+' · '+e.periode,'/'+e.bareme+' · coeff '+e.coefficient)+
+  row15('État',(e.publie?'Publiée':'Brouillon')+' · '+e.etat)+'</article>').join('')||'<p>Aucune évaluation.</p>')
+ h+=section('Notes '+(admin?'(toutes)':'(publiées de l’enfant)'),(r.notes||[]).map(n=>
+  '<article>'+row15('Évaluation n° '+n.evaluation,n.statut==='note'?n.valeur+' → '+(n.normalise20??'')+'/20':n.statut)+
+  (admin?'<p>'+esc(n.commentaire||'')+'</p>':'')+'</article>').join('')||'<p>Aucune note.</p>')
+ if(admin)h+=section('Saisie',formOrg51(
+  '<label>Évaluation n°<input required type=number name=ref></label><label>Identité élève<input required type=number name=enfant></label>'+
+  '<label>Statut<select name=statut><option>note</option><option>non_note</option><option>absent</option><option>dispense</option><option>attente</option></select></label>'+
+  '<label>Valeur<input type=number step=0.01 name=valeur></label><label>Commentaire<input maxlength=300 name=commentaire></label>'+motif51,action31('Enregistrer','saisir')))
+ h+=section('Bulletins',(r.bulletins||[]).map(b=>'<article>'+row15(b.periode+' · '+b.annee,b.moyenne==null?'—':b.moyenne+'/20')+
+  row15('État',b.etat)+(b.appreciation?'<p>'+esc(b.appreciation)+'</p>':'')+'</article>').join('')||'<p>Aucun bulletin.</p>')
+ if(data.role==='direction')h+=section('Publier un bulletin',formOrg51(
+  '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee placeholder="2027/2028"></label><label>Période<input required name=periode></label>'+
+  '<label>Identité élève<input required type=number name=enfant></label><label>Appréciation<input maxlength=500 name=appreciation></label>'+
+  motif51,action31('Publier','publier_bulletin')))
+ $('screen').innerHTML=h
+}
+function nav7(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['bilan','Par élève'])
+ else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
+ else pages.push(['cours','Cours et devoirs'],['notes','Notes'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+function home8(){
+ return ['direction','secretariat','parent'].includes(data.role)?section('Facturation','<p>Factures, soldes et encaissements selon vos droits.</p>'+btn('Ouvrir','run(()=>page8())','primary')):''
+}
+function page8(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const ctx=await send('/rest/v1/rpc/edu_contexte',{})
+  if(s!==session)return
+  contexte15=ctx
+  if(['parent','eleve'].includes(data.role)&&['cours','notes','planning'].includes('autre')){
+   if(!ctx.eleves.some(x=>String(x.id)===enfant15))enfant15=String(ctx.eleves[0]?.id||'')
+   if(enfant15)o.enfant=enfant15
+  }
+  const r=await send('/rest/v1/rpc/edu_finance',{op,payload:o})
+  if(s!==session)return
+  if(op==='simuler'){notify('Reste à payer · '+mad8(r.reste_cents));return}
+  if(r.deja){notify('Encaissement déjà enregistré');return}
+  view='finance';draw8(r);complete15(r)
+ })()
+}
+const mad8=c=>(Number(c||0)/100).toLocaleString('fr-FR',{maximumFractionDigits:2})+' MAD'
+function draw8(r){
+ $('tabs').innerHTML=nav8()
+ const staff=['direction','secretariat'].includes(data.role)
+ let h='<h1>Facturation · '+esc(r.site||'')+'</h1>'+
+  section('Factures émises · '+(r.factures||[]).length,(r.factures||[]).map(f=>
+   '<article>'+row15(f.reference+' · '+f.objet,mad8(f.net_cents))+
+   row15('Remise',mad8(f.remise_cents))+row15('Reste à payer',mad8(f.solde_cents))+
+   (staff&&f.solde_cents>0?formOrg51(hidden421('ref',f.id)+'<label>Référence encaissement<input required name=reference></label>'+
+    '<label>Montant en centimes<input required type=number min=1 max="'+f.solde_cents+'" name=montant_cents></label>'+
+    '<label>Mode<select name=mode><option>virement</option><option>carte</option><option>espeches</option><option>cheque</option></select></label>'+
+    motif51,action31('Encaisser','encaisser')):'')+'</article>').join('')||'<p>Aucune facture.</p>')
+ if(staff)h+=section('Simulation',formOrg51(
+  '<label>Base en centimes<input required type=number min=0 name=base_cents></label>'+
+  '<label>Remise en centimes<input type=number min=0 name=remise_cents value=0></label>'+
+  '<label>Acompte en centimes<input type=number min=0 name=acompte_cents value=0></label>'+motif51,action31('Simuler','simuler'))+
+  section('Émettre une facture',formOrg51(
+  '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee placeholder="2027/2028"></label>'+
+  '<label>Identité élève<input required type=number name=identite></label>'+
+  '<label>Objet<input required name=objet></label><label>Référence<input required name=reference></label>'+
+  '<label>Base en centimes<input required type=number min=0 name=base_cents></label>'+
+  '<label>Remise en centimes<input type=number min=0 name=remise_cents value=0></label>'+motif51,action31('Émettre','emettre'))))
+ $('screen').innerHTML=h
+}
+function nav8(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
+ else if(data.role==='secretariat')pages.push(['finance','Finance'],['familles','Familles et sorties'])
+ else pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+function home9(){
+ return section('Messages et notifications','<p>Messages autorisés et centre de notifications interne.</p>'+btn('Ouvrir','run(()=>page9())','primary'))
+}
+function page9(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const r=await send('/rest/v1/rpc/edu_communication',{op,payload:o})
+  if(s!==session)return
+  view='communication';draw9(r);complete15(r)
+ })()
+}
+function draw9(r){
+ $('tabs').innerHTML=nav9()
+ const staff=['direction','secretariat','enseignant'].includes(data.role)
+ let h='<h1>Communication · '+esc(r.site||'')+'</h1>'+
+  section('Notifications · '+(r.non_lues??0)+' non lues',(r.notifications||[]).map(n=>
+   '<article>'+row15(n.titre,n.etat)+'<small>'+esc(n.corps)+'</small>'+
+   formOrg51(hidden421('cle',n.cle_evenement),action31('Marquer lu','marquer_lu',false))+'</article>').join('')||'<p>Aucune notification.</p>')+
+  section('Boîte de réception',(r.messages||[]).map(m=>'<article>'+row15(m.objet,m.type)+'<p>'+esc(m.corps)+'</p></article>').join('')||'<p>Aucun message.</p>')
+ if(staff)h+=section('Composer un message',formOrg51(
+  '<label>Type<select name=type><option>annonce</option><option>circulaire</option><option>conversation</option></select></label>'+
+  '<label>Objet<input required maxlength=180 name=objet></label><label>Corps<textarea required maxlength=4000 name=corps></textarea></label>'+
+  '<label>Classe (facultatif)<input type=number name=classe></label><label>Fonction cible (facultatif)<input name=fonction></label>'+
+  motif51,action31('Enregistrer le brouillon','composer'))+
+  section('Publier un message',formOrg51('<label>Message n°<input required type=number name=ref></label>'+motif51,action31('Publier','publier'))))
+ $('screen').innerHTML=h
+}
+function nav9(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre'],['communication','Messages']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
+ else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
+ else if(data.role==='parent'||data.role==='eleve')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+const modules10={transport:'Transport',cantine:'Cantine',garderie:'Garderie',activites:'Activités'}
+function home10(){
+ return ['direction','secretariat','enseignant','surveillance','parent','eleve'].includes(data.role)?section('Services','<p>Transport, cantine, garderie et activités activables séparément.</p>'+btn('Ouvrir','run(()=>page10())','primary')):''
+}
+function page10(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const ctx=await send('/rest/v1/rpc/edu_contexte',{})
+  if(s!==session)return
+  contexte15=ctx
+  if(['parent','eleve'].includes(data.role)&&['cours','notes','planning'].includes('autre')){
+   if(!ctx.eleves.some(x=>String(x.id)===enfant15))enfant15=String(ctx.eleves[0]?.id||'')
+   if(enfant15)o.enfant=enfant15
+  }
+  const r=await send('/rest/v1/rpc/edu_services',{op,payload:o})
+  if(s!==session)return
+  if(r.deja){notify('Déjà inscrit : '+r.etat);return}
+  view='services';draw10(r);complete15(r)
+ })()
+}
+function draw10(r){
+ $('tabs').innerHTML=nav10()
+ const admin=data.role==='direction'
+ let h='<h1>Services · '+esc(r.site||'')+'</h1>'
+ h+=section('Modules activés',Object.entries(modules10).map(([m,n])=>
+  '<div class="row line"><span>'+n+'</span><b>'+((r.parametres||[]).find(x=>x.module===m)?.actif?'Actif':'Inactif')+'</b></div>').join(''))
+ h+=section('Offres',(r.offres||[]).map(o=>'<article>'+row15(o.libelle,o.module+' · '+o.capacite+' places · '+(o.tarif_cents/100)+' MAD')+
+  '<form class="org51">'+hidden421('ref',o.id)+hidden421('module',o.module)+hidden421('cle',crypto.randomUUID())+
+  '<label>Enfant (identité)<input required type=number name=enfant></label>'+
+  (data.role==='parent'?'<label><input type=checkbox name=autorise> J’autorise cette prestation payante</label>':'')+
+  action31('Demander une place','inscrire')+'</form></article>').join('')||'<p>Aucune offre active.</p>')
+ h+=section('Inscriptions · '+(r.inscriptions||[]).length,(r.inscriptions||[]).map(i=>
+  '<article>'+row15(i.module+' · offre '+i.offre,i.etat)+'<small>'+esc(String(i.id))+'</small>'+
+  (admin?'<form class="org51">'+hidden421('ref',i.id)+'<label>Jour<input required type=date name=jour></label>'+
+   '<label>Pointage<select name=type><option>montee</option><option>descente</option><option>repas</option><option>arrivee</option><option>depart</option><option>seance</option></select></label>'+
+   '<label>Lien de sortie pour la garderie<input type=number name=lien></label>'+check42('autorise','Identité de la personne vérifiée')+action31('Pointer','pointer',false)+'</form>':'')+'</article>').join('')||'<p>Aucune inscription.</p>')
+ if(admin)h+=section('Activer ou désactiver un module',Object.entries(modules10).map(([m,n])=>
+  '<form class="org51">'+hidden421('module',m)+'<label><input type=checkbox name=actif> '+n+'</label>'+action31('Enregistrer','activer_module',false)+'</form>').join(''))
+ $('screen').innerHTML=h
+}
+function nav10(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre'],['services','Services'],['communication','Messages']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
+ if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+function home11(){
+ return ['direction'].includes(data.role)?section('Ressources humaines','<p>Personnel, contrats, congés et remplacements du site.</p>'+btn('Ouvrir','run(()=>page11())','primary')):''
+}
+function page11(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const r=await send('/rest/v1/rpc/edu_rh',{op,payload:o})
+  if(s!==session)return
+  view='rh';draw11(r);complete15(r)
+ })()
+}
+function draw11(r){
+ $('tabs').innerHTML=nav11()
+ let h='<h1>Ressources humaines · '+esc(r.site||'')+'</h1>'+
+  section('Personnel · '+(r.personnes||[]).length,(r.personnes||[]).map(p=>'<article>'+
+   row15(p.nom,p.matricule_interne+' · '+esc(p.email||'')+(p.profil?' · Compte lié':''))+
+   '</article>').join('')||'<p>Aucun personnel.</p>')+
+  section('Contrats · '+(r.contrats||[]).length,(r.contrats||[]).map(c=>
+   '<article>'+row15(c.fonction,c.debut+' → '+(c.fin||'En cours')+' · '+c.volume_horaire+' h'+
+   (c.effectif?'':' · '+c.etat))+'</article>').join('')||'<p>Aucun contrat.</p>')+
+  section('Congés',(r.conges||[]).map(g=>'<article>'+row15(g.debut+' → '+g.fin,g.etat)+'<p>'+esc(g.motif||'')+'</p></article>').join('')||'<p>Aucun congé.</p>')+
+  section('Remplacements',(r.remplacements||[]).map(x=>'<article>'+row15(x.debut+' → '+x.fin,x.revoque_le?'Révoqué':'Actif')+'</article>').join('')||'<p>Aucun remplacement.</p>')
+ $('screen').innerHTML=h
+}
+function nav11(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre'],['rh','Ressources humaines'],['communication','Messages']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
+ else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
+ else if(data.role==='parent'||data.role==='eleve')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+function home12(){
+ return ['direction'].includes(data.role)?section('Paramétrage et délégations','<p>Rôles, permissions, modules et identité visuelle du site.</p>'+btn('Ouvrir','run(()=>page12())','primary')):''
+}
+function page12(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const r=await send('/rest/v1/rpc/edu_config12',{op,payload:o})
+  if(s!==session)return
+  view='config';draw12(r);complete15(r)
+ })()
+}
+function draw12(r){
+ $('tabs').innerHTML=nav12()
+ let h='<h1>Paramétrage et délégations · '+esc(r.site||'')+'</h1><p>Les délégations enregistrées ici ne sont pas encore appliquées à tous les modules.</p>'+
+  section('Modules du site',(r.modules||[]).map(m=>'<div class="row line"><span>'+m.pole+' · '+m.module+(m.sous_module?' · '+m.sous_module:'')+'</span><b>'+m.fonctionnalite+' · v'+m.version+' · '+(m.actif?'Actif':'Inactif')+'</b></div>').join('')||'<p>Aucun module.</p>')+
+  section('Rôles locaux',(r.roles||[]).map(role=>
+   '<article>'+row15(role.nom,role.base_role+' · '+(role.date_fin?'jusqu\'au '+date51(role.date_fin):'actif')+(role.actif?'':' · Suspendu'))+
+   '<div class="scroll41">'+(role.permissions||[]).map(a=>'<span class=tag42>'+esc(a)+'</span>').join('')+'</div></article>').join('')||'<p>Aucun rôle.</p>')+
+  section('Créer un rôle',formOrg51(
+   '<label>Nom<input required maxlength=80 name=nom></label><label>Rôle de base<select name=base_role><option>direction</option><option>secretariat</option><option>enseignant</option><option>surveillance</option><option>parent</option><option>eleve</option></select></label>'+motif51,action31('Créer','creer_role')))+
+  section('Ajouter une permission',formOrg51(
+   '<label>Rôle n°<input required type=number name=ref></label><label>Action<select name=action><option>consulter</option><option>creer</option><option>modifier</option><option>valider</option><option>publier</option><option>exporter</option><option>annuler</option><option>supprimer</option><option>deleguer</option></select></label>'+
+   '<label>Portée<select name=portee><option>etablissement</option><option>classe</option><option>matiere</option><option>enfant</option><option>equipe</option><option>annee</option><option>periode</option></select></label>'+motif51,action31('Ajouter','ajouter_permission')))+
+  section('Attribuer un rôle',formOrg51(
+   '<label>Rôle n°<input required type=number name=ref></label><label>Profil local<input required name=profil></label>'+
+   '<label>Portée<select name=portee><option>etablissement</option><option>classe</option><option>matiere</option><option>enfant</option><option>equipe</option><option>annee</option><option>periode</option></select></label>'+
+   '<label>Valeur<input required name=valeur></label>'+motif51,action31('Attribuer','attribuer_role')))+
+  section('Identité visuelle',formOrg51(
+   '<label>URL du logo<input name=logo_url></label><label>Couleur primaire<input type=color name=couleur_primaire></label>'+
+   '<label>Couleur secondaire<input type=color name=couleur_secondaire></label><label>Langue<select name=langue><option>fr</option><option>ar</option></select></label>'+
+   '<label>Format matricule<input name=format_matricule></label><label>Numérotation facture<input name=numerotacao_facture></label>'+motif51,action31('Enregistrer','maj_identite')))
+ $('screen').innerHTML=h
+}
+function nav12(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre'],['config','Paramétrage'],['communication','Messages']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
+ else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
+ else if(data.role==='parent'||data.role==='eleve')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+function home13(){
+ return ['super_admin'].includes(data.role)?section('Console Super Admin','<p>Clients, établissements, abonnements et responsables initiaux.</p>'+btn('Ouvrir','run(()=>page13())','primary')):''
+}
+function page13(op='lire',o={}){
+ const s=session
+ return (async()=>{
+  epoch++;dirty=false
+  const r=await send('/rest/v1/rpc/edu_saas',{op,payload:o})
+  if(s!==session)return
+  view='saas';draw13(r);complete15(r)
+ })()
+}
+function draw13(r){
+ $('tabs').innerHTML=nav13()
+ let h='<h1>Console Super Admin · EduMaroc OS</h1><p>Catalogue de préparation. Les abonnements enregistrés ici ne créent pas encore les espaces ni les accès réels.</p>'+
+  section('Clients',(r.clients||[]).map(c=>'<article>'+row15(c.nom,c.type_client+' · '+(c.actif?'Actif':'Inactif')+(c.couleur_primaire?' · couleur '+c.couleur_primaire:''))+'</article>').join('')||'<p>Aucun client.</p>')+
+  section('Créer un client',formOrg51(
+   '<label>Nom<input required maxlength=120 name=nom></label><label>Type<select name=type_client><option>ecole</option><option>groupe</option></select></label>'+
+   '<label>Logo<input name=logo_url></label><label>Couleur primaire<input type=color name=couleur_primaire></label>'+motif51,action31('Créer le client','creer_client')))+
+  section('Établissements',(r.sites||[]).map(s=>'<article>'+row15(s.nom,s.code+' · client '+s.client_nom+(s.responsable_initial?' · responsable '+s.responsable_initial:''))+'</article>').join('')||'<p>Aucun établissement.</p>')+
+  section('Créer un établissement',formOrg51(
+   '<label>Client n°<input required type=number name=client></label><label>Nom<input required maxlength=120 name=nom></label><label>Code<input required name=code></label>'+
+   ''+motif51,action31('Créer le site','creer_site')))+
+  section('Abonnements',(r.abonnements||[]).map(a=>'<article>'+row15('Client '+a.client,a.plan+' · '+(a.modules||[]).join(', ')+' · '+a.etat)+'<small>'+date51(a.date_debut)+' → '+date51(a.date_fin)+'</small></article>').join('')||'<p>Aucun abonnement.</p>')+
+  section('Créer un abonnement',formOrg51(
+   '<label>Client n°<input required type=number name=client></label><label>Plan<select name=plan><option>decouverte</option><option>standard</option><option>premium</option></select></label>'+
+   '<label>Modules (séparés par des virgules)<input name=modules></label><label>Date début<input type=date name=date_debut></label><label>Date fin<input type=date name=date_fin></label>'+motif51,action31('Créer l\'abonnement','creer_abonnement')))+
+  section('Facturation SaaS (simulée)',(r.facturation_saas||[]).map(f=>'<article>'+row15(f.reference,f.periode+' · '+f.montant_cents/100+' MAD · '+f.etat)+'<small>'+date51(f.echeance)+' · '+(f.note||'')+'</small></article>').join('')||'<p>Aucune facture SaaS.</p>')+
+  section('Activation des sites',(r.activation||[]).map(a=>'<article>'+row15('Site '+a.site,a.actif?'Activé':'Inactif')+' · '+date51(a.actif_le)+'</article>').join('')||'<p>Aucun site activé.</p>')
+ $('screen').innerHTML=h
+}
+function nav13(){
+ let pages=[['saas','Console Super Admin']]
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+// Contrôles de saisie partagés par les nouvelles pages connectées.
+const routes15={organisation:page51,affectations:page52,planning:page53,cours:page6,notes:page7,finance:page8,communication:page9,services:page10,rh:page11,config:page12,saas:page13}
+let contexte15={eleves:[],classes:[]}, enfant15=''
+const row15=(a,b)=>line(esc(a),esc(b))
+const select15=(name,label,rows,caption=x=>x.nom,optional=false)=>'<label>'+label+'<select '+(optional?'':'required')+' name="'+name+'"><option value="">Choisir</option>'+rows.map(a=>'<option value="'+esc(a.id)+'">'+esc(caption(a))+'</option>').join('')+'</select></label>'
+const task15=(label,op,fields='')=>formOrg51(fields+motif51,action31(label,op))
+const field15=(name,label,type='text')=>'<label>'+label+'<input required type="'+type+'" name="'+name+'"></label>'
+const ref15=x=>hidden421('ref',x.id)+hidden421('version',x.version||1)
+function planningHome15(){
+ return ['direction','enseignant','parent','eleve'].includes(data.role)?section('Emploi du temps',btn('Mon planning','run(()=>page53())','primary')+(data.role==='direction'?btn('Affectations','run(()=>page52())'):'')):''
+}
+function complete15(r){
+ const admin=data.role==='direction',family=['parent','eleve'].includes(data.role),staff=['direction','enseignant'].includes(data.role)
+ const target=$('screen'),extra=(title,body)=>target.insertAdjacentHTML('beforeend',section(title,body))
+ const pupils=contexte15.eleves||[],classes=contexte15.classes||[]
+ if(family&&['planning','cours','notes'].includes(view)&&pupils.length){
+  const bar=document.createElement('div')
+  bar.innerHTML=select15('choix','Élève',pupils,x=>x.nom+' · '+x.annee)
+  const sel=bar.querySelector('select')
+  sel.value=enfant15
+  sel.onchange=()=>{if(sel.value){enfant15=sel.value;refresh()}}
+  target.querySelector('h1')?.after(bar)
+ }
+ if(view==='notes'){
+  if(admin)extra('Créer une évaluation',task15('Créer en brouillon','creer_evaluation',select15('classe','Classe',classes)+field15('matiere_code','Code matière')+field15('periode','Période')+field15('date','Date','date')+'<label>Barème<input required type=number min=1 name=bareme value=20></label><label>Coefficient<input required type=number step=0.01 min=0 name=coefficient value=1></label>'))
+  if(staff)for(const e of r.evaluations||[]){
+   const step={brouillon:['Valider','valider'],valide:['Verrouiller','verrouiller'],verrouille:['Publier','publier_evaluation']}[e.etat]
+   if(!e.publie&&step&&(admin||e.etat!=='verrouille'))extra('Évaluation '+e.id+' · '+esc(e.matiere_code),task15(...step,ref15(e)))
+  }
+ }
+ if(view==='communication')for(const m of r.brouillons||[])extra('Brouillon · '+esc(m.objet),task15('Publier ce message','publier',ref15(m)))
+ if(view==='finance'&&admin){
+  for(const f of r.factures||[])if(f.solde_cents>0)extra('Avoir · '+esc(f.reference),task15('Créer un avoir','avoir',ref15(f)+field15('reference','Référence de l’avoir')+field15('montant_cents','Montant en centimes','number')))
+  const pupil=target.querySelector('input[name=identite]')
+  if(pupil)pupil.closest('label').insertAdjacentHTML('afterend','<label>Responsable financier<select name=payeur></select></label>')
+ }
+ if(view==='services'){
+  if(admin)extra('Nouvelle offre',task15('Créer l’offre','creer_offre',select15('module','Service',Object.entries(modules10).map(([id,nom])=>({id,nom})))+field15('code','Code')+field15('libelle','Libellé')+field15('capacite','Places','number')+field15('tarif_cents','Tarif en centimes','number')))
+  if(admin||data.role==='parent')for(const i of r.inscriptions||[])if(i.etat!=='annule')extra('Inscription '+i.id+' · '+esc(i.module),task15('Annuler l’inscription','annuler',ref15(i)))
+  if(!admin&&data.role!=='parent')target.querySelectorAll('button[value=inscrire]').forEach(b=>b.form.remove())
+ }
+ if(view==='rh'&&admin){
+  extra('Ajouter un collaborateur',task15('Créer la fiche','creer_personne',field15('nom','Nom')+field15('matricule_interne','Matricule')+'<label>Profil local facultatif<input name=profil></label>'))
+  extra('Nouveau contrat',task15('Créer le contrat','creer_contrat',select15('ref','Collaborateur',r.personnes||[])+select15('fonction','Fonction',['enseignant','surveillance','secretariat','direction','employe'].map(id=>({id,nom:id})))+field15('debut','Début','date')+field15('volume_horaire','Heures','number')))
+  for(const c of r.contrats||[])if(c.etat==='actif')extra('Contrat '+c.id,task15('Suspendre','suspendre_contrat',ref15(c)))
+ }
+ if(view==='config')for(const a of r.roles||[])extra('Rôle · '+esc(a.nom),task15('Suspendre ce rôle','suspendre_role',ref15(a)))
+ if(view==='saas')for(const a of r.sites||[])extra(esc(a.nom),task15(a.actif?'Suspendre le site':'Réactiver le site',a.actif?'suspendre_site':'activer_site',ref15(a)))
+ for(const f of target.querySelectorAll('form.org51')){
+  f.classList.add('ins')
+  const replace=(key,list,caption)=>{
+   let el=f.querySelector('input:not([type=hidden])[name="'+key+'"]')
+   if(!el)return
+   let select=document.createElement('select');select.name=key;select.required=el.required
+   select.add(new Option('Choisir',''))
+   for(const x of list)select.add(new Option(caption(x),x.id))
+   el.replaceWith(select);return select
+  }
+  for(const key of ['enfant','identite']){
+   const child=replace(key,pupils,x=>x.nom+' · '+x.annee)
+   if(child)child.onchange=()=>{
+    const a=pupils.find(x=>String(x.id)===child.value),pay=f.elements.payeur
+    if(a&&f.elements.annee)f.elements.annee.value=a.annee
+    if(pay){pay.replaceChildren(new Option('Sans payeur lié',''));for(const x of a?.payeur||[])pay.add(new Option(x.nom,x.id))}
+   }
+  }
+  if(view==='notes')replace('ref',r.evaluations.filter(x=>!x.publie&&x.etat==='brouillon'),x=>x.id+' · '+x.matiere_code+' · '+x.periode)
+  if(view==='cours')replace('ref',r.remises||[],x=>'Remise '+x.id+' · devoir '+x.devoir)
+  if(view==='config')replace('ref',r.roles||[],x=>x.nom)
+  if(view==='saas')replace('client',r.clients||[],x=>x.nom)
+  if(view==='communication')replace('classe',classes,x=>x.annee+' · '+x.nom)
+  if(view==='affectations'&&f.elements.classe){
+   const cl=f.elements.classe
+   cl.onchange=()=>{const c=classes.find(c=>String(c.id)===cl.value);if(c){f.elements.niveau.value=c.niveau;f.elements.annee.value=c.annee}}
+   cl.onchange()
+  }
+ }
+}
 
 const states31={brouillon:'Brouillon',envoye:'À contrôler',complement:'À compléter',verifie:'Vérifié',admis:'Admis',refuse:'Refusé',inscrit:'Inscrit'}
 const groups=[
@@ -1126,443 +1721,6 @@ function previewRows(o){
 }
 login()
 
-const listes51={
- periode:'Périodes',cycle:'Cycles',niveau:'Niveaux',filiere:'Filières',option:'Options',
- batiment:'Bâtiments',salle:'Salles',matiere:'Matières',creneau:'Créneaux',
- jour_ferie:'Jours fériés et exceptions',groupe:'Groupes',sous_groupe:'Sous-groupes'
-}
-const motif51='<label>Motif de la modification<input required maxlength="300" name="motif"></label>'
-const formOrg51=(champs,bouton)=>'<form class="org51">'+champs+bouton+'</form>'
-function home51(){
- return data.role==='direction'?section('Organisation scolaire','<p>Calendriers, référentiels, classes et capacités du site '+esc(data.nom)+'.</p>'+btn('Ouvrir l’organisation','run(()=>page51())','primary')):''
-}
-function page51(op='lire',o={}){
- const s=session
- const rpc=(action,payload)=>send('/rest/v1/rpc/edu_organisation',{op:action,payload})
- return run(async()=>{
-  const r=await rpc(op,o)
-  if(s!==session)return
-  view='organisation';draw51(r)
- })
-}
-function draw51(r){
- $('tabs').innerHTML=nav51()
- $('screen').innerHTML='<h1>Organisation scolaire · '+esc(r.site)+'</h1>'+
-  section('Calendriers',(r.calendriers||[]).map(c=>'<article>'+line(c.nom,c.annee+' · '+c.fuseau)+
-   (c.debut?'<small>'+date51(c.debut)+' → '+date51(c.fin)+'</small>':'')+
-   '<div class="scroll41">'+[1,2,3,4,5,6,7].map(j=>{
-    const x=(r.jours_ouvres||[]).find(y=>y.calendrier===c.id&&y.jour_semaine===j)
-    const nom=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'][j]
-    return formOrg51(hidden421('ref',c.id)+hidden421('calendrier',c.id)+hidden421('jour',j)+
-     (x?.ouvert?'<input type=hidden name=ouvert value=on>':'')+motif51,
-     '<button class="'+(x?.ouvert?'primary':'')+'" value="jour_ouvre">'+nom+'</button>')
-   }).join('')+'</div></article>').join('')||
-   formOrg51('<label>Nom<input required maxlength=80 name=nom></label><label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee placeholder="2026/2027"></label><label>Fuseau<input name=fuseau value="Africa/Casablanca"></label><label>Début<input type=date name=debut></label><label>Fin<input type=date name=fin></label><label><input type=checkbox name=courant> Calendrier courant</label>'+motif51,action31('Créer un calendrier','calendrier')))
-  +section('Classes · source unique des places',(r.classes||[]).map(c=>
-   '<article>'+line(c.nom+' · '+c.niveau,c.annee)+line('Places occupées',c.places+' / '+c.capacite)+
-   (c.places>=c.capacite?'<i class=wait>Classe pleine</i>':'')+'</article>').join('')||'<p>Aucune classe.</p>')
-  +Object.entries(listes51).map(([cle,titre])=>{
-   const rows=(r.referentiels||[]).filter(x=>x.liste===cle)
-   return section(titre+' · '+rows.length,rows.map(x=>'<article>'+line(x.libelle,x.code)+
-    formOrg51(hidden421('liste',cle)+hidden421('ref',x.id)+motif51,action31('Renommer','renommer',false)+action31('Ordonner','ordonner',false)+action31('Archiver','archiver',false))+
-    '<details><summary>Modifier</summary>'+formOrg51(hidden421('liste',cle)+hidden421('ref',x.id)+
-     '<label>Libellé<input required maxlength=120 name=libelle value="'+esc(x.libelle)+'"></label>'+
-     '<label>Ordre<input type=number name=ordre value="'+x.ordre+'"></label>'+motif51,
-     action31('Enregistrer le libellé','renommer')+action31('Enregistrer l’ordre','ordonner',false))+'</details></article>').join('')||'<p>Aucun élément.</p>')+
-    formOrg51(hidden421('liste',cle)+
-     '<label>Code<input required maxlength=40 name=code></label><label>Libellé<input required maxlength=120 name=libelle></label>'+
-     '<label>Ordre<input type=number name=ordre></label>'+motif51,action31('Ajouter','ajouter'))
-  }).join('')
-  +section('Historique',(r.journal||[]).slice(0,20).map(j=>line(j.liste+' · '+j.action,date51(j.instant))).join('')||'<p>Aucune modification.</p>')
-}
-const date51=v=>String(v??'').slice(0,10).split('-').reverse().join('/')
-function nav51(){
- let pages=[['accueil','Accueil'],['dossiers','Registre']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['bilan','Par élève'])
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-function page53(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_planning',{op,payload:o})
-  if(s!==session)return
-  if(r.conflits&&r.conflits.length){notify('Conflits : '+r.conflits[0]);draw53(r);return}
-  view='planning';draw53(r)
- })
-}
-function draw53(r){
- $('tabs').innerHTML=nav51()
- const admin=data.role==='direction'
- const jours=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche']
- let h='<h1>Planning · '+esc(r.site||'')+'</h1>'
- if(r.conflits&&r.conflits.length)h+=section('Conflits bloquants',r.conflits.map(c=>'<p>'+esc(c)+'</p>').join(''))
- h+=section('Séances · '+(r.seances||[]).length,(r.seances||[]).map(x=>'<article>'+
-  line(jours[x.jour_semaine]+' '+x.debut+'–'+x.fin+' · '+x.semaine,x.matiere_code)+
-  line('État',x.etat)+' <small>'+esc(x.salle_code||'Salle non fixée')+'</small>'+
-  (admin?formOrg51(hidden421('ref',x.id)+hidden421('version',x.version)+motif51,
-   action31('Publier','publier',false)+action31('Annuler','annuler',false)):'')+'</article>').join('')||'<p>Aucune séance.</p>')
- if(admin)h+=section('Nouvelle séance',formOrg51(
-  '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee value="2026/2027"></label>'+
-  '<label>Classe<select required name=classe>'+(r.classes||[]).map(c=>'<option value="'+c.id+'">'+esc(c.nom)+'</option>').join('')+'</select></label>'+
-  '<label>Matière<input required name=matiere_code></label><label>Enseignant<input required name=enseignant></label>'+
-  '<label>Salle<input name=salle_code></label><label>Jour<select required name=jour>'+jours.map((j,i)=>i?'<option value="'+i+'">'+j+'</option>':'').join('')+'</select></label>'+
-  '<label>Début<input required type=time name=debut value="08:00"></label><label>Fin<input required type=time name=fin value="09:00"></label>'+
-  '<label>Semaine<select name=semaine><option>T</option><option>A</option><option>B</option></select></label>'+
-  '<label>Type<select name=type><option>cours</option><option>soutien</option><option>examen</option><option>remplacement</option><option>distance</option></select></label>'+
-  motif51,action31('Contrôler et créer','creer')))
- $('screen').innerHTML=h
-}
-function page52(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_affectations',{op,payload:o})
-  if(s!==session)return
-  view='affectations';draw52(r)
- })
-}
-function draw52(r){
- const ref=t=>(r.referentiels||[]).filter(x=>x.liste===t)
- $('tabs').innerHTML=nav51()
- $('screen').innerHTML='<h1>Affectations · '+esc(r.site)+'</h1>'+
-  section('Affectations actives · '+(r.affectations||[]).length,(r.affectations||[]).map(a=>'<article>'+
-   line(a.annee+' · '+a.niveau+' · '+esc(a.groupe_code||'Classe entière'),a.matiere_code)+
-   line('Classe',esc((r.classes||[]).find(c=>c.id===a.classe)?.nom||a.classe))+
-   line('Volume',a.volume_horaire+' h · '+a.duree_minutes+' min')+
-   line('Salles',(a.salles||[]).join(', ')||'Non fixées')+
-   formOrg51(hidden421('ref',a.id)+hidden421('version',a.version)+motif51,action31('Archiver','archiver',false))+
-   '<details><summary>Modifier le volume</summary>'+formOrg51(hidden421('ref',a.id)+hidden421('version',a.version)+
-    '<label>Volume horaire<input required type=number min=1 max=40 name=volume_horaire value="'+a.volume_horaire+'"></label>'+
-    '<label>Durée<input required type=number min=15 max=240 name=duree_minutes value="'+a.duree_minutes+'"></label>'+motif51,
-    action31('Enregistrer','modifier'))+'</details></article>').join('')||'<p>Aucune affectation.</p>')+
-  section('Nouvelle affectation',formOrg51(
-   '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee value="2026/2027"></label>'+
-   '<label>Classe<select required name=classe>'+(r.classes||[]).map(c=>'<option value="'+c.id+'">'+esc(c.annee)+' · '+esc(c.niveau)+' · '+esc(c.nom)+'</option>').join('')+'</select></label>'+
-   '<label>Niveau<input required name=niveau placeholder="2AC"></label>'+
-   '<label>Matière<select required name=matiere_code>'+ref('matiere').map(x=>'<option value="'+esc(x.code)+'">'+esc(x.libelle)+'</option>').join('')+'</select></label>'+
-   '<label>Enseignant<select required name=enseignant>'+(r.enseignants||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.email)+'</option>').join('')+'</select></label>'+
-   '<label>Groupe<select name=groupe_code><option value="">Classe entière</option>'+ref('groupe').map(x=>'<option value="'+esc(x.code)+'">'+esc(x.libelle)+'</option>').join('')+'</select></label>'+
-   '<label>Volume horaire<input required type=number min=1 max=40 name=volume_horaire value="2"></label>'+
-   '<label>Durée en minutes<input required type=number min=15 max=240 name=duree_minutes value="60"></label>'+
-   '<label>Salles (codes séparés par des virgules)<input name=salles></label>'+
-   '<label>Contraintes<input maxlength=300 name=contraintes></label>'+motif51,action31('Créer l’affectation','ajouter')))
-}
-
-const cleRemise6=()=>crypto.randomUUID()
-function home6(){
- return ['enseignant','eleve','parent'].includes(data.role)?section('Cours et devoirs','<p>Devoirs publiés, remises et corrections selon votre rôle.</p>'+btn('Ouvrir','run(()=>page6())','primary')):''
-}
-function page6(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_cours',{op,payload:o})
-  if(s!==session)return
-  view='cours';draw6(r)
- })
-}
-function draw6(r){
- $('tabs').innerHTML=nav6()
- const enseignant=['enseignant','direction'].includes(data.role)
- const h='<h1>Cours, devoirs et remises · '+esc(r.site||'')+'</h1>'+
-  section('Devoirs publiés · '+(r.devoirs||[]).length,(r.devoirs||[]).map(d=>'<article>'+
-   line(d.matiere_code+' · échéance '+date51(d.echeance),d.etat)+
-   '<p>'+esc(d.consigne)+'</p>'+
-   (data.role==='eleve'?formOrg51(hidden421('ref',d.id)+hidden421('cle',cleRemise6())+
-    '<label>Votre réponse<textarea maxlength=2000 name=texte></textarea></label>'+motif51,action31('Remettre','remettre')):'')+
-   (enseignant?formOrg51(hidden421('ref',d.id)+hidden421('version',d.version)+motif51,action31('Publier','publier_devoir',false)):'')+
-   '</article>').join('')||'<p>Aucun devoir publié.</p>')+
-  (enseignant?section('Nouveau devoir',formOrg51(
-   '<label>Classe<select required name=classe>'+(r.classes||[]).map(c=>'<option value="'+c.id+'">'+esc(c.nom)+'</option>').join('')+'</select></label>'+
-   '<label>Matière<input required name=matiere_code></label><label>Échéance<input required type=datetime-local name=echeance></label>'+
-   '<label>Tolérance (min)<input type=number name=tolerance value=0></label><label>Barème<input type=number step=0.01 name=bareme></label>'+
-   '<label>Tentatives<input type=number min=1 max=10 name=tentatives value=1></label>'+
-   '<label><input type=checkbox name=retard> Retard accepté</label><label><input type=checkbox name=hors_ligne> Hors ligne</label>'+
-   '<label>Consigne<textarea required maxlength=4000 name=motif></textarea></label>',action31('Créer en brouillon','creer_devoir')))+
-   section('Corriger une remise',formOrg51(hidden421('ref',r.remises?.[0]?.id||'')+
-    '<label>Remise n°<input required type=number name=ref></label><label>Commentaire privé<textarea required name=motif></textarea></label>'+
-    '<label>Commentaire public<input name=public></label><label>Note<input type=number step=0.01 name=note></label>'+
-    '<label><input type=checkbox name=diffuser> Diffuser au parent et à l’élève</label>',action31('Enregistrer la correction','corriger'))) : '')+
-  (['eleve','parent'].includes(data.role)?section('Mes remises',(r.remises||[]).map(x=>
-   '<article>'+line('Devoir n° '+x.devoir,x.etat)+'<small>'+date51(x.horodatage)+'</small>'+
-   (r.corriges_visibles&&x.commentaire_public?'<p>'+esc(x.commentaire_public)+'</p>':'')+'</article>').join('')||'<p>Aucune remise.</p>'):'')
- $('screen').innerHTML=h
-}
-function nav6(){
- let pages=[['accueil','Accueil'],['dossiers','Registre']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['bilan','Par élève'])
- else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['appel','Faire l’appel'])
- else pages.push(['cours','Cours et devoirs'])
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-
-function home7(){
- return ['direction','enseignant','eleve','parent'].includes(data.role)?section('Notes et bulletins','<p>Évaluations publiées, moyenne et bulletins selon vos droits.</p>'+btn('Ouvrir','run(()=>page7())','primary')):''
-}
-function page7(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_notes',{op,payload:o})
-  if(s!==session)return
-  view='notes';draw7(r)
- })
-}
-function draw7(r){
- $('tabs').innerHTML=nav7()
- const admin=['direction','enseignant'].includes(data.role)
- let h='<h1>Notes et bulletins · '+esc(r.site||'')+'</h1>'
- h+=section('Moyenne publiée',line('Moyenne /20',r.moyenne==null?'Non calculée':r.moyenne))
- h+=section('Évaluations · '+(r.evaluations||[]).length,(r.evaluations||[]).map(e=>
-  '<article>'+line(e.matiere_code+' · '+e.periode,'/'+e.bareme+' · coeff '+e.coefficient)+
-  line('État',(e.publie?'Publiée':'Brouillon')+' · '+e.etat)+'</article>').join('')||'<p>Aucune évaluation.</p>')
- h+=section('Notes '+(admin?'(toutes)':'(publiées de l’enfant)'),(r.notes||[]).map(n=>
-  '<article>'+line('Évaluation n° '+n.evaluation,n.statut==='note'?n.valeur+' → '+(n.normalise20??'')+'/20':n.statut)+
-  (admin?'<p>'+esc(n.commentaire||'')+'</p>':'')+'</article>').join('')||'<p>Aucune note.</p>')
- if(admin)h+=section('Saisie',formOrg51(
-  '<label>Évaluation n°<input required type=number name=ref></label><label>Identité élève<input required type=number name=enfant></label>'+
-  '<label>Statut<select name=statut><option>note</option><option>non_note</option><option>absent</option><option>dispense</option><option>attente</option></select></label>'+
-  '<label>Valeur<input type=number step=0.01 name=valeur></label><label>Commentaire<input maxlength=300 name=commentaire></label>'+motif51,action31('Enregistrer','saisir')))
- h+=section('Bulletins',(r.bulletins||[]).map(b=>'<article>'+line(b.periode+' · '+b.annee,b.moyenne==null?'—':b.moyenne+'/20')+
-  line('État',b.etat)+(b.appreciation?'<p>'+esc(b.appreciation)+'</p>':'')+'</article>').join('')||'<p>Aucun bulletin.</p>')
- if(data.role==='direction')h+=section('Publier un bulletin',formOrg51(
-  '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee value="2026/2027"></label><label>Période<input required name=periode></label>'+
-  '<label>Identité élève<input required type=number name=enfant></label><label>Appréciation<input maxlength=500 name=appreciation></label>'+
-  motif51,action31('Publier','publier_bulletin')))
- $('screen').innerHTML=h
-}
-function nav7(){
- let pages=[['accueil','Accueil'],['dossiers','Registre']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['bilan','Par élève'])
- else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
- else pages.push(['cours','Cours et devoirs'],['notes','Notes'])
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-
-function home8(){
- return ['direction','secretariat','parent'].includes(data.role)?section('Facturation','<p>Factures, soldes et encaissements selon vos droits.</p>'+btn('Ouvrir','run(()=>page8())','primary')):''
-}
-function page8(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_finance',{op,payload:o})
-  if(s!==session)return
-  if(r.deja){notify('Encaissement déjà enregistré');return}
-  view='finance';draw8(r)
- })
-}
-const mad8=c=>(Number(c||0)/100).toLocaleString('fr-FR',{maximumFractionDigits:2})+' MAD'
-function draw8(r){
- $('tabs').innerHTML=nav8()
- const staff=['direction','secretariat'].includes(data.role)
- let h='<h1>Facturation · '+esc(r.site||'')+'</h1>'+
-  section('Factures émises · '+(r.factures||[]).length,(r.factures||[]).map(f=>
-   '<article>'+line(f.reference+' · '+f.objet,mad8(f.net_cents))+
-   line('Remise',mad8(f.remise_cents))+line('Reste à payer',mad8(f.solde_cents))+
-   (staff?formOrg51(hidden421('ref',f.id)+'<label>Référence encaissement<input required name=reference></label>'+
-    '<label>Montant en centimes<input required type=number min=1 max="'+f.solde_cents+'" name=montant_cents></label>'+
-    '<label>Mode<select name=mode><option>virement</option><option>carte</option><option>espeches</option><option>cheque</option></select></label>'+
-    motif51,action31('Encaisser','encaisser')):'')+'</article>').join('')||'<p>Aucune facture.</p>')
- if(staff)h+=section('Simulation',formOrg51(
-  '<label>Base en centimes<input required type=number min=0 name=base_cents></label>'+
-  '<label>Remise en centimes<input type=number min=0 name=remise_cents value=0></label>'+
-  '<label>Acompte en centimes<input type=number min=0 name=acompte_cents value=0></label>'+motif51,action31('Simuler','simuler'))+
-  section('Émettre une facture',formOrg51(
-  '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee value="2026/2027"></label>'+
-  '<label>Identité élève<input required type=number name=identite></label>'+
-  '<label>Objet<input required name=objet></label><label>Référence<input required name=reference></label>'+
-  '<label>Base en centimes<input required type=number min=0 name=base_cents></label>'+
-  '<label>Remise en centimes<input type=number min=0 name=remise_cents value=0></label>'+motif51,action31('Émettre','emettre'))))
- $('screen').innerHTML=h
-}
-function nav8(){
- let pages=[['accueil','Accueil'],['dossiers','Registre']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
- else if(data.role==='secretariat')pages.push(['finance','Finance'],['familles','Familles et sorties'])
- else pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-
-function home9(){
- return section('Messages et notifications','<p>Messages autorisés et centre de notifications interne.</p>'+btn('Ouvrir','run(()=>page9())','primary'))
-}
-function page9(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_communication',{op,payload:o})
-  if(s!==session)return
-  view='communication';draw9(r)
- })
-}
-function draw9(r){
- $('tabs').innerHTML=nav9()
- const staff=['direction','secretariat','enseignant'].includes(data.role)
- let h='<h1>Communication · '+esc(r.site||'')+'</h1>'+
-  section('Notifications · '+(r.non_lues??0)+' non lues',(r.notifications||[]).map(n=>
-   '<article>'+line(n.titre,n.etat)+'<small>'+esc(n.corps)+'</small>'+
-   formOrg51(hidden421('cle',n.cle_evenement),action31('Marquer lu','marquer_lu',false))+'</article>').join('')||'<p>Aucune notification.</p>')+
-  section('Boîte de réception',(r.messages||[]).map(m=>'<article>'+line(m.objet,m.type)+'<p>'+esc(m.corps)+'</p></article>').join('')||'<p>Aucun message.</p>')
- if(staff)h+=section('Composer un message',formOrg51(
-  '<label>Type<select name=type><option>annonce</option><option>circulaire</option><option>conversation</option></select></label>'+
-  '<label>Objet<input required maxlength=180 name=objet></label><label>Corps<textarea required maxlength=4000 name=corps></textarea></label>'+
-  '<label>Classe (facultatif)<input type=number name=classe></label><label>Fonction cible (facultatif)<input name=fonction></label>'+
-  motif51,action31('Enregistrer le brouillon','composer'))+
-  section('Publier un message',formOrg51('<label>Message n°<input required type=number name=ref></label>'+motif51,action31('Publier','publier'))))
- $('screen').innerHTML=h
-}
-function nav9(){
- let pages=[['accueil','Accueil'],['dossiers','Registre'],['communication','Messages']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
- else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
- else if(data.role==='parent'||data.role==='eleve')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-
-const modules10={transport:'Transport',cantine:'Cantine',garderie:'Garderie',activites:'Activités'}
-function home10(){
- return ['direction','secretariat','enseignant','surveillance','parent','eleve'].includes(data.role)?section('Services','<p>Transport, cantine, garderie et activités activables séparément.</p>'+btn('Ouvrir','run(()=>page10())','primary')):''
-}
-function page10(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_services',{op,payload:o})
-  if(s!==session)return
-  if(r.deja){notify('Déjà inscrit : '+r.etat);return}
-  view='services';draw10(r)
- })
-}
-function draw10(r){
- $('tabs').innerHTML=nav10()
- const admin=data.role==='direction'
- let h='<h1>Services · '+esc(r.site||'')+'</h1>'
- h+=section('Modules activés',Object.entries(modules10).map(([m,n])=>
-  '<div class="row line"><span>'+n+'</span><b>'+((r.parametres||[]).find(x=>x.module===m)?.actif?'Actif':'Inactif')+'</b></div>').join(''))
- h+=section('Offres',(r.offres||[]).map(o=>'<article>'+line(o.libelle,o.module+' · '+o.capacite+' places · '+(o.tarif_cents/100)+' MAD')+
-  '<form class="org51">'+hidden421('ref',o.id)+hidden421('module',o.module)+hidden421('cle',crypto.randomUUID())+
-  '<label>Enfant (identité)<input required type=number name=enfant></label>'+
-  (data.role==='parent'?'<label><input type=checkbox name=autorise> J’autorise cette prestation payante</label>':'')+
-  action31('Demander une place','inscrire')+'</form></article>').join('')||'<p>Aucune offre active.</p>')
- h+=section('Inscriptions · '+(r.inscriptions||[]).length,(r.inscriptions||[]).map(i=>
-  '<article>'+line(i.module+' · offre '+i.offre,i.etat)+'<small>'+esc(i.clee_idempotence.slice(0,8))+'</small>'+
-  (admin?'<form class="org51">'+hidden421('ref',i.id)+'<label>Jour<input required type=date name=jour></label>'+
-   '<label>Pointage<select name=type><option>montee</option><option>descente</option><option>repas</option><option>arrivee</option><option>depart</option><option>seance</option></select></label>'+
-   action31('Pointer','pointer',false)+'</form>':'')+'</article>').join('')||'<p>Aucune inscription.</p>')
- if(admin)h+=section('Activer ou désactiver un module',Object.entries(modules10).map(([m,n])=>
-  '<form class="org51">'+hidden421('module',m)+'<label><input type=checkbox name=actif> '+n+'</label>'+action31('Enregistrer','activer_module',false)+'</form>').join(''))
- $('screen').innerHTML=h
-}
-function nav10(){
- let pages=[['accueil','Accueil'],['dossiers','Registre'],['services','Services'],['communication','Messages']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
- if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-
-function home11(){
- return ['direction'].includes(data.role)?section('Ressources humaines','<p>Personnel, contrats, congés et remplacements du site.</p>'+btn('Ouvrir','run(()=>page11())','primary')):''
-}
-function page11(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_rh',{op,payload:o})
-  if(s!==session)return
-  view='rh';draw11(r)
- })
-}
-function draw11(r){
- $('tabs').innerHTML=nav11()
- let h='<h1>Ressources humaines · '+esc(r.site||'')+'</h1>'+
-  section('Personnel · '+(r.personnes||[]).length,(r.personnes||[]).map(p=>'<article>'+
-   line(p.nom,p.matricule_interne+' · '+esc(p.email||'')+(p.profil?' · Compte lié':''))+
-   '</article>').join('')||'<p>Aucun personnel.</p>')+
-  section('Contrats · '+(r.contrats||[]).length,(r.contrats||[]).map(c=>
-   '<article>'+line(c.fonction,c.debut+' → '+(c.fin||'En cours')+' · '+c.volume_horaire+' h'+
-   (c.effectif?'':' · '+c.etat))+'</article>').join('')||'<p>Aucun contrat.</p>')+
-  section('Congés',(r.conges||[]).map(g=>'<article>'+line(g.debut+' → '+g.fin,g.etat)+'<p>'+esc(g.motif||'')+'</p></article>').join('')||'<p>Aucun congé.</p>')+
-  section('Remplacements',(r.remplacements||[]).map(x=>'<article>'+line(x.debut+' → '+x.fin,x.revoque_le?'Révoqué':'Actif')+'</article>').join('')||'<p>Aucun remplacement.</p>')
- $('screen').innerHTML=h
-}
-function nav11(){
- let pages=[['accueil','Accueil'],['dossiers','Registre'],['rh','Ressources humaines'],['communication','Messages']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
- else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
- else if(data.role==='parent'||data.role==='eleve')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-
-function home12(){
- return ['direction'].includes(data.role)?section('Paramétrage et délégations','<p>Rôles, permissions, modules et identité visuelle du site.</p>'+btn('Ouvrir','run(()=>page12())','primary')):''
-}
-function page12(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_config12',{op,payload:o})
-  if(s!==session)return
-  view='config';draw12(r)
- })
-}
-function draw12(r){
- $('tabs').innerHTML=nav12()
- let h='<h1>Paramétrage et délégations · '+esc(r.site||'')+'</h1>'+
-  section('Modules du site',(r.modules||[]).map(m=>'<div class="row line"><span>'+m.pole+' · '+m.module+(m.sous_module?' · '+m.sous_module:'')+'</span><b>'+m.fonctionnalite+' · v'+m.version+' · '+(m.actif?'Actif':'Inactif')+'</b></div>').join('')||'<p>Aucun module.</p>')+
-  section('Rôles locaux',(r.roles||[]).map(role=>
-   '<article>'+line(role.nom,role.base_role+' · '+(role.date_fin?'jusqu\'au '+date51(role.date_fin):'actif')+(role.actif?'':' · Suspendu'))+
-   '<div class="scroll41">'+(role.permissions||[]).map(a=>btn(a,'run(()=>alert(\''+a+' sur '+role.portee+'\'))','pill')).join('')+'</div></article>').join('')||'<p>Aucun rôle.</p>')+
-  section('Créer un rôle',formOrg51(
-   '<label>Nom<input required maxlength=80 name=nom></label><label>Rôle de base<select name=base_role><option>direction</option><option>secretariat</option><option>enseignant</option><option>surveillance</option><option>parent</option><option>eleve</option></select></label>'+motif51,action31('Créer','creer_role')))+
-  section('Ajouter une permission',formOrg51(
-   '<label>Rôle n°<input required type=number name=ref></label><label>Action<select name=action><option>consulter</option><option>creer</option><option>modifier</option><option>valider</option><option>publier</option><option>exporter</option><option>annuler</option><option>supprimer</option><option>deleguer</option></select></label>'+
-   '<label>Portée<select name=portee><option>etablissement</option><option>classe</option><option>matiere</option><option>enfant</option><option>equipe</option><option>annee</option><option>periode</option></select></label>'+motif51,action31('Ajouter','ajouter_permission')))+
-  section('Attribuer un rôle',formOrg51(
-   '<label>Rôle n°<input required type=number name=ref></label><label>Profil (identité)<input required type=number name=profil></label>'+
-   '<label>Portée<select name=portee><option>etablissement</option><option>classe</option><option>matiere</option><option>enfant</option><option>equipe</option><option>annee</option><option>periode</option></select></label>'+
-   '<label>Valeur<input required name=valeur></label>'+motif51,action31('Attribuer','attribuer_role')))+
-  section('Identité visuelle',formOrg51(
-   '<label>URL du logo<input name=logo_url></label><label>Couleur primaire<input type=color name=couleur_primaire></label>'+
-   '<label>Couleur secondaire<input type=color name=couleur_secondaire></label><label>Langue<select name=langue><option>fr</option><option>ar</option></select></label>'+
-   '<label>Format matricule<input name=format_matricule></label><label>Numérotation facture<input name=numerotacao_facture></label>'+motif51,action31('Enregistrer','maj_identite')))
- $('screen').innerHTML=h
-}
-function nav12(){
- let pages=[['accueil','Accueil'],['dossiers','Registre'],['config','Paramétrage'],['communication','Messages']]
- if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
- else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
- else if(data.role==='parent'||data.role==='eleve')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-
-function home13(){
- return ['super_admin'].includes(data.role)?section('Console Super Admin','<p>Clients, établissements, abonnements et responsables initiaux.</p>'+btn('Ouvrir','run(()=>page13())','primary')):''
-}
-function page13(op='lire',o={}){
- const s=session
- return run(async()=>{
-  const r=await send('/rest/v1/rpc/edu_saas',{op,payload:o})
-  if(s!==session)return
-  view='saas';draw13(r)
- })
-}
-function draw13(r){
- $('tabs').innerHTML=nav13()
- let h='<h1>Console Super Admin · EduMaroc OS</h1>'+
-  section('Clients',(r.clients||[]).map(c=>'<article>'+line(c.nom,c.type_client+' · '+(c.actif?'Actif':'Inactif')+(c.couleur_primaire?' · couleur '+c.couleur_primaire:''))+'</article>').join('')||'<p>Aucun client.</p>')+
-  section('Créer un client',formOrg51(
-   '<label>Nom<input required maxlength=120 name=nom></label><label>Type<select name=type_client><option>ecole</option><option>groupe</option></select></label>'+
-   '<label>Logo<input name=logo_url></label><label>Couleur primaire<input type=color name=couleur_primaire></label>'+motif51,action31('Créer le client','creer_client')))+
-  section('Établissements',(r.sites||[]).map(s=>'<article>'+line(s.nom,s.code+' · client '+s.client_nom+(s.responsable_initial?' · responsable '+s.responsable_initial:''))+'</article>').join('')||'<p>Aucun établissement.</p>')+
-  section('Créer un établissement',formOrg51(
-   '<label>Client n°<input required type=number name=client></label><label>Nom<input required maxlength=120 name=nom></label><label>Code<input required name=code></label>'+
-   '<label>Responsable initial (identité)<input type=number name=responsable_initial></label>'+motif51,action31('Créer le site','creer_site')))+
-  section('Abonnements',(r.abonnements||[]).map(a=>'<article>'+line('Client '+a.client,a.plan+' · '+(a.modules||[]).join(', ')+' · '+a.etat)+'<small>'+date51(a.date_debut)+' → '+date51(a.date_fin)+'</small></article>').join('')||'<p>Aucun abonnement.</p>')+
-  section('Créer un abonnement',formOrg51(
-   '<label>Client n°<input required type=number name=client></label><label>Plan<select name=plan><option>decouverte</option><option>standard</option><option>premium</option></select></label>'+
-   '<label>Modules (séparés par des virgules)<input name=modules></label><label>Date début<input type=date name=date_debut></label><label>Date fin<input type=date name=date_fin></label>'+motif51,action31('Créer l\'abonnement','creer_abonnement')))+
-  section('Facturation SaaS (simulée)',(r.facturation_saas||[]).map(f=>'<article>'+line(f.reference,f.periode+' · '+f.montant_cents/100+' MAD · '+f.etat)+'<small>'+date51(f.echeance)+' · '+(f.note||'')+'</small></article>').join('')||'<p>Aucune facture SaaS.</p>')+
-  section('Activation des sites',(r.activation||[]).map(a=>'<article>'+line('Site '+a.site,a.actif?'Activé':'Inactif')+' · '+date51(a.actif_le)+'</article>').join('')||'<p>Aucun site activé.</p>')
- $('screen').innerHTML=h
-}
-function nav13(){
- let pages=[['accueil','Accueil'],['dossiers','Registre'],['saas','Console Super Admin'],['communication','Messages']]
- return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
-}
-
 </script><link rel="manifest" href="manifest.json">
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/service-worker.js").catch(()=>{})}</script>
+<script>if(location.protocol!=="file:" && "serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js").catch(()=>{})}</script>
 </body></html>

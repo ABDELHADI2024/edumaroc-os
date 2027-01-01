@@ -95,4 +95,13 @@ language sql security invoker set search_path='' as $$select edu_interne51.affec
 revoke all on function public.edu_affectations(text,jsonb) from public,anon;
 grant execute on function public.edu_affectations(text,jsonb) to authenticated;
 
+create function edu_demo.matiere_ok(p edu_demo.profils,cl bigint,mat text) returns boolean language sql stable set search_path='' as $$
+ select exists(select from edu_org51.affectations a where a.site=p.site and a.classe=cl and a.matiere_code=mat and a.actif and not a.archive and (p.fonction='direction' or (p.fonction='enseignant' and a.enseignant=p.id)));
+$$;
+create function edu_demo.enfant_ok(p edu_demo.profils,i bigint,droit text default 'scolarite') returns boolean language sql stable set search_path='' as $$
+ select exists(select from edu_demo.fiches47 f where f.id=i and f.site=p.site and not f.archive and f.sortie is null and
+ (p.fonction='direction' or (p.fonction='eleve' and f.eleve=p.id and droit='scolarite') or (p.fonction='parent' and exists(
+ select from edu_demo.liens42 l join edu_demo.adultes42 a on a.id=l.adulte where l.site=p.site and l.enfant=i and a.profil=p.id and edu_demo.actif42(l) and droit=any(l.droits)))));
+$$;
+revoke all on function edu_demo.matiere_ok(edu_demo.profils,bigint,text),edu_demo.enfant_ok(edu_demo.profils,bigint,text) from public,anon,authenticated;
 commit;

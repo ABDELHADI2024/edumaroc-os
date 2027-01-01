@@ -70,67 +70,67 @@ declare
  p edu_demo.profils%rowtype;
  r edu_org51.referentiels%rowtype;
  c edu_org51.calendriers%rowtype;
- liste text:=payload->>'liste';
+ nature text:=payload->>'liste';
  code text:=nullif(btrim(payload->>'code'),'');
  libelle text:=nullif(btrim(payload->>'libelle'),'');
  motif text:=nullif(btrim(payload->>'motif'),'');
  motif_req text:=nullif(btrim(payload->>'nom'),'');
- site text;
+ local_site text;
 ref bigint:=(payload->>'ref')::bigint;
 begin
  select * into strict p from edu_demo.profils where auth_id=auth.uid() and fonction='direction';
- site:=p.site;
+ local_site:=p.site;
  if op is null or length(payload::text)>4500 then raise exception 'Requête invalide';end if;
  if op='lire' then
   return jsonb_build_object(
-   'site',site,'admin',true,
+   'site',p.site,'admin',true,
    'calendriers',coalesce((select jsonb_agg(to_jsonb(z) order by z.annee desc,z.id desc)
-     from edu_org51.calendriers z where z.site=site and z.actif),'[]'),
+     from edu_org51.calendriers z where z.site=p.site and z.actif),'[]'),
    'jours_ouvres',coalesce((select jsonb_agg(to_jsonb(j) order by j.jour_semaine)
      from edu_org51.jours_ouvres j join edu_org51.calendriers z on z.id=j.calendrier
-     where z.site=site and z.actif),'[]'),
+     where z.site=p.site and z.actif),'[]'),
    'referentiels',coalesce((select jsonb_agg(to_jsonb(z) order by z.liste,z.ordre,z.id)
-     from edu_org51.referentiels z where z.site=site and not z.archive),'[]'),
+     from edu_org51.referentiels z where z.site=p.site and not z.archive),'[]'),
    'classes',coalesce((select jsonb_agg(jsonb_build_object(
      'id',h.id,'annee',h.annee,'niveau',h.niveau,'nom',h.nom,'capacite',h.capacite,
      'places',(select count(*) from edu_demo.cycle32 y where y.classe=h.id and y.sortie is null)
    ) order by h.annee desc,h.niveau,h.nom)
-   from edu_demo.classes32 h where h.site=site),'[]'),
+   from edu_demo.classes32 h where h.site=p.site),'[]'),
    'journal',(select coalesce(jsonb_agg(to_jsonb(j) order by j.id desc),'[]') from
-     (select * from edu_org51.journal51 where site=site order by id desc limit 30)j)
+     (select * from edu_org51.journal51 where site=p.site order by id desc limit 30)j)
   );
  end if;
  if motif is null or length(motif)>300 then raise exception 'Motif obligatoire';end if;
  if op='calendrier' then
   if motif_req is null or (payload->>'annee') !~ '^[0-9]{4}/[0-9]{4}$' then raise exception 'Année et nom requis';end if;
   insert into edu_org51.calendriers(site,annee,nom,fuseau,debut,fin,courant)
-  values(site,payload->>'annee',motif_req,coalesce(nullif(btrim(payload->>'fuseau'),''),'Africa/Casablanca'),
-   nullif(payload->>'debut','')::date,nullif(payload->>'fin','')::date,(payload->>'courant')='on')
+  values(p.site,payload->>'annee',motif_req,coalesce(nullif(btrim(payload->>'fuseau'),''),'Africa/Casablanca'),
+   nullif(payload->>'debut','')::date,nullif(payload->>'fin','')::date,coalesce(payload->>'courant','')='on')
   returning * into c;
   insert into edu_org51.jours_ouvres(calendrier,jour_semaine,ouvert)
   select c.id,g,not(g>5) from generate_series(1,7)g;
-  insert into edu_org51.journal51(site,acteur,liste,ref,action,motif) values(site,p.id,'calendrier',c.id,'ajouter',motif);
+  insert into edu_org51.journal51(site,acteur,liste,ref,action,motif) values(p.site,p.id,'calendrier',c.id,'ajouter',motif);
  elsif op='jour_ouvre' then
-  select * into c from edu_org51.calendriers where id=ref and site=site for update;
+  select * into c from edu_org51.calendriers where id=ref and site=p.site for update;
   if c.id is null then raise exception 'Calendrier indisponible';end if;
   insert into edu_org51.jours_ouvres(calendrier,jour_semaine,ouvert)
-  values(c.id,(payload->>'jour')::int,(payload->>'ouvert')='on')
+  values(c.id,(payload->>'jour')::int,coalesce(payload->>'ouvert','')='on')
   on conflict(calendrier,jour_semaine) do update set ouvert=excluded.ouvert;
-  insert into edu_org51.journal51(site,acteur,liste,ref,action,motif) values(site,p.id,'calendrier',c.id,'jour_ouvre',motif);
- elsif liste is not null then
+  insert into edu_org51.journal51(site,acteur,liste,ref,action,motif) values(p.site,p.id,'calendrier',c.id,'jour_ouvre',motif);
+ elsif nature is not null then
   if op='ajouter' then
    if code is null or libelle is null then raise exception 'Code et libellé requis';end if;
    insert into edu_org51.referentiels(site,liste,code,libelle,ordre,parent_code,capacite,equipements)
-   values(site,liste,code,libelle,coalesce((payload->>'ordre')::int,0),
+   values(p.site,nature,code,libelle,coalesce((payload->>'ordre')::int,0),
     nullif(btrim(payload->>'parent_code'),''),nullif(payload->>'capacite','')::int,
     case when coalesce(payload->>'equipements','')='' then '{}' else string_to_array(payload->>'equipements',',') end)
    returning * into r;
   elsif op in ('renommer','ordonner','archiver','activer') then
-   select * into r from edu_org51.referentiels where id=ref and site=site and liste=liste for update;
+   select * into r from edu_org51.referentiels where id=ref and site=p.site and liste=payload->>'liste' for update;
    if r.id is null then raise exception 'Élément introuvable';end if;
    if op='renommer' then
     if libelle is null then raise exception 'Libellé requis';end if;
-    update edu_org51.referentiels set libelle=libelle,updated_at=now() where id=r.id;
+    update edu_org51.referentiels set libelle=btrim(payload->>'libelle'),updated_at=now() where id=r.id;
    elsif op='ordonner' then
     if (payload->>'ordre') is null then raise exception 'Ordre requis';end if;
     update edu_org51.referentiels set ordre=(payload->>'ordre')::int,updated_at=now() where id=r.id;
@@ -138,10 +138,10 @@ begin
     if r.archive then raise exception 'Déjà archivé';end if;
     update edu_org51.referentiels set archive=true,actif=false,updated_at=now() where id=r.id;
    else
-    update edu_org51.referentiels set actif=(payload->>'actif')='on',updated_at=now() where id=r.id;
+    update edu_org51.referentiels set actif=coalesce(payload->>'actif','')='on',updated_at=now() where id=r.id;
    end if;
   else raise exception 'Opération refusée';end if;
-  insert into edu_org51.journal51(site,acteur,liste,ref,action,motif) values(site,p.id,liste,r.id,op,motif);
+  insert into edu_org51.journal51(site,acteur,liste,ref,action,motif) values(p.site,p.id,nature,r.id,op,motif);
  else raise exception 'Opération refusée';end if;
  return edu_interne51.organisation('lire','{}'::jsonb);
 end;$$;
