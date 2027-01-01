@@ -733,6 +733,20 @@
     "controleServeur": "edu_dossiers"
   },
   {
+    "id": "DIR81",
+    "profil": "direction",
+    "action": "Facturation et encaissement",
+    "portee": "Finance du site, pièces émises immuables",
+    "controleServeur": "edu_finance"
+  },
+  {
+    "id": "P81",
+    "profil": "parent",
+    "action": "Mes factures et soldes",
+    "portee": "Payeur désigné uniquement, aucune donnée à l’élève",
+    "controleServeur": "edu_finance"
+  },
+  {
     "id": "DIR71",
     "profil": "direction",
     "action": "Notes et bulletins",

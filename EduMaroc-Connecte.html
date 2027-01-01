@@ -34,7 +34,7 @@ let s=session,result=await send('/rest/v1/rpc/edu_assiduite',{op,payload})
 if(s!==session)return
 data=result;if(op!='lire'){view='dossiers';filter='';notify('Enregistré dans Supabase')}draw()
 }
-function refresh(){run(()=>Object.hasOwn(titles47,view)?page47(view):view==='organisation'?page51():view==='affectations'?page52():view==='planning'?page53():view==='cours'?page6():view==='notes'?page7():view==='options'?options421():view==='tickets'?requests421():view==='health'?open44():view=='familles'?family42():view=='directory'?directory41():view=='inscriptions'?admissions():sync())}
+function refresh(){run(()=>Object.hasOwn(titles47,view)?page47(view):view==='organisation'?page51():view==='affectations'?page52():view==='planning'?page53():view==='cours'?page6():view==='notes'?page7():view==='finance'?page8():view==='options'?options421():view==='tickets'?requests421():view==='health'?open44():view=='familles'?family42():view=='directory'?directory41():view=='inscriptions'?admissions():sync())}
 function logout(){let old=token;login();send('/auth/v1/logout?scope=local',{},old).catch(()=>notify('Session locale fermée. Déconnexion distante non confirmée.'))}
 function draw(){
 dirty=false;epoch++
@@ -54,8 +54,9 @@ if(view=='affectations'){page52();return}
 if(view=='planning'){page53();return}
 if(view=='cours'){page6();return}
 if(view=='notes'){page7();return}
+if(view=='finance'){page8();return}
 if(view=='accueil'){
-body=home51()+home6()+home7()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
+body=home51()+home6()+home7()+home8()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
 }else if(view=='appel')body=roll()
 else if(view=='bilan')body='<h1>Par élève</h1>'+eleves.map(x=>stats(active.filter(y=>y.numero==x.numero),esc(x.nom))).join('')+btn('Imprimer','window.print()')
 else{
@@ -86,7 +87,7 @@ document.addEventListener('submit',ev=>{
 ev.preventDefault();let f=ev.target,o=Object.fromEntries(new FormData(f))
 run(async()=>{
 if(f.classList.contains('case47'))return page47(view,ev.submitter.value,o)
-if(f.classList.contains('org51'))return view==='affectations'?page52(ev.submitter.value,o):view==='planning'?page53(ev.submitter.value,o):view==='cours'?page6(ev.submitter.value,o):view==='notes'?page7(ev.submitter.value,o):page51(ev.submitter.value,o)
+if(f.classList.contains('org51'))return view==='affectations'?page52(ev.submitter.value,o):view==='planning'?page53(ev.submitter.value,o):view==='cours'?page6(ev.submitter.value,o):view==='notes'?page7(ev.submitter.value,o):view==='finance'?page8(ev.submitter.value,o):page51(ev.submitter.value,o)
 if(f.classList.contains('config421'))return submit421(f,o,ev.submitter?.value)
 if(f.classList.contains('health44'))return submit44(f,o,ev.submitter?.value)
 if(f.classList.contains('form42'))return submit42(f,o,ev.submitter?.value)
@@ -135,7 +136,7 @@ function downloadProof(id){run(async()=>{
 })}
 document.addEventListener('input',e=>{if(e.target.form)dirty=true})
 async function poll(){
- if(Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
+ if(Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
  let stamp=epoch,s=session
  pending=true
  try{
@@ -1329,6 +1330,50 @@ function nav7(){
  if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['bilan','Par élève'])
  else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
  else pages.push(['cours','Cours et devoirs'],['notes','Notes'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+function home8(){
+ return ['direction','secretariat','parent'].includes(data.role)?section('Facturation','<p>Factures, soldes et encaissements selon vos droits.</p>'+btn('Ouvrir','run(()=>page8())','primary')):''
+}
+function page8(op='lire',o={}){
+ const s=session
+ return run(async()=>{
+  const r=await send('/rest/v1/rpc/edu_finance',{op,payload:o})
+  if(s!==session)return
+  if(r.deja){notify('Encaissement déjà enregistré');return}
+  view='finance';draw8(r)
+ })
+}
+const mad8=c=>(Number(c||0)/100).toLocaleString('fr-FR',{maximumFractionDigits:2})+' MAD'
+function draw8(r){
+ $('tabs').innerHTML=nav8()
+ const staff=['direction','secretariat'].includes(data.role)
+ let h='<h1>Facturation · '+esc(r.site||'')+'</h1>'+
+  section('Factures émises · '+(r.factures||[]).length,(r.factures||[]).map(f=>
+   '<article>'+line(f.reference+' · '+f.objet,mad8(f.net_cents))+
+   line('Remise',mad8(f.remise_cents))+line('Reste à payer',mad8(f.solde_cents))+
+   (staff?formOrg51(hidden421('ref',f.id)+'<label>Référence encaissement<input required name=reference></label>'+
+    '<label>Montant en centimes<input required type=number min=1 max="'+f.solde_cents+'" name=montant_cents></label>'+
+    '<label>Mode<select name=mode><option>virement</option><option>carte</option><option>espeches</option><option>cheque</option></select></label>'+
+    motif51,action31('Encaisser','encaisser')):'')+'</article>').join('')||'<p>Aucune facture.</p>')
+ if(staff)h+=section('Simulation',formOrg51(
+  '<label>Base en centimes<input required type=number min=0 name=base_cents></label>'+
+  '<label>Remise en centimes<input type=number min=0 name=remise_cents value=0></label>'+
+  '<label>Acompte en centimes<input type=number min=0 name=acompte_cents value=0></label>'+motif51,action31('Simuler','simuler'))+
+  section('Émettre une facture',formOrg51(
+  '<label>Année<input required pattern="[0-9]{4}/[0-9]{4}" name=annee value="2026/2027"></label>'+
+  '<label>Identité élève<input required type=number name=identite></label>'+
+  '<label>Objet<input required name=objet></label><label>Référence<input required name=reference></label>'+
+  '<label>Base en centimes<input required type=number min=0 name=base_cents></label>'+
+  '<label>Remise en centimes<input type=number min=0 name=remise_cents value=0></label>'+motif51,action31('Émettre','emettre'))))
+ $('screen').innerHTML=h
+}
+function nav8(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre']]
+ if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
+ else if(data.role==='secretariat')pages.push(['finance','Finance'],['familles','Familles et sorties'])
+ else pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
  return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
 }
 

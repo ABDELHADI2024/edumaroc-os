@@ -733,6 +733,20 @@
     "lecture": "edu_dossiers"
   },
   {
+    "id": "DIR81",
+    "producteur": "Finance",
+    "donnees": "Tarifs, factures, encaissements et mouvements en centimes",
+    "destinataire": "direction",
+    "lecture": "edu_finance"
+  },
+  {
+    "id": "P81",
+    "producteur": "Finance",
+    "donnees": "Factures émises au payeur et solde",
+    "destinataire": "parent",
+    "lecture": "edu_finance"
+  },
+  {
     "id": "DIR71",
     "producteur": "Enseignant et direction",
     "donnees": "Évaluations, notes normalisées, moyennes et bulletins",

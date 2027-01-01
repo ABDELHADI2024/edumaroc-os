@@ -817,6 +817,22 @@
     "validationServeur": true
   },
   {
+    "id": "DIR81",
+    "entree": "Accueil → Facturation et encaissement",
+    "action": "Facturation et encaissement",
+    "traitement": "Tarifs, factures et encaissements",
+    "service": "edu_finance",
+    "validationServeur": true
+  },
+  {
+    "id": "P81",
+    "entree": "Accueil → Facturation et encaissement",
+    "action": "Mes factures et soldes",
+    "traitement": "Factures du payeur",
+    "service": "edu_finance",
+    "validationServeur": true
+  },
+  {
     "id": "DIR71",
     "entree": "Accueil → Notes et bulletins",
     "action": "Notes et bulletins",

@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V8 · Facturation et encaissement (mode série)
+
+Branche opencode/v8-finance issue de opencode/v7-evaluations. Migration 202701010021_finance_v8.sql écrite non appliquée, fonction public.edu_finance, centimes entiers MAD, pièces émises immuables, encaissements idempotents, avoir compensatoire, réconciliation paiements32, module finance8.js, routes DIR81/P81. Recette RECETTE-V8.md, reprise docs/livraisons/V8/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.
+
 ## 1er janvier 2027 · V7 · Évaluations, notes et bulletins (mode série)
 
 Branche opencode/v7-evaluations issue de opencode/v6-cours-devoirs. Migration 202701010020_notes_v7.sql écrite non appliquée, fonction public.edu_notes, calcul serveur normalisé /20 arrondi à 2 décimales, zéro distinct des autres statuts, publication indépendante, module notes7.js, routes DIR71/ENS71/E71/P71. Recette RECETTE-V7.md, reprise docs/livraisons/V7/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.

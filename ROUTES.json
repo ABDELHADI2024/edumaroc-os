@@ -847,6 +847,22 @@
     "mode": "audit"
   },
   {
+    "id": "DIR81",
+    "role": "direction",
+    "group": "Finance",
+    "title": "Facturation et encaissement",
+    "route": "Accueil → Facturation et encaissement",
+    "handler": "finance8.js"
+  },
+  {
+    "id": "P81",
+    "role": "parent",
+    "group": "Finance",
+    "title": "Mes factures et soldes",
+    "route": "Accueil → Facturation et encaissement",
+    "handler": "finance8.js"
+  },
+  {
     "id": "DIR71",
     "role": "direction",
     "group": "Résultats",

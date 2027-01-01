@@ -78,6 +78,14 @@ for ident,role,mode,title in [('P24','parent','docs','Documents de mes enfants')
   if original is None:collection.append(dict(id=ident,**entry))
   else:original['connecte']=entry
 for ident,collection,entry in [
+ ('DIR81',routes,dict(role='direction',group='Finance',title='Facturation et encaissement',route='Accueil → Facturation et encaissement',handler='finance8.js')),
+ ('DIR81',data,dict(producteur='Finance',donnees='Tarifs, factures, encaissements et mouvements en centimes',destinataire='direction',lecture='edu_finance')),
+ ('DIR81',perms,dict(profil='direction',action='Facturation et encaissement',portee='Finance du site, pièces émises immuables',controleServeur='edu_finance')),
+ ('DIR81',flows,dict(entree='Accueil → Facturation et encaissement',action='Facturation et encaissement',traitement='Tarifs, factures et encaissements',service='edu_finance',validationServeur=True)),
+ ('P81',routes,dict(role='parent',group='Finance',title='Mes factures et soldes',route='Accueil → Facturation et encaissement',handler='finance8.js')),
+ ('P81',data,dict(producteur='Finance',donnees='Factures émises au payeur et solde',destinataire='parent',lecture='edu_finance')),
+ ('P81',perms,dict(profil='parent',action='Mes factures et soldes',portee='Payeur désigné uniquement, aucune donnée à l’élève',controleServeur='edu_finance')),
+ ('P81',flows,dict(entree='Accueil → Facturation et encaissement',action='Mes factures et soldes',traitement='Factures du payeur',service='edu_finance',validationServeur=True)),
  ('DIR71',routes,dict(role='direction',group='Résultats',title='Notes et bulletins',route='Accueil → Notes et bulletins',handler='notes7.js')),
  ('DIR71',data,dict(producteur='Enseignant et direction',donnees='Évaluations, notes normalisées, moyennes et bulletins',destinataire='direction',lecture='edu_notes')),
  ('DIR71',perms,dict(profil='direction',action='Notes et bulletins',portee='Contrôle, verrouillage et publication du site',controleServeur='edu_notes')),
