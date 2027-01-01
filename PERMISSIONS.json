@@ -754,6 +754,13 @@
     "controleServeur": "edu_services"
   },
   {
+    "id": "DIR11",
+    "profil": "direction",
+    "action": "Ressources humaines",
+    "portee": "Direction du site · remplacement borné et révocable",
+    "controleServeur": "edu_rh"
+  },
+  {
     "id": "DIR91",
     "profil": "direction",
     "action": "Messages et notifications",

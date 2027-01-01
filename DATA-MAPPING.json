@@ -754,6 +754,13 @@
     "lecture": "edu_services"
   },
   {
+    "id": "DIR11",
+    "producteur": "Direction",
+    "donnees": "Personnel, contrats, congés et remplacements du site",
+    "destinataire": "direction",
+    "lecture": "edu_rh"
+  },
+  {
     "id": "DIR91",
     "producteur": "Direction et personnel",
     "donnees": "Annonces, messages autorisés et notifications internes",

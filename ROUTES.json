@@ -871,6 +871,14 @@
     "handler": "services10.js"
   },
   {
+    "id": "DIR11",
+    "role": "direction",
+    "group": "Personnel",
+    "title": "Ressources humaines",
+    "route": "Accueil → Ressources humaines",
+    "handler": "rh11.js"
+  },
+  {
     "id": "DIR91",
     "role": "direction",
     "group": "Communication",

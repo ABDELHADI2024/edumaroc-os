@@ -183,3 +183,14 @@ for(const t of ['edu_serv10.parametres','edu_serv10.inscriptions','public.edu_se
 }
 assert(fs.readFileSync('services10.js','utf8').includes('function page10'),'page10 absente')
 console.log('V10 · services activables et capacité OK')
+
+// --- V11 · RH ---
+for(const id of ['DIR11'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
+}
+const sql11=fs.readFileSync('supabase/migrations/202701010024_rh_v11.sql','utf8')
+for(const t of ['edu_rh11.personnes','edu_rh11.contrats','public.edu_rh']){
+  assert(sql11.includes(t),'référence '+t+' absente de la migration V11')
+}
+assert(fs.readFileSync('rh11.js','utf8').includes('function page11'),'page11 absente')
+console.log('V11 · personnel et RH OK')

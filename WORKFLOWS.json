@@ -841,6 +841,14 @@
     "validationServeur": true
   },
   {
+    "id": "DIR11",
+    "entree": "Accueil → Ressources humaines",
+    "action": "Ressources humaines",
+    "traitement": "Personnel, contrats, congés et remplacements",
+    "service": "edu_rh",
+    "validationServeur": true
+  },
+  {
     "id": "DIR91",
     "entree": "Accueil → Messages et notifications",
     "action": "Messages et notifications",

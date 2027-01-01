@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V11 · Personnel et RH (mode série)
+
+Voir RECETTE-V11.md et docs/livraisons/V11/REPRISE.md. Branche opencode/v11-rh issue de opencode/v10-services. Rejouer python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs. Migration écrite non appliquée.
+
 ## 1er janvier 2027 · V10 · Transport, cantine, garderie et activités (mode série)
 
 Branche opencode/v10-services issue de opencode/v9-communication. Migration 202701010023_services_v10.sql écrite non appliquée, fonction public.edu_services, quatre modules activables, capacité atomique avec liste d’attente et idempotence, contrôle de remise garderie, module services10.js, routes DIR101/P101/E101. Recette RECETTE-V10.md, reprise docs/livraisons/V10/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.
