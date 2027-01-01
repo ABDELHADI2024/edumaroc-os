@@ -694,5 +694,13 @@
     "service": "Direction du site",
     "traitement": "edu_inscription, edu_activation",
     "validationServeur": true
+  },
+  {
+    "id": "INS03",
+    "entree": "Préinscriptions → Contrat et décisions",
+    "action": "Signatures, délais, dérogations, désistement, abandon et annulation",
+    "service": "Parent et direction du site",
+    "traitement": "edu_inscription et edu_delai",
+    "validationServeur": true
   }
 ]

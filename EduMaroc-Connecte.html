@@ -12,7 +12,7 @@ const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</secti
 function notify(t){$('toast').textContent=t;clearTimeout(last);last=setTimeout(()=>$('toast').textContent='',5000)}
 function login(){
 token='';data=null;session++;resetIns();view='accueil';filter=''
-document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V3.2 · Espace scolaire</small>';$('tabs').innerHTML=''
+document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V3.3 · Espace scolaire</small>';$('tabs').innerHTML=''
 $('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+activationForm()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
@@ -21,7 +21,7 @@ if(key)headers.Authorization='Bearer '+key
 let res=await fetch(cfg.url+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store'})
 if(res.status===204)return
 let val=await res.json()
-if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session terminée. Reconnectez-vous.')}throw Error(path.includes('/token')?'Connexion refusée. Vérifiez les identifiants.':val.code=='P0001'?val.message:'Requête refusée. Actualisez le dossier.')}
+if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session terminée. Reconnectez-vous.')}throw Error(val.error_code=='email_not_confirmed'?'Confirmez votre adresse depuis l’e-mail reçu avant de vous connecter.':path.includes('/token')?'Connexion refusée. Vérifiez les identifiants.':val.code=='P0001'?val.message:'Requête refusée. Actualisez le dossier.')}
 return val}
 async function run(f){
 if(locked)return
@@ -82,7 +82,15 @@ run(async()=>{
 if(f.classList.contains('ins'))return submitIns(f,o,ev.submitter?.value)
 if(f.id=='login'){
 let v=await send('/auth/v1/token?grant_type=password',{email:o.email.trim(),password:o.password},'')
-userId=v.user.id;token=v.access_token;f.reset();await sync();return
+userId=v.user.id;token=v.access_token;f.reset()
+try{await sync()}catch(e){
+ if(e.message!=='Profil non affecté')throw e
+ $('screen').innerHTML=section('Adresse confirmée','<p>Votre compte est créé. Pour protéger les dossiers, votre école doit encore vous attribuer un accès Parent ou Élève.</p><p>Demandez à la direction le code individuel correspondant à cette adresse, puis ouvrez « Activer le compte confirmé » ci-dessous.</p>'+btn('Déconnexion','logout()'))+activationForm()
+ $('screen').querySelector('details').open=true
+ $('screen').querySelector('[name=email]').value=v.user.email
+ $('screen').querySelector('[value=creer]').remove()
+}
+return
 }
 if(f.id=='roll'){
 let lignes={};for(let x of data.eleves){let s=o['s'+x.numero];lignes[x.numero]=+(s=='1'?o['m'+x.numero]:s)}
@@ -236,13 +244,17 @@ function print32(id,cert){
  const x=reg.rows.find(r=>r.id===id),c=x.cycle
  const w=window.open('','_blank')
  if(!w)return notify('Autorisez la fenêtre d’impression')
- const titre=cert?'Certificat d’inscription':'Contrat d’inscription · projet à signer'
+ const titre=cert?'Certificat d’inscription':c.accord?.direction?'Contrat d’inscription signé':'Contrat d’inscription · projet à signer'
+ const marque=reg.charte
  const text=cert?'La direction atteste que '+esc(x.enfant)+' est inscrit(e) en '+esc(x.niveau)+' dans la classe '+esc(c.nom)+' pour l’année '+esc(x.annee)+'.':"L’établissement et le responsable signataire conviennent des conditions suivantes pour la scolarisation de l’élève. L’inscription reste soumise à la confirmation de la direction et aux places disponibles."
- w.document.write('<!doctype html><html lang=fr><meta charset=utf-8><title>'+titre+'</title><style>body{max-width:700px;margin:50px auto;font:17px/1.7 system-ui;color:#102443}h1{border-bottom:3px solid #08796d}footer{margin-top:80px;display:flex;justify-content:space-between}p{white-space:pre-wrap;overflow-wrap:anywhere}</style><b>'+esc(data.nom)+'</b> · INS-'+id+' · '+esc(x.annee)+'<h1>'+titre+'</h1><p>'+text+'</p><p>Élève · '+esc(x.enfant)+'<br>Naissance · '+esc(x.naissance)+'<br>Niveau · '+esc(x.niveau)+'<br>Matricule · '+esc(c.matricule||'En attente')+'</p>'+(cert?'':'<p>Responsables · '+[x.fiche.pere,x.fiche.mere,x.fiche.tuteur].filter(Boolean).map(esc).join(' / ')+'<br>Frais · '+mad32(c.frais)+'<br>Minimum · '+mad32(c.minimum)+'<br>'+esc(c.conditions)+'</p>')+'<p>Édité le '+new Date().toLocaleDateString('fr-FR')+' · Démonstration</p><footer><b>Direction et cachet</b>'+(cert?'':'<b>Responsable légal</b>')+'</footer></html>')
- w.document.close();w.print()
+ w.document.write('<!doctype html><html lang=fr><meta charset=utf-8><title>'+titre+'</title><style>body{max-width:700px;margin:50px auto;font:17px/1.7 system-ui;color:#102443}h1{border-bottom:3px solid ' +marque.couleur+'}footer{margin-top:80px;display:flex;justify-content:space-between}p{white-space:pre-wrap;overflow-wrap:anywhere}</style>'+(marque.logo?'<img alt="Logo" style="display:block;max-height:88px;max-width:210px" src="'+esc(marque.logo)+'">':'')+'<b style="color:'+marque.couleur+'">'+esc(data.nom)+'</b> · INS-'+id+' · '+esc(x.annee)+'<h1>'+titre+'</h1><p>'+text+'</p><p>Élève · '+esc(x.enfant)+'<br>Naissance · '+esc(x.naissance)+'<br>Niveau · '+esc(x.niveau)+'<br>Matricule · '+esc(c.matricule||'En attente')+'</p>'+(cert?'':'<p>Responsables · '+[x.fiche.pere,x.fiche.mere,x.fiche.tuteur].filter(Boolean).map(esc).join(' / ')+'<br>Frais · '+mad32(c.frais)+'<br>Minimum · '+mad32(c.minimum)+'<br>'+esc(c.conditions)+'</p>'+signatures33(c.accord))+'<p>Édité le '+new Date().toLocaleDateString('fr-FR')+' · Démonstration</p><footer><b>Direction et cachet</b>'+(cert?'':'<b>Responsable légal</b>')+'</footer></html>')
+ w.document.close()
+ const image=w.document.querySelector('img')
+ if(image)image.decode().then(()=>w.print()).catch(()=>w.print())
+ else w.print()
 }
 function student32(){
- $('screen').innerHTML=section('Mes inscriptions',reg.rows.map(x=>'<article><b>'+esc(x.enfant)+'</b>'+line('Année',esc(x.annee))+line('Matricule',esc(x.matricule))+line('Classe',esc(x.sortie?'Transféré':x.classe||'À affecter'))+'</article>').join('')||'Aucune inscription reliée à ce compte.')
+ $('screen').innerHTML=section('Mes inscriptions',reg.rows.map(x=>'<article><b>'+esc(x.enfant)+'</b>'+line('Année',esc(x.annee))+line('Matricule',esc(x.matricule))+line('Classe',esc(x.cloture?clos33[x.cloture]:x.sortie?'Transféré':x.classe||'À affecter'))+'</article>').join('')||'Aucune inscription reliée à ce compte.')
  $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Actualiser','refresh()')
 }
 
@@ -273,6 +285,90 @@ function columns32(){
  $('cols32').onchange=()=>{imports=null;$('review').innerHTML=''}
 }
 
+const clos33={desistement:'Désistement',annulation:'Inscription annulée',abandon:'Abandon'}
+const mots33={...clos33,derogation:'Dérogation',signer:'Signature parent',contresigner:'Signature direction',resilier:'Retrait du contrat',classe:'Classe',config:'Configuration',charte:'Documents',tarif:'Tarif',versement:'Règlement',placer:'Affectation',inscrit:'Confirmation demandée',envoye:'Envoi',admis:'Admission',verifie:'Contrôle',acces:'Invitation compte',brouillon:'Brouillon',arrivee:'Transfert reçu',depart:'Transfert émis',renouveler:'Réinscription'}
+const date33=d=>new Date(d).toLocaleString('fr-FR',{timeZone:'Africa/Casablanca'})
+function historique33(list){
+ return (list||[]).map(x=>'<p><b>'+esc(mots33[x.action]||x.action)+'</b> '+(x.dossier?'· INS-'+x.dossier:'')+'<small>'+date33(x.instant||x.date)+' · '+esc(x.acteur)+'</small>'+Object.entries(x.details||{}).filter(([,v])=>v!=null).map(([k,v])=>esc(k)+' · '+esc(v===true?'oui':v===false?'non':v)).join('<br>')+'</p>').join('')||'Aucune intervention enregistrée.'
+}
+function charte33(){
+ const c=reg.charte
+ return section('Personnalisation','<details><summary>Documents et matricules</summary>'+form31('charte',(c.logo?'<img alt="Logo actuel" width=80 src="'+esc(c.logo)+'"><label><input type=checkbox name=effacer> Supprimer le logo</label>':'')+'<label>Logo PNG ou JPG<input type=file name=image accept="image/png,image/jpeg"></label><label>Couleur des documents<input name=couleur type=color value="'+esc(c.couleur)+'"></label><label>Préfixe<input required name=prefixe pattern="[A-Z0-9\\-]{1,15}" value="'+esc(c.prefixe||data.site.toUpperCase())+'"></label><label>Nombre minimal de chiffres<input type=number min=2 max=10 required name=largeur value="'+c.largeur+'"></label><label>Prochain numéro<input type=number required name=prochain min="'+reg.prochain+'" max=9999999999 value="'+reg.prochain+'"></label><small>Les matricules existants sont conservés. Les numéros déjà utilisés sont ignorés.</small>'+submit('Enregistrer la personnalisation'))+'</details><details><summary>Journal de la direction · 150 dernières actions</summary>'+historique33(reg.historique)+'</details>')
+}
+async function logo33(file){
+ if(!['image/jpeg','image/png'].includes(file.type)||file.size>3000000)throw Error('PNG ou JPG de 3 Mo maximum')
+ let img=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,220/img.width,150/img.height)
+ canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale))
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);img.close()
+ return canvas.toDataURL('image/png')
+}
+function signatures33(a){
+ if(!a)return '<p>En attente de signature du parent.</p>'
+ return '<p>Signature du parent · '+esc(a.parent)+' · '+date33(a.date_parent)+'</p>'+(a.direction?'<p>Signature de la direction · '+esc(a.direction)+' · '+date33(a.date_direction)+'</p>':'<p>En attente de la direction.</p>')
+}
+function actions33(x){
+ const e=x.etat,c=x.cycle,id=x.id,dir=reg.admin,parent=!reg.agent,a=c.accord
+ let out=dir?'<details><summary>Interventions sur le dossier</summary>'+historique33(x.traces)+'</details>':''
+ if(c.sortie)return out
+ const motif='<label>Motif obligatoire<textarea name=motif required maxlength=500></textarea></label>'
+ if(['admis','inscrit'].includes(e)){
+  if(c.dispense)out+=line('Dérogation accordée',esc(c.dispense))
+  if(dir&&e==='admis'&&c.minimum>0&&!a)out+='<details><summary>Accorder une dérogation de paiement</summary>'+form31('derogation','<label>Nouveau minimum en MAD<input required type=number min=0 step=0.01 max="'+(c.minimum-0.01).toFixed(2)+'" name=minimum></label>Le total dû reste inchangé.'+motif+submit('Accorder la dérogation'),id)+'</details>'
+  out+='<details><summary>Contrat · '+(a?.direction?'Signé des deux côtés':a?'Signé par le parent':'À signer')+'</summary>'+signatures33(a)
+  if((parent&&!a)||(dir&&a&&!a.direction)){
+   out+=line('Frais',mad32(c.frais))+line('Minimum',mad32(c.minimum))+'<p>'+esc(c.conditions)+'</p>'+form31(a?'contresigner':'signer',input31('signataire','Prénom et nom du signataire','',true)+'<label><input type=checkbox required name=accord value=oui> J’ai lu et accepté le contrat de cet élève. Je signe avec mon compte personnel.</label>'+submit(a?'Contresigner':'Signer le contrat'),id)
+  }
+  if(dir&&a)out+=form31('resilier',motif+submit('Retirer les signatures et archiver le contrat'),id)
+  out+='</details>'
+ }
+ if(e==='inscrit'&&dir)out+='<details><summary>Clôturer l’inscription</summary>'+form31('clore','<label>Type<select name=fin><option value=abandon>Abandon en cours d’année</option><option value=annulation>Annulation administrative</option></select></label>'+motif+submit('Clôturer et libérer la place'),id)+'</details>'
+ if((dir||parent)&&['envoye','brouillon','verifie','complement','admis'].includes(e))out+='<details><summary>Désistement</summary>'+form31('desistement',motif+submit('Confirmer le désistement'),id)+'</details>'
+ return out
+}
+async function special33(op,o,base){
+ if(op==='charte'){
+  const logo=o.image?.size?await logo33(o.image):o.effacer?'':reg.charte.logo
+  return admissions(op,{prefixe:o.prefixe,largeur:o.largeur,prochain:o.prochain,couleur:o.couleur,logo})
+ }
+ if(['signer','contresigner'].includes(op)){
+  const c=reg.rows.find(x=>x.id===base.id).cycle
+  if(confirm('Signer avec votre identité et horodater cet accord ?'))return admissions(op,{...base,...o,frais:c.frais,conditions:c.conditions,minimum:c.minimum})
+ }else if(confirm(['desistement','clore'].includes(op)?'Clôture définitive. Les sommes déjà enregistrées seront conservées sans remboursement automatique. Continuer ?':'Confirmer cette intervention motivée ?'))return admissions(op==='clore'?o.fin:op,{...base,...o})
+}
+
+function comparePanel33(){
+ return '<details><summary>Massar · Comparer deux classeurs XLSX</summary><p>Comparaison locale des feuilles et des titres. Utilisez un modèle vierge de la campagne visée. Aucun envoi à Massar.</p>'+form31('comparer','<label>Modèle de référence<input type=file name=modele accept=".xlsx" required></label><label>Classeur à contrôler<input type=file name=candidat accept=".xlsx" required></label><label>Ligne des titres à vérifier sur chaque feuille<input type=number min=1 max=100 value=1 required name=ligne></label>'+submit('Comparer les structures'))+'<div id=rapport33 role=status></div></details>'
+}
+async function structure33(file,ligne){
+ if(file.size>5000000)throw Error('Fichier supérieur à 5 Mo')
+ const archive=await unpack(await file.arrayBuffer())
+ const previous=[files,sheets,grid,activeSheet]
+ try{
+  readBook(archive)
+  return sheets.map(([path,name])=>{
+   readSheet(path)
+   const titles=grid[ligne]||{}
+   return {name,cols:Object.fromEntries(Object.keys(titles).sort().filter(k=>titles[k].trim()).map(k=>[k,titles[k].trim()]))}
+  })
+ }finally{[files,sheets,grid,activeSheet]=previous}
+}
+async function compare33(o){
+ const zone=$('rapport33');zone.textContent='Analyse locale…'
+ try{
+  const a=await structure33(o.modele,o.ligne),b=await structure33(o.candidat,o.ligne),errors=[]
+  if(a.length!==b.length)errors.push('Nombre de feuilles différent')
+  a.forEach((r,i)=>{
+   const t=b[i]
+   if(!t||r.name!==t.name){errors.push('Feuille '+(i+1)+' absente, renommée ou déplacée');return}
+   if(!Object.keys(r.cols).length||Object.values(r.cols).includes('#FORMULE'))errors.push(r.name+' · ligne de référence vide ou calculée')
+   for(const k of new Set([...Object.keys(r.cols),...Object.keys(t.cols)])){
+    if(r.cols[k]!==t.cols[k])errors.push(r.name+' · colonne '+k+' absente, supplémentaire ou modifiée')
+   }
+  })
+  zone.innerHTML=errors.length?'<b>'+errors.length+' écart(s)</b>'+errors.slice(0,40).map(v=>'<p>'+esc(v)+'</p>').join(''):'<b>Structures identiques</b> · '+a.length+' feuille(s). Vérifiez ensuite les données. Ce résultat ne certifie pas une importation dans Massar.'
+ }catch(e){zone.textContent='Comparaison impossible. Vérifiez les fichiers XLSX.';throw e}
+}
+
 const states31={brouillon:'Brouillon',envoye:'À contrôler',complement:'À compléter',verifie:'Vérifié',admis:'Admis',refuse:'Refusé',inscrit:'Inscrit'}
 const groups=[
  ['Élève',{enfant:'Nom complet',naissance:'Date de naissance',lieu:'Lieu de naissance',nationalite:'Nationalité',massar:'Code Massar',niveau:'Niveau demandé',ancienne:'Ancienne école',adresse:'Adresse'}],
@@ -299,7 +395,8 @@ function config31(){
 function card31(x){
  const {id,etat:e,fiche:f}=x,staff=reg.agent,edit=staff?x.externe&&['envoye','complement'].includes(e):['brouillon','complement'].includes(e)
  let body='<small>INS-'+id+' · '+esc(x.annee)+' · '+esc(x.niveau)+' · '+esc(x.naissance)+'</small>'
- body+=cycle32(x)
+ if(x.cloture)return '<article data-num="'+id+'"><div class=row><b>'+esc(x.enfant)+'</b><i>'+clos33[x.cloture]+'</i></div>'+body+line('Clôture',date33(x.cycle.sortie))+line('Paiements conservés',mad32(x.cycle.verse))+actions33(x)+'</article>'
+ body+=cycle32(x)+actions33(x)
  if(x.motif)body+=line('Message',esc(x.motif))
  let details=Object.entries(labels).map(([k,t])=>f[k]?line(t,esc(f[k])):'').join('')+x.champs.map((t,i)=>line(esc(t),esc(f['extra'+i]||'—'))).join('')
  body+='<details><summary>Fiche et historique</summary>'+details+(x.journal||[]).map(j=>line(new Date(j.date).toLocaleDateString('fr-FR'),states31[j.etat]+' '+esc(j.motif))).join('')+'</details>'
@@ -307,9 +404,11 @@ function card31(x){
  let missing=false
  x.pieces.forEach((t,i)=>{
   let doc=x.documents?.[i+1]
-  if(!doc)missing=true
-  body+='<div class=line><b>'+esc(t)+'</b> · '+(doc?btn('Télécharger','getDoc('+id+','+(i+1)+')'):'Manquant')+
-   ((staff?['envoye','complement','admis']:['brouillon','complement','envoye']).includes(e)?form31('depot','<label>PDF, JPG ou PNG · 5 Mo<input required type=file name=file accept="application/pdf,image/jpeg,image/png"></label>'+action31(doc?'Remplacer':'Déposer',i+1,false),id):'')+'</div>'
+  const delai=x.cycle.delais?.[i+1]?.fin
+  if(!doc&&(!delai||delai<new Date().toISOString().slice(0,10)))missing=true
+  body+='<div class=line><b>'+esc(t)+'</b> · '+(doc?btn('Télécharger','getDoc('+id+','+(i+1)+')'):'Manquant'+(delai?' · délai au '+esc(delai):''))+
+   (!doc&&reg.admin&&['envoye','verifie','admis','inscrit'].includes(e)?'<details><summary>Accorder un délai</summary>'+form31('delai',input31('echeance','Date limite','',true,'date')+input31('raison','Justification','',true)+action31('Accorder le délai',i+1),id)+'</details>':'')+
+   ((!doc&&delai)||(staff?['envoye','complement','admis']:['brouillon','complement','envoye']).includes(e)?form31('depot','<label>PDF, JPG ou PNG · 5 Mo<input required type=file name=file accept="application/pdf,image/jpeg,image/png"></label>'+action31(doc?'Remplacer':'Déposer',i+1,false),id):'')+'</div>'
  })
  if(staff){
   let ops=e=='envoye'?[...(!missing&&f.enfant?[['verifie','Valider le contrôle']]:[]),['complement','Demander un complément']]:e=='verifie'&&reg.admin?[['admis','Admettre'],['refuse','Refuser'],['complement','Demander un complément']]:e=='admis'&&reg.admin?[f.enfant?['inscrit','Confirmer l’inscription définitive']:['complement','Demander la fiche complète']]:[]
@@ -328,7 +427,7 @@ async function admissions(op='lire',payload={}){
  reg=next;view='inscriptions';dirty=false;epoch++;imports=null
  if(reg.eleve)return student32()
  $('screen').innerHTML='<h1>Préinscriptions</h1>'+section(esc(data.nom),'Rentrée 2027 / 2028 · Données fictives uniquement<p>'+(reg.agent?'Contrôlez les pièces avant la décision de la direction.':'Suivez chaque enfant séparément. L’admission précède l’inscription définitive.')+'</p>','hero')+
- (reg.cle?section('Code à remettre en privé','<p>Valable 72 heures. Copiez-le avant de quitter la page.</p><code>'+esc(reg.cle)+'</code>'):'')+(reg.admin?settings32()+config31():'')+(reg.agent?section('Nouvelles familles',form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
+ (reg.cle?section('Code à remettre en privé','<p>Valable 72 heures. Copiez-le avant de quitter la page.</p><code>'+esc(reg.cle)+'</code>'):'')+(reg.admin?charte33()+settings32()+config31():'')+(reg.agent?section('Nouvelles familles',form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()+comparePanel33()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
  '<h2>Dossiers · '+reg.rows.length+'</h2>'+filters31()+reg.rows.map(card31).join('')
  $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Préinscriptions','refresh()','primary')
  window.scrollTo(0,0)
@@ -336,6 +435,11 @@ async function admissions(op='lire',payload={}){
 }
 async function submitIns(form,o,choice){
  const op=form.dataset.action,id=+form.dataset.id,x=reg?.rows?.find(r=>r.id==id),base=x?{id,version:x.version}:{}
+ if(['charte','signer','contresigner','desistement','clore','derogation','resilier'].includes(op))return special33(op,o,base)
+ if(op=='delai'){
+  await send('/rest/v1/rpc/edu_delai',{dossier_id:id,revision:x.version,numero:+choice,...o})
+  await admissions();jump32(id);notify('Délai enregistré');return
+ }
  if(op=='activation')return activate32(o,choice)
  if(op=='ouvrir'){
   const code=o.code.trim()
@@ -364,6 +468,7 @@ async function submitIns(form,o,choice){
   await docRequest(id+'/'+choice+'/'+crypto.randomUUID()+'.'+ext,o.file)
   await admissions();notify('Pièce déposée');return
  }
+ if(op=='comparer')return compare33(o)
  if(op=='map')return previewRows(o)
  if(op=='import'){
   if(!imports?.length||!confirm('Enregistrer toutes les lignes contrôlées ?'))return
@@ -384,12 +489,12 @@ function getDoc(id,i){run(async()=>{
 })}
 function filters31(){
  if(reg.rows.length<2)return ''
- return '<label>Rechercher<input id=search31 placeholder="Nom, référence, Massar ou année" oninput="filter31()"></label><label>État<select id=state31 onchange="filter31()"><option value="">Tous</option>'+Object.entries(states31).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><small id=count31></small>'
+ return '<label>Rechercher<input id=search31 placeholder="Nom, référence, Massar ou année" oninput="filter31()"></label><label>État<select id=state31 onchange="filter31()"><option value="">Tous</option>'+Object.entries({...states31,...clos33}).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><small id=count31></small>'
 }
 function filter31(){
  let n=0
  for(let x of reg.rows){
-  const match=(!$('state31').value||$('state31').value===x.etat)&&['INS-'+x.id,x.enfant,x.fiche.massar,x.annee].join(' ').toLowerCase().includes($('search31').value.toLowerCase().trim())
+  const match=(!$('state31').value||$('state31').value===(x.cloture||x.etat))&&['INS-'+x.id,x.enfant,x.fiche.massar,x.annee].join(' ').toLowerCase().includes($('search31').value.toLowerCase().trim())
   document.querySelector('article[data-num="'+x.id+'"]').hidden=!match
   if(match)n++
  }

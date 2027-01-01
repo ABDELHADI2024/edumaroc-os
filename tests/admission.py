@@ -45,6 +45,15 @@ async def main():
    await card(d).locator('[name=decision]').select_option(op)
    await card(d).get_by_text('Valider la décision').click()
    await check(d,status)
+   if op=='admis':
+    for tab,actor,expected in [(p,'Parent fictif','Signé par le parent'),(d,'Direction fictive','Signé des deux côtés')]:
+     await refresh(tab)
+     await card(tab).locator('summary').filter(has_text='Contrat ·').click()
+     await card(tab).locator('[name=signataire]').fill(actor)
+     await card(tab).locator('[name=accord]').check()
+     await card(tab).locator('form:has([name=signataire]) button').click()
+     await card(tab).locator('summary').filter(has_text=expected).wait_for()
+     print(expected,flush=True)
   await refresh(p)
   await check(p,'Inscrit')
   await card(p).get_by_text('Matricule',exact=True).wait_for()
@@ -52,6 +61,7 @@ async def main():
    async with p.expect_popup() as pop:await card(p).get_by_text(label,exact=True).click()
    doc=await pop.value
    assert name in await doc.locator('body').inner_text()
+   if label=='Contrat':assert 'Direction fictive' in await doc.locator('body').inner_text()
    await doc.close()
   print('Matricule, contrat et certificat OK',flush=True)
   await p.fill('#search31',name)

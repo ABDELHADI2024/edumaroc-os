@@ -5,7 +5,7 @@ const section=(t,b,cls='')=>'<section class="'+cls+'"><h2>'+t+'</h2>'+b+'</secti
 function notify(t){$('toast').textContent=t;clearTimeout(last);last=setTimeout(()=>$('toast').textContent='',5000)}
 function login(){
 token='';data=null;session++;resetIns();view='accueil';filter=''
-document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V3.2 · Espace scolaire</small>';$('tabs').innerHTML=''
+document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>V3.3 · Espace scolaire</small>';$('tabs').innerHTML=''
 $('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+activationForm()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
@@ -14,7 +14,7 @@ if(key)headers.Authorization='Bearer '+key
 let res=await fetch(cfg.url+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store'})
 if(res.status===204)return
 let val=await res.json()
-if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session terminée. Reconnectez-vous.')}throw Error(path.includes('/token')?'Connexion refusée. Vérifiez les identifiants.':val.code=='P0001'?val.message:'Requête refusée. Actualisez le dossier.')}
+if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session terminée. Reconnectez-vous.')}throw Error(val.error_code=='email_not_confirmed'?'Confirmez votre adresse depuis l’e-mail reçu avant de vous connecter.':path.includes('/token')?'Connexion refusée. Vérifiez les identifiants.':val.code=='P0001'?val.message:'Requête refusée. Actualisez le dossier.')}
 return val}
 async function run(f){
 if(locked)return
@@ -75,7 +75,15 @@ run(async()=>{
 if(f.classList.contains('ins'))return submitIns(f,o,ev.submitter?.value)
 if(f.id=='login'){
 let v=await send('/auth/v1/token?grant_type=password',{email:o.email.trim(),password:o.password},'')
-userId=v.user.id;token=v.access_token;f.reset();await sync();return
+userId=v.user.id;token=v.access_token;f.reset()
+try{await sync()}catch(e){
+ if(e.message!=='Profil non affecté')throw e
+ $('screen').innerHTML=section('Adresse confirmée','<p>Votre compte est créé. Pour protéger les dossiers, votre école doit encore vous attribuer un accès Parent ou Élève.</p><p>Demandez à la direction le code individuel correspondant à cette adresse, puis ouvrez « Activer le compte confirmé » ci-dessous.</p>'+btn('Déconnexion','logout()'))+activationForm()
+ $('screen').querySelector('details').open=true
+ $('screen').querySelector('[name=email]').value=v.user.email
+ $('screen').querySelector('[value=creer]').remove()
+}
+return
 }
 if(f.id=='roll'){
 let lignes={};for(let x of data.eleves){let s=o['s'+x.numero];lignes[x.numero]=+(s=='1'?o['m'+x.numero]:s)}

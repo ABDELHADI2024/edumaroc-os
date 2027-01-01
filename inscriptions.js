@@ -24,7 +24,8 @@ function config31(){
 function card31(x){
  const {id,etat:e,fiche:f}=x,staff=reg.agent,edit=staff?x.externe&&['envoye','complement'].includes(e):['brouillon','complement'].includes(e)
  let body='<small>INS-'+id+' · '+esc(x.annee)+' · '+esc(x.niveau)+' · '+esc(x.naissance)+'</small>'
- body+=cycle32(x)
+ if(x.cloture)return '<article data-num="'+id+'"><div class=row><b>'+esc(x.enfant)+'</b><i>'+clos33[x.cloture]+'</i></div>'+body+line('Clôture',date33(x.cycle.sortie))+line('Paiements conservés',mad32(x.cycle.verse))+actions33(x)+'</article>'
+ body+=cycle32(x)+actions33(x)
  if(x.motif)body+=line('Message',esc(x.motif))
  let details=Object.entries(labels).map(([k,t])=>f[k]?line(t,esc(f[k])):'').join('')+x.champs.map((t,i)=>line(esc(t),esc(f['extra'+i]||'—'))).join('')
  body+='<details><summary>Fiche et historique</summary>'+details+(x.journal||[]).map(j=>line(new Date(j.date).toLocaleDateString('fr-FR'),states31[j.etat]+' '+esc(j.motif))).join('')+'</details>'
@@ -32,9 +33,11 @@ function card31(x){
  let missing=false
  x.pieces.forEach((t,i)=>{
   let doc=x.documents?.[i+1]
-  if(!doc)missing=true
-  body+='<div class=line><b>'+esc(t)+'</b> · '+(doc?btn('Télécharger','getDoc('+id+','+(i+1)+')'):'Manquant')+
-   ((staff?['envoye','complement','admis']:['brouillon','complement','envoye']).includes(e)?form31('depot','<label>PDF, JPG ou PNG · 5 Mo<input required type=file name=file accept="application/pdf,image/jpeg,image/png"></label>'+action31(doc?'Remplacer':'Déposer',i+1,false),id):'')+'</div>'
+  const delai=x.cycle.delais?.[i+1]?.fin
+  if(!doc&&(!delai||delai<new Date().toISOString().slice(0,10)))missing=true
+  body+='<div class=line><b>'+esc(t)+'</b> · '+(doc?btn('Télécharger','getDoc('+id+','+(i+1)+')'):'Manquant'+(delai?' · délai au '+esc(delai):''))+
+   (!doc&&reg.admin&&['envoye','verifie','admis','inscrit'].includes(e)?'<details><summary>Accorder un délai</summary>'+form31('delai',input31('echeance','Date limite','',true,'date')+input31('raison','Justification','',true)+action31('Accorder le délai',i+1),id)+'</details>':'')+
+   ((!doc&&delai)||(staff?['envoye','complement','admis']:['brouillon','complement','envoye']).includes(e)?form31('depot','<label>PDF, JPG ou PNG · 5 Mo<input required type=file name=file accept="application/pdf,image/jpeg,image/png"></label>'+action31(doc?'Remplacer':'Déposer',i+1,false),id):'')+'</div>'
  })
  if(staff){
   let ops=e=='envoye'?[...(!missing&&f.enfant?[['verifie','Valider le contrôle']]:[]),['complement','Demander un complément']]:e=='verifie'&&reg.admin?[['admis','Admettre'],['refuse','Refuser'],['complement','Demander un complément']]:e=='admis'&&reg.admin?[f.enfant?['inscrit','Confirmer l’inscription définitive']:['complement','Demander la fiche complète']]:[]
@@ -53,7 +56,7 @@ async function admissions(op='lire',payload={}){
  reg=next;view='inscriptions';dirty=false;epoch++;imports=null
  if(reg.eleve)return student32()
  $('screen').innerHTML='<h1>Préinscriptions</h1>'+section(esc(data.nom),'Rentrée 2027 / 2028 · Données fictives uniquement<p>'+(reg.agent?'Contrôlez les pièces avant la décision de la direction.':'Suivez chaque enfant séparément. L’admission précède l’inscription définitive.')+'</p>','hero')+
- (reg.cle?section('Code à remettre en privé','<p>Valable 72 heures. Copiez-le avant de quitter la page.</p><code>'+esc(reg.cle)+'</code>'):'')+(reg.admin?settings32()+config31():'')+(reg.agent?section('Nouvelles familles',form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
+ (reg.cle?section('Code à remettre en privé','<p>Valable 72 heures. Copiez-le avant de quitter la page.</p><code>'+esc(reg.cle)+'</code>'):'')+(reg.admin?charte33()+settings32()+config31():'')+(reg.agent?section('Nouvelles familles',form31('inviter',submit('Créer un code d’invitation'))+(reg.code?'<p>Code à transmettre en privé, valable 72 h pour un seul dossier. Copiez-le avant de quitter cet écran.</p><code>'+esc(reg.code)+'</code>':'')+excelPanel()+comparePanel33()):section('Nouvelle demande','<details '+(!reg.rows.length?'open':'')+'><summary>Ajouter un enfant</summary>'+dossier()+'</details>'))+
  '<h2>Dossiers · '+reg.rows.length+'</h2>'+filters31()+reg.rows.map(card31).join('')
  $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Préinscriptions','refresh()','primary')
  window.scrollTo(0,0)
@@ -61,6 +64,11 @@ async function admissions(op='lire',payload={}){
 }
 async function submitIns(form,o,choice){
  const op=form.dataset.action,id=+form.dataset.id,x=reg?.rows?.find(r=>r.id==id),base=x?{id,version:x.version}:{}
+ if(['charte','signer','contresigner','desistement','clore','derogation','resilier'].includes(op))return special33(op,o,base)
+ if(op=='delai'){
+  await send('/rest/v1/rpc/edu_delai',{dossier_id:id,revision:x.version,numero:+choice,...o})
+  await admissions();jump32(id);notify('Délai enregistré');return
+ }
  if(op=='activation')return activate32(o,choice)
  if(op=='ouvrir'){
   const code=o.code.trim()
@@ -89,6 +97,7 @@ async function submitIns(form,o,choice){
   await docRequest(id+'/'+choice+'/'+crypto.randomUUID()+'.'+ext,o.file)
   await admissions();notify('Pièce déposée');return
  }
+ if(op=='comparer')return compare33(o)
  if(op=='map')return previewRows(o)
  if(op=='import'){
   if(!imports?.length||!confirm('Enregistrer toutes les lignes contrôlées ?'))return
@@ -109,12 +118,12 @@ function getDoc(id,i){run(async()=>{
 })}
 function filters31(){
  if(reg.rows.length<2)return ''
- return '<label>Rechercher<input id=search31 placeholder="Nom, référence, Massar ou année" oninput="filter31()"></label><label>État<select id=state31 onchange="filter31()"><option value="">Tous</option>'+Object.entries(states31).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><small id=count31></small>'
+ return '<label>Rechercher<input id=search31 placeholder="Nom, référence, Massar ou année" oninput="filter31()"></label><label>État<select id=state31 onchange="filter31()"><option value="">Tous</option>'+Object.entries({...states31,...clos33}).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label><small id=count31></small>'
 }
 function filter31(){
  let n=0
  for(let x of reg.rows){
-  const match=(!$('state31').value||$('state31').value===x.etat)&&['INS-'+x.id,x.enfant,x.fiche.massar,x.annee].join(' ').toLowerCase().includes($('search31').value.toLowerCase().trim())
+  const match=(!$('state31').value||$('state31').value===(x.cloture||x.etat))&&['INS-'+x.id,x.enfant,x.fiche.massar,x.annee].join(' ').toLowerCase().includes($('search31').value.toLowerCase().trim())
   document.querySelector('article[data-num="'+x.id+'"]').hidden=!match
   if(match)n++
  }

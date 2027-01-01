@@ -34,6 +34,20 @@ begin
  assert (select fermeture='desistement' from edu_demo.cycle32 where dossier=q);
  assert (select count(*) from edu_demo.evenements33 where dossier=n)>=7;
  assert r->'historique'='null'::jsonb;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ perform public.edu_inscription('config','{"agent":"","pieces":["Acte"],"champs":[]}');
+ q:=edu_demo.creer('agdal',null,x||'{"enfant":"Délai"}','envoye');
+ perform public.edu_delai(q,1,1,current_date+7,'Acte en cours');
+ perform public.edu_inscription('verifie',jsonb_build_object('id',q,'version',2));
+ perform public.edu_inscription('admis',jsonb_build_object('id',q,'version',3));
+ update edu_demo.cycle32 set delais=jsonb_build_object('1',jsonb_build_object('fin',current_date-1)) where dossier=q;
+ begin
+  perform public.edu_inscription('inscrit',jsonb_build_object('id',q,'version',4));
+  raise exception 'délai ignoré';
+ exception when raise_exception then if sqlerrm not like 'Pièces obligatoires%' then raise;end if;end;
+ perform public.edu_delai(q,4,1,current_date+7,'Délai renouvelé');
+ perform public.edu_inscription('inscrit',jsonb_build_object('id',q,'version',5));
+ assert (select etat='inscrit' from edu_demo.candidatures where id=q);
 end;$$;
 select 'V33 OK' as resultat;
 rollback;

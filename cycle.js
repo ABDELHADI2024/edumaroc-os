@@ -47,13 +47,17 @@ function print32(id,cert){
  const x=reg.rows.find(r=>r.id===id),c=x.cycle
  const w=window.open('','_blank')
  if(!w)return notify('Autorisez la fenêtre d’impression')
- const titre=cert?'Certificat d’inscription':'Contrat d’inscription · projet à signer'
+ const titre=cert?'Certificat d’inscription':c.accord?.direction?'Contrat d’inscription signé':'Contrat d’inscription · projet à signer'
+ const marque=reg.charte
  const text=cert?'La direction atteste que '+esc(x.enfant)+' est inscrit(e) en '+esc(x.niveau)+' dans la classe '+esc(c.nom)+' pour l’année '+esc(x.annee)+'.':"L’établissement et le responsable signataire conviennent des conditions suivantes pour la scolarisation de l’élève. L’inscription reste soumise à la confirmation de la direction et aux places disponibles."
- w.document.write('<!doctype html><html lang=fr><meta charset=utf-8><title>'+titre+'</title><style>body{max-width:700px;margin:50px auto;font:17px/1.7 system-ui;color:#102443}h1{border-bottom:3px solid #08796d}footer{margin-top:80px;display:flex;justify-content:space-between}p{white-space:pre-wrap;overflow-wrap:anywhere}</style><b>'+esc(data.nom)+'</b> · INS-'+id+' · '+esc(x.annee)+'<h1>'+titre+'</h1><p>'+text+'</p><p>Élève · '+esc(x.enfant)+'<br>Naissance · '+esc(x.naissance)+'<br>Niveau · '+esc(x.niveau)+'<br>Matricule · '+esc(c.matricule||'En attente')+'</p>'+(cert?'':'<p>Responsables · '+[x.fiche.pere,x.fiche.mere,x.fiche.tuteur].filter(Boolean).map(esc).join(' / ')+'<br>Frais · '+mad32(c.frais)+'<br>Minimum · '+mad32(c.minimum)+'<br>'+esc(c.conditions)+'</p>')+'<p>Édité le '+new Date().toLocaleDateString('fr-FR')+' · Démonstration</p><footer><b>Direction et cachet</b>'+(cert?'':'<b>Responsable légal</b>')+'</footer></html>')
- w.document.close();w.print()
+ w.document.write('<!doctype html><html lang=fr><meta charset=utf-8><title>'+titre+'</title><style>body{max-width:700px;margin:50px auto;font:17px/1.7 system-ui;color:#102443}h1{border-bottom:3px solid ' +marque.couleur+'}footer{margin-top:80px;display:flex;justify-content:space-between}p{white-space:pre-wrap;overflow-wrap:anywhere}</style>'+(marque.logo?'<img alt="Logo" style="display:block;max-height:88px;max-width:210px" src="'+esc(marque.logo)+'">':'')+'<b style="color:'+marque.couleur+'">'+esc(data.nom)+'</b> · INS-'+id+' · '+esc(x.annee)+'<h1>'+titre+'</h1><p>'+text+'</p><p>Élève · '+esc(x.enfant)+'<br>Naissance · '+esc(x.naissance)+'<br>Niveau · '+esc(x.niveau)+'<br>Matricule · '+esc(c.matricule||'En attente')+'</p>'+(cert?'':'<p>Responsables · '+[x.fiche.pere,x.fiche.mere,x.fiche.tuteur].filter(Boolean).map(esc).join(' / ')+'<br>Frais · '+mad32(c.frais)+'<br>Minimum · '+mad32(c.minimum)+'<br>'+esc(c.conditions)+'</p>'+signatures33(c.accord))+'<p>Édité le '+new Date().toLocaleDateString('fr-FR')+' · Démonstration</p><footer><b>Direction et cachet</b>'+(cert?'':'<b>Responsable légal</b>')+'</footer></html>')
+ w.document.close()
+ const image=w.document.querySelector('img')
+ if(image)image.decode().then(()=>w.print()).catch(()=>w.print())
+ else w.print()
 }
 function student32(){
- $('screen').innerHTML=section('Mes inscriptions',reg.rows.map(x=>'<article><b>'+esc(x.enfant)+'</b>'+line('Année',esc(x.annee))+line('Matricule',esc(x.matricule))+line('Classe',esc(x.sortie?'Transféré':x.classe||'À affecter'))+'</article>').join('')||'Aucune inscription reliée à ce compte.')
+ $('screen').innerHTML=section('Mes inscriptions',reg.rows.map(x=>'<article><b>'+esc(x.enfant)+'</b>'+line('Année',esc(x.annee))+line('Matricule',esc(x.matricule))+line('Classe',esc(x.cloture?clos33[x.cloture]:x.sortie?'Transféré':x.classe||'À affecter'))+'</article>').join('')||'Aucune inscription reliée à ce compte.')
  $('tabs').innerHTML=btn('Accueil',"go('accueil')")+btn('Actualiser','refresh()')
 }
 
