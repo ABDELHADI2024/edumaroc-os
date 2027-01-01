@@ -30,3 +30,13 @@ P08 et P09 vers E06 à E10. Relier publication du devoir par l’enseignant, rem
 - Publication, archivage et restauration disponibles dans l'interface ; dépôt et lecture via Storage privé.
 - Non terminé pour production : intégration dans les routes générées P24/E32, tests de bout en bout avec plusieurs comptes Auth, gestion avancée des versions, OCR/IA et validation des règles de conservation.
 - Ne pas utiliser de données scolaires réelles avant onboarding des comptes et tests d'isolation.
+
+## V4.7 · Doublons et fusion des dossiers
+
+- Interface web autonome : V4.7-doublons.html.
+- Design et UI strictement alignés sur V4.5-documents.html (palette navy/green, panneaux, tableaux, pills, boutons).
+- Simulation locale avec données fictives de dossiers élèves.
+- Détection de doublons par similarité de nom + date de naissance + établissement (score).
+- Comparaison côte à côte et fusion contrôlée (marquage du dossier fusionné).
+- Compteurs en temps réel (dossiers actifs, doublons potentiels, fusions réalisées).
+- Prochaine étape possible : brancher sur les vraies tables Supabase et journaliser les fusions.
