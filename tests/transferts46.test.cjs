@@ -1,6 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
-const { validateDraft, transition, buildManifest } = require("./transferts46");
+const { validateDraft, transition, buildManifest } = require("../transferts46");
 
 const draft = validateDraft({
   studentIdentityId: 41, sourceSiteId: "ECOLE-A", destinationSiteId: "ECOLE-B",
