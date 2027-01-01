@@ -139,3 +139,14 @@ for(const t of ['edu_cours6.remises','edu_cours6.corrections','cle_idempotence',
 }
 assert(fs.readFileSync('cours6.js','utf8').includes('function page6'),'page6 absente')
 console.log('V6 · cours, devoirs et remises OK')
+
+// --- V7 · évaluations, notes et bulletins ---
+for(const id of ['DIR71','ENS71','E71','P71'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
+}
+const sql7=fs.readFileSync('supabase/migrations/202701010020_notes_v7.sql','utf8')
+for(const t of ['edu_notes7.moyenne_identite','public.edu_notes','statut in (','round(sum((n.valeur*20/e.bareme)*e.coefficient)/sum(e.coefficient),2)']){
+  assert(sql7.includes(t),'référence '+t+' absente de la migration V7')
+}
+assert(fs.readFileSync('notes7.js','utf8').includes('function page7'),'page7 absente')
+console.log('V7 · évaluations, notes et bulletins OK')

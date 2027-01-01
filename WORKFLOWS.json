@@ -817,6 +817,38 @@
     "validationServeur": true
   },
   {
+    "id": "DIR71",
+    "entree": "Accueil → Notes et bulletins",
+    "action": "Notes et bulletins",
+    "traitement": "Évaluations, notes et bulletins",
+    "service": "edu_notes",
+    "validationServeur": true
+  },
+  {
+    "id": "ENS71",
+    "entree": "Accueil → Notes et bulletins",
+    "action": "Saisie des notes",
+    "traitement": "Notes des classes attribuées",
+    "service": "edu_notes",
+    "validationServeur": true
+  },
+  {
+    "id": "E71",
+    "entree": "Accueil → Notes et bulletins",
+    "action": "Mes notes publiées",
+    "traitement": "Notes publiées de l’élève",
+    "service": "edu_notes",
+    "validationServeur": true
+  },
+  {
+    "id": "P71",
+    "entree": "Accueil → Notes et bulletins",
+    "action": "Notes de mes enfants",
+    "traitement": "Notes publiées de l’enfant",
+    "service": "edu_notes",
+    "validationServeur": true
+  },
+  {
     "id": "DIR61",
     "entree": "Accueil → Cours et devoirs",
     "action": "Cours et devoirs",

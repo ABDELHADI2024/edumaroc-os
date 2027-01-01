@@ -847,6 +847,38 @@
     "mode": "audit"
   },
   {
+    "id": "DIR71",
+    "role": "direction",
+    "group": "Résultats",
+    "title": "Notes et bulletins",
+    "route": "Accueil → Notes et bulletins",
+    "handler": "notes7.js"
+  },
+  {
+    "id": "ENS71",
+    "role": "enseignant",
+    "group": "Résultats",
+    "title": "Saisie des notes",
+    "route": "Accueil → Notes et bulletins",
+    "handler": "notes7.js"
+  },
+  {
+    "id": "E71",
+    "role": "eleve",
+    "group": "Résultats",
+    "title": "Mes notes publiées",
+    "route": "Accueil → Notes et bulletins",
+    "handler": "notes7.js"
+  },
+  {
+    "id": "P71",
+    "role": "parent",
+    "group": "Scolarité",
+    "title": "Notes de mes enfants",
+    "route": "Accueil → Notes et bulletins",
+    "handler": "notes7.js"
+  },
+  {
     "id": "DIR61",
     "role": "direction",
     "group": "Cours",

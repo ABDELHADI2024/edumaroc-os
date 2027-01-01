@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V7 · Évaluations, notes et bulletins (mode série)
+
+Branche opencode/v7-evaluations issue de opencode/v6-cours-devoirs. Migration 202701010020_notes_v7.sql écrite non appliquée, fonction public.edu_notes, calcul serveur normalisé /20 arrondi à 2 décimales, zéro distinct des autres statuts, publication indépendante, module notes7.js, routes DIR71/ENS71/E71/P71. Recette RECETTE-V7.md, reprise docs/livraisons/V7/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.
+
 ## 1er janvier 2027 · V6 · Cours, devoirs et remises (mode série)
 
 Branche opencode/v6-cours-devoirs issue de opencode/v5-3-planning. Migration 202701010019_cours_v6.sql écrite non appliquée, fonction public.edu_cours, remises idempotentes, corrections diffusées uniquement après publication, module cours6.js, routes DIR61/ENS61/E61/P61. Recette RECETTE-V6.md, reprise docs/livraisons/V6/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.

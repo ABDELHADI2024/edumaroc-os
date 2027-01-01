@@ -733,6 +733,34 @@
     "controleServeur": "edu_dossiers"
   },
   {
+    "id": "DIR71",
+    "profil": "direction",
+    "action": "Notes et bulletins",
+    "portee": "Contrôle, verrouillage et publication du site",
+    "controleServeur": "edu_notes"
+  },
+  {
+    "id": "ENS71",
+    "profil": "enseignant",
+    "action": "Saisie des notes",
+    "portee": "Évaluations non verrouillées de ses classes",
+    "controleServeur": "edu_notes"
+  },
+  {
+    "id": "E71",
+    "profil": "eleve",
+    "action": "Mes notes publiées",
+    "portee": "Ses seules notes publiées",
+    "controleServeur": "edu_notes"
+  },
+  {
+    "id": "P71",
+    "profil": "parent",
+    "action": "Notes de mes enfants",
+    "portee": "Mandat scolarité actif",
+    "controleServeur": "edu_notes"
+  },
+  {
     "id": "DIR61",
     "profil": "direction",
     "action": "Cours et devoirs",

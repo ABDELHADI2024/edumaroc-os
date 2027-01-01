@@ -78,6 +78,22 @@ for ident,role,mode,title in [('P24','parent','docs','Documents de mes enfants')
   if original is None:collection.append(dict(id=ident,**entry))
   else:original['connecte']=entry
 for ident,collection,entry in [
+ ('DIR71',routes,dict(role='direction',group='Résultats',title='Notes et bulletins',route='Accueil → Notes et bulletins',handler='notes7.js')),
+ ('DIR71',data,dict(producteur='Enseignant et direction',donnees='Évaluations, notes normalisées, moyennes et bulletins',destinataire='direction',lecture='edu_notes')),
+ ('DIR71',perms,dict(profil='direction',action='Notes et bulletins',portee='Contrôle, verrouillage et publication du site',controleServeur='edu_notes')),
+ ('DIR71',flows,dict(entree='Accueil → Notes et bulletins',action='Notes et bulletins',traitement='Évaluations, notes et bulletins',service='edu_notes',validationServeur=True)),
+ ('ENS71',routes,dict(role='enseignant',group='Résultats',title='Saisie des notes',route='Accueil → Notes et bulletins',handler='notes7.js')),
+ ('ENS71',data,dict(producteur='Enseignant',donnees='Notes et appréciations des classes attribuées',destinataire='enseignant',lecture='edu_notes')),
+ ('ENS71',perms,dict(profil='enseignant',action='Saisie des notes',portee='Évaluations non verrouillées de ses classes',controleServeur='edu_notes')),
+ ('ENS71',flows,dict(entree='Accueil → Notes et bulletins',action='Saisie des notes',traitement='Notes des classes attribuées',service='edu_notes',validationServeur=True)),
+ ('E71',routes,dict(role='eleve',group='Résultats',title='Mes notes publiées',route='Accueil → Notes et bulletins',handler='notes7.js')),
+ ('E71',data,dict(producteur='Enseignant',donnees='Notes publiées et bulletin de l’élève',destinataire='eleve',lecture='edu_notes')),
+ ('E71',perms,dict(profil='eleve',action='Mes notes publiées',portee='Ses seules notes publiées',controleServeur='edu_notes')),
+ ('E71',flows,dict(entree='Accueil → Notes et bulletins',action='Mes notes publiées',traitement='Notes publiées de l’élève',service='edu_notes',validationServeur=True)),
+ ('P71',routes,dict(role='parent',group='Scolarité',title='Notes de mes enfants',route='Accueil → Notes et bulletins',handler='notes7.js')),
+ ('P71',data,dict(producteur='Enseignant',donnees='Notes publiées et bulletin de l’enfant lié',destinataire='parent',lecture='edu_notes')),
+ ('P71',perms,dict(profil='parent',action='Notes de mes enfants',portee='Mandat scolarité actif',controleServeur='edu_notes')),
+ ('P71',flows,dict(entree='Accueil → Notes et bulletins',action='Notes de mes enfants',traitement='Notes publiées de l’enfant',service='edu_notes',validationServeur=True)),
  ('DIR61',routes,dict(role='direction',group='Cours',title='Cours et devoirs',route='Accueil → Cours et devoirs',handler='cours6.js')),
  ('DIR61',data,dict(producteur='Enseignant',donnees='Devoirs, remises et corrections du site',destinataire='direction',lecture='edu_cours')),
  ('DIR61',perms,dict(profil='direction',action='Cours et devoirs',portee='Supervision du site',controleServeur='edu_cours')),
