@@ -817,6 +817,30 @@
     "validationServeur": true
   },
   {
+    "id": "DIR101",
+    "entree": "Accueil → Services",
+    "action": "Services",
+    "traitement": "Activation, inscription atomique et pointage",
+    "service": "edu_services",
+    "validationServeur": true
+  },
+  {
+    "id": "P101",
+    "entree": "Accueil → Services",
+    "action": "Services de mes enfants",
+    "traitement": "Réservation et consultation",
+    "service": "edu_services",
+    "validationServeur": true
+  },
+  {
+    "id": "E101",
+    "entree": "Accueil → Services",
+    "action": "Mes services",
+    "traitement": "Consultation des services",
+    "service": "edu_services",
+    "validationServeur": true
+  },
+  {
     "id": "DIR91",
     "entree": "Accueil → Messages et notifications",
     "action": "Messages et notifications",

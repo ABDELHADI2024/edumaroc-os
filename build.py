@@ -78,6 +78,18 @@ for ident,role,mode,title in [('P24','parent','docs','Documents de mes enfants')
   if original is None:collection.append(dict(id=ident,**entry))
   else:original['connecte']=entry
 for ident,collection,entry in [
+ ('DIR101',routes,dict(role='direction',group='Services',title='Transport, cantine, garderie et activités',route='Accueil → Services',handler='services10.js')),
+ ('DIR101',data,dict(producteur='Direction',donnees='Modules activables, offres, capacité, inscriptions et pointages',destinataire='direction',lecture='edu_services')),
+ ('DIR101',perms,dict(profil='direction',action='Services',portee='Activation par site, capacité et autorisations de remise',controleServeur='edu_services')),
+ ('DIR101',flows,dict(entree='Accueil → Services',action='Services',traitement='Activation, inscription atomique et pointage',service='edu_services',validationServeur=True)),
+ ('P101',routes,dict(role='parent',group='Services',title='Services de mes enfants',route='Accueil → Services',handler='services10.js')),
+ ('P101',data,dict(producteur='Établissement',donnees='Offres activées et inscriptions de l’enfant',destinataire='parent',lecture='edu_services')),
+ ('P101',perms,dict(profil='parent',action='Services de mes enfants',portee='Mandat de gestion actif, accord explicite pour prestation payante',controleServeur='edu_services')),
+ ('P101',flows,dict(entree='Accueil → Services',action='Services de mes enfants',traitement='Réservation et consultation',service='edu_services',validationServeur=True)),
+ ('E101',routes,dict(role='eleve',group='Services',title='Mes services',route='Accueil → Services',handler='services10.js')),
+ ('E101',data,dict(producteur='Établissement',donnees='Ses inscriptions et horaires',destinataire='eleve',lecture='edu_services')),
+ ('E101',perms,dict(profil='eleve',action='Mes services',portee='Ses seules inscriptions',controleServeur='edu_services')),
+ ('E101',flows,dict(entree='Accueil → Services',action='Mes services',traitement='Consultation des services',service='edu_services',validationServeur=True)),
  ('DIR91',routes,dict(role='direction',group='Communication',title='Messages et notifications',route='Accueil → Messages et notifications',handler='communication9.js')),
  ('DIR91',data,dict(producteur='Direction et personnel',donnees='Annonces, messages autorisés et notifications internes',destinataire='direction',lecture='edu_communication')),
  ('DIR91',perms,dict(profil='direction',action='Messages et notifications',portee='Destinataires autorisés du site',controleServeur='edu_communication')),

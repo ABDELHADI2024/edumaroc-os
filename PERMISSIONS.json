@@ -733,6 +733,27 @@
     "controleServeur": "edu_dossiers"
   },
   {
+    "id": "DIR101",
+    "profil": "direction",
+    "action": "Services",
+    "portee": "Activation par site, capacité et autorisations de remise",
+    "controleServeur": "edu_services"
+  },
+  {
+    "id": "P101",
+    "profil": "parent",
+    "action": "Services de mes enfants",
+    "portee": "Mandat de gestion actif, accord explicite pour prestation payante",
+    "controleServeur": "edu_services"
+  },
+  {
+    "id": "E101",
+    "profil": "eleve",
+    "action": "Mes services",
+    "portee": "Ses seules inscriptions",
+    "controleServeur": "edu_services"
+  },
+  {
     "id": "DIR91",
     "profil": "direction",
     "action": "Messages et notifications",

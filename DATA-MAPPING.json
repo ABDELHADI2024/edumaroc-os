@@ -733,6 +733,27 @@
     "lecture": "edu_dossiers"
   },
   {
+    "id": "DIR101",
+    "producteur": "Direction",
+    "donnees": "Modules activables, offres, capacité, inscriptions et pointages",
+    "destinataire": "direction",
+    "lecture": "edu_services"
+  },
+  {
+    "id": "P101",
+    "producteur": "Établissement",
+    "donnees": "Offres activées et inscriptions de l’enfant",
+    "destinataire": "parent",
+    "lecture": "edu_services"
+  },
+  {
+    "id": "E101",
+    "producteur": "Établissement",
+    "donnees": "Ses inscriptions et horaires",
+    "destinataire": "eleve",
+    "lecture": "edu_services"
+  },
+  {
     "id": "DIR91",
     "producteur": "Direction et personnel",
     "donnees": "Annonces, messages autorisés et notifications internes",

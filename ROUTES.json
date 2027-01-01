@@ -847,6 +847,30 @@
     "mode": "audit"
   },
   {
+    "id": "DIR101",
+    "role": "direction",
+    "group": "Services",
+    "title": "Transport, cantine, garderie et activités",
+    "route": "Accueil → Services",
+    "handler": "services10.js"
+  },
+  {
+    "id": "P101",
+    "role": "parent",
+    "group": "Services",
+    "title": "Services de mes enfants",
+    "route": "Accueil → Services",
+    "handler": "services10.js"
+  },
+  {
+    "id": "E101",
+    "role": "eleve",
+    "group": "Services",
+    "title": "Mes services",
+    "route": "Accueil → Services",
+    "handler": "services10.js"
+  },
+  {
     "id": "DIR91",
     "role": "direction",
     "group": "Communication",

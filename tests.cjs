@@ -172,3 +172,14 @@ for(const t of ['edu_comm9.notifications','edu_interne9.destinataires_autorises'
 }
 assert(fs.readFileSync('communication9.js','utf8').includes('function page9'),'page9 absente')
 console.log('V9 · communication et notifications OK')
+
+// --- V10 · services ---
+for(const id of ['DIR101','P101','E101'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
+}
+const sql10=fs.readFileSync('supabase/migrations/202701010023_services_v10.sql','utf8')
+for(const t of ['edu_serv10.parametres','edu_serv10.inscriptions','public.edu_services','Aucune inscription automatique']){
+  assert(sql10.includes(t),'référence '+t+' absente de la migration V10')
+}
+assert(fs.readFileSync('services10.js','utf8').includes('function page10'),'page10 absente')
+console.log('V10 · services activables et capacité OK')
