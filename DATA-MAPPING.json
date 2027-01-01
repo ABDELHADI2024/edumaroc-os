@@ -165,7 +165,13 @@
     "producteur": "Secrétariat",
     "donnees": "Document, date et état",
     "destinataire": "parent",
-    "lecture": "docs"
+    "lecture": "docs",
+    "connecte": {
+      "producteur": "Établissement",
+      "donnees": "Site et mandat actif, publication vérifiée pour la famille",
+      "destinataire": "parent",
+      "lecture": "edu_dossiers"
+    }
   },
   {
     "id": "P25",
@@ -501,7 +507,13 @@
     "producteur": "Secrétariat",
     "donnees": "Document personnel",
     "destinataire": "eleve",
-    "lecture": "docs"
+    "lecture": "docs",
+    "connecte": {
+      "producteur": "Établissement",
+      "donnees": "Site et mandat actif, publication vérifiée pour la famille",
+      "destinataire": "eleve",
+      "lecture": "edu_dossiers"
+    }
   },
   {
     "id": "E33",
@@ -670,5 +682,47 @@
     "donnees": "Vérifier séparément les habilitations par enfant et les droits du personnel",
     "destinataire": "Direction, parent ou personnel habilité",
     "lecture": "edu_sante"
+  },
+  {
+    "id": "DIR45",
+    "producteur": "Établissement",
+    "donnees": "Site et mandat actif, publication vérifiée pour la famille",
+    "destinataire": "direction",
+    "lecture": "edu_dossiers"
+  },
+  {
+    "id": "DIR46",
+    "producteur": "Établissement",
+    "donnees": "Acteur et étape autorisés, mandat légal pour initier",
+    "destinataire": "direction",
+    "lecture": "edu_dossiers"
+  },
+  {
+    "id": "P46",
+    "producteur": "Établissement",
+    "donnees": "Acteur et étape autorisés, mandat légal pour initier",
+    "destinataire": "parent",
+    "lecture": "edu_dossiers"
+  },
+  {
+    "id": "E46",
+    "producteur": "Établissement",
+    "donnees": "Acteur et étape autorisés, mandat légal pour initier",
+    "destinataire": "eleve",
+    "lecture": "edu_dossiers"
+  },
+  {
+    "id": "DIR47",
+    "producteur": "Établissement",
+    "donnees": "Même site, écriture direction uniquement",
+    "destinataire": "direction",
+    "lecture": "edu_dossiers"
+  },
+  {
+    "id": "VS47",
+    "producteur": "Établissement",
+    "donnees": "Même site, écriture direction uniquement",
+    "destinataire": "surveillance",
+    "lecture": "edu_dossiers"
   }
 ]

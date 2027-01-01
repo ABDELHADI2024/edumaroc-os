@@ -189,7 +189,14 @@
     "action": "Imprimer une attestation",
     "service": "Secrétariat",
     "traitement": "local ou contenu exemple",
-    "validationServeur": false
+    "validationServeur": false,
+    "connecte": {
+      "entree": "Accueil → Documents de mes enfants",
+      "action": "Documents de mes enfants",
+      "traitement": "Site et mandat actif, publication vérifiée pour la famille",
+      "service": "edu_dossiers",
+      "validationServeur": true
+    }
   },
   {
     "id": "P25",
@@ -573,7 +580,14 @@
     "action": "Imprimer",
     "service": "Secrétariat",
     "traitement": "local ou contenu exemple",
-    "validationServeur": false
+    "validationServeur": false,
+    "connecte": {
+      "entree": "Accueil → Mes documents",
+      "action": "Mes documents",
+      "traitement": "Site et mandat actif, publication vérifiée pour la famille",
+      "service": "edu_dossiers",
+      "validationServeur": true
+    }
   },
   {
     "id": "E33",
@@ -745,5 +759,53 @@
     "traitement": "Vérifier séparément les habilitations par enfant et les droits du personnel",
     "validationServeur": true,
     "role": "Direction, parent ou personnel habilité"
+  },
+  {
+    "id": "DIR45",
+    "entree": "Accueil → Documents et archivage",
+    "action": "Documents et archivage",
+    "traitement": "Site et mandat actif, publication vérifiée pour la famille",
+    "service": "edu_dossiers",
+    "validationServeur": true
+  },
+  {
+    "id": "DIR46",
+    "entree": "Accueil → Transferts",
+    "action": "Transferts",
+    "traitement": "Acteur et étape autorisés, mandat légal pour initier",
+    "service": "edu_dossiers",
+    "validationServeur": true
+  },
+  {
+    "id": "P46",
+    "entree": "Accueil → Transferts",
+    "action": "Transferts",
+    "traitement": "Acteur et étape autorisés, mandat légal pour initier",
+    "service": "edu_dossiers",
+    "validationServeur": true
+  },
+  {
+    "id": "E46",
+    "entree": "Accueil → Transferts",
+    "action": "Transferts",
+    "traitement": "Acteur et étape autorisés, mandat légal pour initier",
+    "service": "edu_dossiers",
+    "validationServeur": true
+  },
+  {
+    "id": "DIR47",
+    "entree": "Accueil → Doublons et fusion",
+    "action": "Doublons et fusion",
+    "traitement": "Même site, écriture direction uniquement",
+    "service": "edu_dossiers",
+    "validationServeur": true
+  },
+  {
+    "id": "VS47",
+    "entree": "Accueil → Comparaison en lecture",
+    "action": "Comparaison en lecture",
+    "traitement": "Même site, écriture direction uniquement",
+    "service": "edu_dossiers",
+    "validationServeur": true
   }
 ]

@@ -1,0 +1,14 @@
+begin;
+drop policy if exists edu_doc_categories_manage on public.edu_doc_categories;
+create policy edu_doc_categories_insert on public.edu_doc_categories for insert to authenticated with check(edu_docs.is_member(school_id,array['direction']));
+create policy edu_doc_categories_update on public.edu_doc_categories for update to authenticated using(edu_docs.is_member(school_id,array['direction'])) with check(edu_docs.is_member(school_id,array['direction']));
+create policy edu_doc_categories_delete on public.edu_doc_categories for delete to authenticated using(edu_docs.is_member(school_id,array['direction']));
+drop policy if exists edu_doc_memberships_direction_manage on public.edu_doc_memberships;
+create policy edu_doc_memberships_insert on public.edu_doc_memberships for insert to authenticated with check(edu_docs.is_member(school_id,array['direction']));
+create policy edu_doc_memberships_update on public.edu_doc_memberships for update to authenticated using(edu_docs.is_member(school_id,array['direction'])) with check(edu_docs.is_member(school_id,array['direction']));
+create policy edu_doc_memberships_delete on public.edu_doc_memberships for delete to authenticated using(edu_docs.is_member(school_id,array['direction']));
+drop policy if exists edu_doc_links_direction_manage on public.edu_doc_student_links;
+create policy edu_doc_links_insert on public.edu_doc_student_links for insert to authenticated with check(edu_docs.is_member(school_id,array['direction','secretariat']));
+create policy edu_doc_links_update on public.edu_doc_student_links for update to authenticated using(edu_docs.is_member(school_id,array['direction','secretariat'])) with check(edu_docs.is_member(school_id,array['direction','secretariat']));
+create policy edu_doc_links_delete on public.edu_doc_student_links for delete to authenticated using(edu_docs.is_member(school_id,array['direction','secretariat']));
+commit;

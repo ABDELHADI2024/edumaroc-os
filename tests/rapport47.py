@@ -1,0 +1,14 @@
+"""Reconstituer après la recette Chromium et les contrôles SQL du guide V47."""
+from pathlib import Path
+from base64 import b64encode
+def screen(name,title):
+ src=b64encode(Path('evidence/'+name+'.png').read_bytes()).decode()
+ return f'<section><h2>{title}</h2><img alt="{title}" src="data:image/png;base64,{src}"></section>'
+Path('Rapport-EduMaroc-V47.html').write_text("""<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>EduMaroc · Vérifications V4.5 à V4.7</title>
+<style>body{margin:auto;max-width:920px;padding:5%;background:#eff5fa;color:#102945;font:16px/1.55 system-ui}header,section{padding:22px;border-radius:18px;background:white;margin-bottom:18px}header{background:#102945;color:white}b{color:#00685e}h1,h2{line-height:1.2}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:15px}img{width:100%}</style>
+<header>EDUMAROC OS　 /　 1er janvier 2027<h1>Documents, transferts et doublons</h1>Recette de développement · Agdal et Salé · Comptes fictifs</header>
+<section><b>V4.5 · Documents</b><p>Dépôt, deuxième version, publication et téléchargement contrôlé octet par octet avec les comptes Parent et Élève. La direction de Salé ne voit pas le document d’Agdal. Archivage, corbeille et restauration en brouillon vérifiés. Les captures précèdent la restauration.</p>
+<b>V4.6 · Transferts</b><p>Demande du parent, transmission par Agdal, acceptation par Salé, validation de la sortie, annulation par le parent et suivi côté élève. Après correction de la saisie pendant une actualisation, le parcours Chromium complet a réussi. Les essais SQL couvrent aussi le refus, une classe invalide, la confirmation, sa répétition et le blocage de deux circuits concurrents.</p>
+<b>V4.7 · Doublons</b><p>Ouverture de la comparaison dans Chromium. Fusion logique, archivage secondaire et annulation vérifiés en SQL. Les tentatives hors site et en lecture seule sont refusées. Les opérations financières et inscriptions ne sont pas fusionnées.</p></section>
+<section><b>Portée des contrôles</b><p>Neuf suites SQL incluant les régressions et les contrôles du stockage avec le rôle authenticated. Les tests vérifient aussi les restrictions enseignant et la suspension du lien familial. 160 pages locales contrôlées. Rendu des trois vues sur cinq profils dans JavaScriptCore avec DOM simulé.</p>
+<p>Chromium automatisé via relais HTTPS. Contrôles de largeur sur des vues à 390, 768 et 1 440 px. Firefox, Safari, téléphones physiques et sécurité de production restent à vérifier. Les captures utilisent les comptes de démonstration dont l’en-tête du registre historique est distinct de l’année de transfert.</p></section><main>"""+screen('parent47','01 · Parent à Agdal')+screen('trans47','02 · Direction de Salé')+'</main></html>')

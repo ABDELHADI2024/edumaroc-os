@@ -189,7 +189,15 @@
     "group": "Services",
     "title": "Documents",
     "route": "#/parent/{dossier}/documents",
-    "handler": "docs"
+    "handler": "docs",
+    "connecte": {
+      "role": "parent",
+      "group": "Dossiers",
+      "title": "Documents de mes enfants",
+      "route": "Accueil → Documents de mes enfants",
+      "handler": "dossiers47.js",
+      "mode": "docs"
+    }
   },
   {
     "id": "P25",
@@ -573,7 +581,15 @@
     "group": "Services",
     "title": "Documents",
     "route": "#/eleve/{dossier}/documents",
-    "handler": "docs"
+    "handler": "docs",
+    "connecte": {
+      "role": "eleve",
+      "group": "Dossiers",
+      "title": "Mes documents",
+      "route": "Accueil → Mes documents",
+      "handler": "dossiers47.js",
+      "mode": "docs"
+    }
   },
   {
     "id": "E33",
@@ -766,5 +782,59 @@
     "title": "Ouvrir l’espace santé",
     "route": "Accueil → Ouvrir l’espace santé",
     "handler": "sante.js"
+  },
+  {
+    "id": "DIR45",
+    "role": "direction",
+    "group": "Dossiers",
+    "title": "Documents et archivage",
+    "route": "Accueil → Documents et archivage",
+    "handler": "dossiers47.js",
+    "mode": "docs"
+  },
+  {
+    "id": "DIR46",
+    "role": "direction",
+    "group": "Dossiers",
+    "title": "Transferts",
+    "route": "Accueil → Transferts",
+    "handler": "dossiers47.js",
+    "mode": "trans"
+  },
+  {
+    "id": "P46",
+    "role": "parent",
+    "group": "Dossiers",
+    "title": "Transferts",
+    "route": "Accueil → Transferts",
+    "handler": "dossiers47.js",
+    "mode": "trans"
+  },
+  {
+    "id": "E46",
+    "role": "eleve",
+    "group": "Dossiers",
+    "title": "Transferts",
+    "route": "Accueil → Transferts",
+    "handler": "dossiers47.js",
+    "mode": "trans"
+  },
+  {
+    "id": "DIR47",
+    "role": "direction",
+    "group": "Dossiers",
+    "title": "Doublons et fusion",
+    "route": "Accueil → Doublons et fusion",
+    "handler": "dossiers47.js",
+    "mode": "fusion"
+  },
+  {
+    "id": "VS47",
+    "role": "surveillance",
+    "group": "Dossiers",
+    "title": "Comparaison en lecture",
+    "route": "Accueil → Comparaison en lecture",
+    "handler": "dossiers47.js",
+    "mode": "fusion"
   }
 ]

@@ -1,0 +1,84 @@
+begin;
+do $$
+declare i bigint; j bigint; k bigint; r jsonb; b jsonb; ref uuid; path text; n int; z uuid; v uuid; d uuid;
+begin
+ select identite into strict i from edu_demo.parcours41 where eleve='agdal-eleve' and sortie is null;
+ -- Écarter temporairement une éventuelle demande de démonstration non clôturée.
+ update edu_demo.mouv46 set etat='annulé' where enfant=i and etat in ('demandé','transmis','accepté','validé');
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ r:=public.edu_dossiers('docs','creer',jsonb_build_object('enfant',i,'titre','Essai'));
+ d:=(r->>'ref')::uuid;
+ for n in 1..2 loop
+ path:='agdal/'||d||'/'||gen_random_uuid();
+ insert into storage.objects(bucket_id,name,owner_id,metadata) values ('edu-documents',path,auth.uid()::text,'{"size":14,"mimetype":"application/pdf"}');
+ r:=public.edu_dossiers('docs','version',jsonb_build_object('ref',d,'path',path,'nom','test.pdf','precedent',v));
+ v:=(r->'rows'->0->>'courant')::uuid;
+ assert v is not null;
+ end loop;
+ b:=jsonb_build_object('ref',d,'precedent',v);
+ r:=public.edu_dossiers('docs','publier',b||'{"etat":"draft"}');
+ assert jsonb_array_length(r->'rows'->0->'versions')=2;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='sale-direction'),true);
+ assert not edu_demo.objet45(path,false);
+ assert not exists(select from jsonb_array_elements(public.edu_dossiers('docs')->'rows') where value->>'id'=d::text);
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-eleve'),true);
+ assert edu_demo.objet45(path,false);
+ assert jsonb_array_length(public.edu_dossiers('docs')->'rows'->0->'versions')=1;
+ begin perform public.edu_dossiers('docs','archiver',b||'{"etat":"published"}');assert false;exception when raise_exception then null;end;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-parent'),true);
+ assert edu_demo.objet45(path,false);
+ update edu_demo.liens42 set suspendu=true where enfant=i;
+ assert not edu_demo.objet45(path,false);
+ update edu_demo.liens42 set suspendu=false where enfant=i;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ perform public.edu_dossiers('docs','archiver',b||'{"etat":"published"}');
+ perform public.edu_dossiers('docs','corbeille',b||'{"etat":"archived"}');
+ r:=public.edu_dossiers('docs','restaurer',b||'{"etat":"deleted"}');
+ assert r->'rows'->0->>'etat'='draft';
+ for n in 1..2 loop
+ k:=edu_demo.creer('agdal',null,'{"enfant":"Test Fusion","niveau":"6e","naissance":"2016-07-18","tel":"0000000000","tuteur":"Test"}'::jsonb||jsonb_build_object('tel','000000000'||n),'inscrit');
+ update edu_demo.cycle32 set confirmation=now(),matricule='AUTO' where dossier=k;
+ select identite into strict j from edu_demo.parcours41 where dossier=k;
+ if n=1 then b:=jsonb_build_object('a',j,'va',1,'motif','Test');else b:=b||jsonb_build_object('b',j,'vb',1);end if;
+ end loop;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='sale-direction'),true);
+ begin perform public.edu_dossiers('fusion','fusionner',b);assert false;exception when no_data_found then null;end;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-surveillance'),true);
+ begin perform public.edu_dossiers('fusion','fusionner',b);assert false;exception when raise_exception then null;end;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ r:=public.edu_dossiers('fusion','fusionner',b);
+ assert (select archive from edu_demo.identites41 where id=j);
+ perform public.edu_dossiers('fusion','defaire',jsonb_build_object('ref',r->'historique'->0->>'id','motif','Test'));
+ assert not (select archive from edu_demo.identites41 where id=j);
+ for n in 1..3 loop
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-parent'),true);
+ b:=jsonb_build_object('enfant',i,'destination','sale','accord','on','motif','Test','depart',current_date);
+ r:=public.edu_dossiers('trans','demander',b);
+ begin perform public.edu_dossiers('trans','demander',b);assert false;exception when raise_exception then null;end;
+ ref:=(r->'rows'->0->>'id')::uuid;
+ b:=jsonb_build_object('ref',ref,'motif','Test','version',1);
+ begin
+  insert into edu_demo.transfert32(dossier,destination) select dossier,'sale' from edu_demo.fiches47 where id=i;
+  assert false;
+ exception when raise_exception then null;end;
+ if n=1 then perform public.edu_dossiers('trans','annuler',b);continue;end if;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ perform public.edu_dossiers('trans','transmettre',b);
+ begin perform public.edu_dossiers('trans','accepter',b||'{"version":2}');assert false;exception when raise_exception then null;end;
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='sale-direction'),true);
+ if n=2 then perform public.edu_dossiers('trans','refuser',b||'{"version":2}');continue;end if;
+ perform public.edu_dossiers('trans','accepter',b||'{"version":2}');
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ perform public.edu_dossiers('trans','valider',b||'{"version":3}');
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='sale-direction'),true);
+ b:=b||jsonb_build_object('version',4,'classe',(select id from edu_demo.classes32 where site='sale' and nom='6e B' limit 1));
+ begin perform public.edu_dossiers('trans','confirmer',b||'{"classe":-1}');assert false;exception when raise_exception then null;end;
+ assert (select sortie is null from edu_demo.fiches47 where id=i);
+ perform public.edu_dossiers('trans','confirmer',b);
+ assert public.edu_dossiers('trans','confirmer',b)->>'deja'='true';
+ assert (select sortie is not null from edu_demo.fiches47 where id=i);
+ assert exists(select from edu_demo.parcours41 where site='sale' and dossier=(select cible from edu_demo.mouv46 where id=ref));
+ end loop;
+end;$$;
+select 'V47 OK' as bilan;
+rollback;

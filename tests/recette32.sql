@@ -1,4 +1,6 @@
 begin;
+-- Isoler le compte fictif dans la transaction annulée, uniquement pour tester sa première activation.
+update edu_demo.cycle32 set eleve=null where eleve='agdal-eleve';
 do $$
 declare x jsonb:='{"enfant":"Test cycle","naissance":"2017-02-05","tel":"0600000000","pere":"Test","niveau":"QA32"}'; n bigint; j bigint; q bigint; r jsonb; a jsonb; b jsonb; cle uuid; cm bigint;
 begin

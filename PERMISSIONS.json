@@ -165,7 +165,13 @@
     "profil": "parent",
     "action": "Imprimer une attestation",
     "portee": "Dossier lié et service activé",
-    "controleServeur": "à réaliser"
+    "controleServeur": "à réaliser",
+    "connecte": {
+      "profil": "parent",
+      "action": "Documents de mes enfants",
+      "portee": "Site et mandat actif, publication vérifiée pour la famille",
+      "controleServeur": "edu_dossiers"
+    }
   },
   {
     "id": "P25",
@@ -501,7 +507,13 @@
     "profil": "eleve",
     "action": "Imprimer",
     "portee": "Dossier lié et service activé",
-    "controleServeur": "à réaliser"
+    "controleServeur": "à réaliser",
+    "connecte": {
+      "profil": "eleve",
+      "action": "Mes documents",
+      "portee": "Site et mandat actif, publication vérifiée pour la famille",
+      "controleServeur": "edu_dossiers"
+    }
   },
   {
     "id": "E33",
@@ -670,5 +682,47 @@
     "action": "Ouvrir l’espace santé",
     "portee": "Vérifier séparément les habilitations par enfant et les droits du personnel",
     "controleServeur": "edu_sante"
+  },
+  {
+    "id": "DIR45",
+    "profil": "direction",
+    "action": "Documents et archivage",
+    "portee": "Site et mandat actif, publication vérifiée pour la famille",
+    "controleServeur": "edu_dossiers"
+  },
+  {
+    "id": "DIR46",
+    "profil": "direction",
+    "action": "Transferts",
+    "portee": "Acteur et étape autorisés, mandat légal pour initier",
+    "controleServeur": "edu_dossiers"
+  },
+  {
+    "id": "P46",
+    "profil": "parent",
+    "action": "Transferts",
+    "portee": "Acteur et étape autorisés, mandat légal pour initier",
+    "controleServeur": "edu_dossiers"
+  },
+  {
+    "id": "E46",
+    "profil": "eleve",
+    "action": "Transferts",
+    "portee": "Acteur et étape autorisés, mandat légal pour initier",
+    "controleServeur": "edu_dossiers"
+  },
+  {
+    "id": "DIR47",
+    "profil": "direction",
+    "action": "Doublons et fusion",
+    "portee": "Même site, écriture direction uniquement",
+    "controleServeur": "edu_dossiers"
+  },
+  {
+    "id": "VS47",
+    "profil": "surveillance",
+    "action": "Comparaison en lecture",
+    "portee": "Même site, écriture direction uniquement",
+    "controleServeur": "edu_dossiers"
   }
 ]

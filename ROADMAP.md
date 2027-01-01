@@ -6,6 +6,11 @@ V1 à V4.2 · Parcours Parent et Élève, assiduité, inscriptions, référentie
 
 - V4.2.1 · Fondations de l’extensibilité et de la personnalisation
 - V4.4 · Santé, urgences et autorisations médicales
+- V4.5 · Documents et archivage
+- V4.6 · Transferts
+- V4.7 · Fusion des doublons
+
+Recette et limites dans RECETTE-V47.md.
 
 ## Report sans date
 
@@ -13,9 +18,6 @@ V4.3 · Dossier scolaire et parcours académique. Peut être repris après livra
 
 ## Suite proposée
 
-- V4.5 · Documents et archivage
-- V4.6 · Transferts
-- V4.7 · Fusion des doublons
 - V4.8 · Contrôles de cohérence
 
 - V5 · Classes, matières, salles et emplois du temps
