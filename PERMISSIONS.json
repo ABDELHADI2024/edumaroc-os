@@ -628,5 +628,26 @@
     "action": "Consulter ou gérer",
     "portee": "Administration du site, affectations, champs et archives",
     "controleServeur": "edu_referentiel"
+  },
+  {
+    "id": "FAM42-parent",
+    "profil": "parent",
+    "action": "Ma famille",
+    "portee": "Enfants explicitement liés et droits actifs",
+    "controleServeur": "edu_famille"
+  },
+  {
+    "id": "FAM42-secretariat",
+    "profil": "secretariat",
+    "action": "Familles et sorties",
+    "portee": "Consignes, urgence, remise, blocage",
+    "controleServeur": "edu_famille"
+  },
+  {
+    "id": "FAM42-direction",
+    "profil": "direction",
+    "action": "Familles et sorties",
+    "portee": "Relations par enfant, invitations, pouvoirs, exceptions et historique",
+    "controleServeur": "edu_famille"
   }
 ]

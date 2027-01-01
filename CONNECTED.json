@@ -31,6 +31,14 @@
       "service": "Établissement",
       "traitement": "edu_referentiel",
       "validationServeur": true
+    },
+    {
+      "id": "FAM42",
+      "entree": "Accueil → Ma famille ou Familles et sorties",
+      "action": "Configurer les liens par enfant, gérer les consignes, contrôler les remises et suivre les urgences",
+      "service": "Famille, secrétariat délégué et direction",
+      "traitement": "edu_famille",
+      "validationServeur": true
     }
   ],
   "roles": {
@@ -39,5 +47,10 @@
     "enseignant": "Liste et scolarité des classes attribuées",
     "secretariat": "Données du site et corrections sur délégation",
     "direction": "Administration du site, affectations, champs et archives"
+  },
+  "familles": {
+    "parent": "Enfants explicitement liés et droits actifs",
+    "secretariat": "Consignes, urgence, remise, blocage",
+    "direction": "Relations par enfant, invitations, pouvoirs, exceptions et historique"
   }
 }

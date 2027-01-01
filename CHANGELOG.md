@@ -1,3 +1,7 @@
+## V4.2 · Familles et responsables · 1er janvier 2027
+
+Ouvrir EduMaroc-Connecte.html. Lire RECETTE-V42.md et Rapport-EduMaroc-V42.html. Chaque adulte reçoit des droits par enfant et par site. Les personnes à contacter en urgence, les autorisations de sortie, les droits financiers et l’autorité légale restent distincts. Aucun rapprochement automatique des anciens élèves. Conserver le design et les contrôles Parent et Élève. La prochaine étape prévue est la V4.3, parcours académique. Les notes précédentes restent ci-dessous.
+
 ## V4.1 · 1er janvier 2027 · Référentiel élèves
 
 Ouvrir EduMaroc-Connecte.html et consulter RECETTE-V41.md. L’inscription validée alimente une fiche par établissement et matricule. Les corrections, les comptes et les années restent distincts. La prochaine étape V4.2 concerne les familles, responsables et droits individuels. Les notes suivantes conservent l’historique de développement.

@@ -628,5 +628,26 @@
     "donnees": "Administration du site, affectations, champs et archives",
     "destinataire": "direction",
     "lecture": "edu_referentiel"
+  },
+  {
+    "id": "FAM42-parent",
+    "producteur": "Direction",
+    "donnees": "Enfants explicitement liés et droits actifs",
+    "destinataire": "parent",
+    "lecture": "edu_famille"
+  },
+  {
+    "id": "FAM42-secretariat",
+    "producteur": "Direction",
+    "donnees": "Consignes, urgence, remise, blocage",
+    "destinataire": "secretariat",
+    "lecture": "edu_famille"
+  },
+  {
+    "id": "FAM42-direction",
+    "producteur": "Direction",
+    "donnees": "Relations par enfant, invitations, pouvoirs, exceptions et historique",
+    "destinataire": "direction",
+    "lecture": "edu_famille"
   }
 ]

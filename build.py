@@ -58,4 +58,10 @@ for role,scope in connected['roles'].items():
  routes.append(dict(id=ident,role=role,group='Scolarité',title='Dossier élève',route='Accueil → Élèves et scolarité → Dossier',handler='referentiel.js'))
  data.append(dict(id=ident,producteur='Inscription définitive',donnees=scope,destinataire=role,lecture='edu_referentiel'))
  perms.append(dict(id=ident,profil=role,action='Consulter ou gérer',portee=scope,controleServeur='edu_referentiel'))
+for role,scope in connected['familles'].items():
+ ident='FAM42-'+role
+ title='Ma famille' if role=='parent' else 'Familles et sorties'
+ routes.append(dict(id=ident,role=role,group='Familles',title=title,route='Accueil → '+title,handler='familles.js'))
+ data.append(dict(id=ident,producteur='Direction',donnees=scope,destinataire=role,lecture='edu_famille'))
+ perms.append(dict(id=ident,profil=role,action=title,portee=scope,controleServeur='edu_famille'))
 dump('ROUTES',routes);dump('DATA-MAPPING',data);dump('WORKFLOWS',flows);dump('PERMISSIONS',perms)

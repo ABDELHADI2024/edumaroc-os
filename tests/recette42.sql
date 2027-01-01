@@ -60,6 +60,15 @@ begin
  perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
  perform public.edu_famille('retablir',b||jsonb_build_object('version',12,'lien',titular));
  assert (select count(*) from edu_demo.actions42 where enfant=enf)=13;
+ perform public.edu_famille('historique',b||'{"version":13,"numero":1}');
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-parent'),true);
+ assert public.edu_assiduite()->>'restreint'='true';
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-direction'),true);
+ perform public.edu_famille('modifier',b||jsonb_build_object('version',14,'lien',titular,'nom','Parent test','relation','Mère','droits',array['scolarite','gestion','documents','finance','assiduite']));
+ perform set_config('request.jwt.claim.sub',(select auth_id::text from edu_demo.profils where id='agdal-parent'),true);
+ assert jsonb_array_length(public.edu_assiduite()->'eleves')=1;
+ select value into strict h from jsonb_array_elements(public.edu_famille()->'rows') where value->>'id'=enf::text;
+ assert h?'assiduite';
 end;$$;
 select 'V4.2 OK' as bilan;
 rollback;

@@ -718,5 +718,29 @@
     "title": "Dossier élève",
     "route": "Accueil → Élèves et scolarité → Dossier",
     "handler": "referentiel.js"
+  },
+  {
+    "id": "FAM42-parent",
+    "role": "parent",
+    "group": "Familles",
+    "title": "Ma famille",
+    "route": "Accueil → Ma famille",
+    "handler": "familles.js"
+  },
+  {
+    "id": "FAM42-secretariat",
+    "role": "secretariat",
+    "group": "Familles",
+    "title": "Familles et sorties",
+    "route": "Accueil → Familles et sorties",
+    "handler": "familles.js"
+  },
+  {
+    "id": "FAM42-direction",
+    "role": "direction",
+    "group": "Familles",
+    "title": "Familles et sorties",
+    "route": "Accueil → Familles et sorties",
+    "handler": "familles.js"
   }
 ]

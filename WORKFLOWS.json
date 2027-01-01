@@ -710,5 +710,13 @@
     "service": "Établissement",
     "traitement": "edu_referentiel",
     "validationServeur": true
+  },
+  {
+    "id": "FAM42",
+    "entree": "Accueil → Ma famille ou Familles et sorties",
+    "action": "Configurer les liens par enfant, gérer les consignes, contrôler les remises et suivre les urgences",
+    "service": "Famille, secrétariat délégué et direction",
+    "traitement": "edu_famille",
+    "validationServeur": true
   }
 ]
