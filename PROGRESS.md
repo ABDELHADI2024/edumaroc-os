@@ -1,3 +1,7 @@
+## [V15.3 · Permissions ciblées](V15.3.md)
+
+51 contrôles locaux réussis. Portées classe et enfant pour Planning, Cours et Notes avec opérations limitées. Recette des e-mails réels en attente.
+
 ## [V15.2 · Provisionnement](V15.2.md)
 
 50 contrôles SQL locaux réussis. Invitation et activation raccordées, envoi réel à valider. Portées fines encore bloquées. Production bloquée.

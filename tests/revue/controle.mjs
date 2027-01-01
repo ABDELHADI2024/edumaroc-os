@@ -149,9 +149,32 @@ if(!process.argv.includes('--bridge')){
 }
 if(!process.argv.includes('--bridge')){
  await test('portée fine non prise en charge refusée',async()=>{
+  await db.exec("delete from edu_cfg12.role_assignments where profil='agdal-enseignant'")
   await call('config12','creer_role',{nom:'Classe limitée',base_role:'enseignant'})
   await call('config12','attribuer_role',{ref:3,profil:T,portee:'classe',valeur:String(c)})
-  await assert.rejects(()=>call('notes','lire',{},T),e=>e.code==='42501')
+  assert.equal((await call('notes','lire',{},T)).notes.length,0)
+  await assert.rejects(()=>call('notes','saisir',{},T),e=>e.code==='42501')
+  await call('config12','ajouter_permission',{ref:3,action:'consulter',portee:'classe'})
+  const result=await call('notes','lire',{},T)
+  assert(result.notes.every(n=>String(n.identite)===String(i)))
+  await assert.rejects(()=>call('finance','lire',{},T),e=>e.code==='42501')
+ })
+}
+if(!process.argv.includes('--bridge')){
+ await test('saisie limitée à un enfant et contexte filtré',async()=>{
+  await db.exec("delete from edu_cfg12.role_assignments where profil='agdal-enseignant'")
+  await call('config12','creer_role',{nom:'Suivi enfant',base_role:'enseignant'})
+  const role=(await sql("select id from edu_cfg12.roles where nom='Suivi enfant'"))[0].id
+  for(const action of ['consulter','modifier'])await call('config12','ajouter_permission',{ref:role,action,portee:'enfant'})
+  await call('config12','attribuer_role',{ref:role,profil:T,portee:'enfant',valeur:String(i)})
+  const other=(await sql("select identite from edu_demo.parcours41 where classe=$1 and identite<>$2 and sortie is null limit 1",[c,i]))[0].identite
+  await call('notes','creer_evaluation',{classe:c,matiere_code:'MATH',periode:'QA153',bareme:20,coefficient:1})
+  const ref=(await sql("select id from edu_notes7.evaluations where periode='QA153'"))[0].id
+  await call('notes','saisir',{ref, enfant:i,statut:'note',valeur:12},T)
+  await assert.rejects(()=>call('notes','saisir',{ref,enfant:other,statut:'note',valeur:12},T),e=>e.code==='42501')
+  const ctx=await call('contexte','lire',{},T)
+  assert(ctx.eleves.every(e=>String(e.id)===String(i)))
+  assert((await call('notes','lire',{},T)).notes.every(n=>String(n.identite)===String(i)))
  })
 }
 console.log('RESULT',passed,failed)
