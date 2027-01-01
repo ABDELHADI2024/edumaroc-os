@@ -807,5 +807,13 @@
     "traitement": "Même site, écriture direction uniquement",
     "service": "edu_dossiers",
     "validationServeur": true
+  },
+  {
+    "id": "DIR48",
+    "entree": "Accueil → Qualite des donnees",
+    "action": "Qualite des donnees",
+    "traitement": "Direction uniquement · lecture des liens, mandats et documents",
+    "service": "edu_dossiers",
+    "validationServeur": true
   }
 ]

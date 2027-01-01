@@ -18,7 +18,7 @@ V4.3 · Dossier scolaire et parcours académique. Peut être repris après livra
 
 ## Suite proposée
 
-- V4.8 · Contrôles de cohérence
+- V4.8 · Contrôles de cohérence · tranche 1 (liens Auth, mandats, documents, DIR48) livrée sur opencode/v4-8-coherence
 
 - V5 · Classes, matières, salles et emplois du temps
 - V6 · Devoirs et corrections

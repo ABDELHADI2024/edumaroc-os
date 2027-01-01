@@ -724,5 +724,12 @@
     "donnees": "Même site, écriture direction uniquement",
     "destinataire": "surveillance",
     "lecture": "edu_dossiers"
+  },
+  {
+    "id": "DIR48",
+    "producteur": "Établissement",
+    "donnees": "Direction uniquement · lecture des liens, mandats et documents",
+    "destinataire": "direction",
+    "lecture": "edu_dossiers"
   }
 ]

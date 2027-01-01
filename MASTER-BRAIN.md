@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V4.8 · Intégrité et cohérence (mode série)
+
+Base develop 504afa8, branche opencode/v4-8-coherence. Tranche 1 livrée : audit des liens Auth, mandats par enfant et documents (schéma edu_audit48, migration écrite non appliquée), écran Direction → Qualité des données (DIR48) avec vue générale, anomalies, détail et révocation journalisée. Parcours et limites dans RECETTE-V48.md, point de reprise dans docs/livraisons/V4.8/REPRISE.md. Tests locaux node tests.cjs RÉUSSI ; SQL et navigateur NON TESTÉS sur edumaroc-dev sans accès dashboard. V4.3 reste reportée.
+
 ## 1er janvier 2027 · V4.5 à V4.7 · Développement
 
 Voir RECETTE-V47.md et Rapport-EduMaroc-V47.html. Ouvrir EduMaroc-Connecte.html. P24 et E32 utilisent les mandats actifs et le stockage privé. Le transfert passe par les deux directions et conserve la source. La fusion est logique et réversible pendant sept jours. Conserver le design et les parcours historiques, la séparation par site et les contrôles serveur. V4.3 reste reportée. Les notes suivantes sont historiques.

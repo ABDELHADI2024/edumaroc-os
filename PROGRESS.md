@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V4.8 · Tranche 1 (mode série)
+
+Voir RECETTE-V48.md et docs/livraisons/V4.8/REPRISE.md. Branche opencode/v4-8-coherence issue de develop 504afa8. Migration 202701010015_audit_liens_mandats_documents_v48.sql écrite, non appliquée au DEV partagé ; écran DIR48 et catalogue régénéré ; node tests.cjs RÉUSSI. SQL et navigateur NON TESTÉS sur edumaroc-dev. Tranches suivantes : invariants fiches/classes/places/soldes, V4.5, V4.6, V4.7, règles versionnées. V4.3 reportée.
+
 ## 1er janvier 2027 · V4.5 à V4.7 · Développement
 
 Voir RECETTE-V47.md et Rapport-EduMaroc-V47.html. Ouvrir EduMaroc-Connecte.html. P24 et E32 utilisent les mandats actifs et le stockage privé. Le transfert passe par les deux directions et conserve la source. La fusion est logique et réversible pendant sept jours. Conserver le design et les parcours historiques, la séparation par site et les contrôles serveur. V4.3 reste reportée. Les notes suivantes sont historiques.

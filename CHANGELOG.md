@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V4.8 · Tranche 1
+
+Audit des liens Auth, mandats par enfant et documents : schéma edu_audit48 (7 fonctions bornées au site et à auth.uid()), écran Qualité des données DIR48 dans dossiers47.js, route et catalogs régénérés, tests de cohérence V4.8 dans tests.cjs, recette RECETTE-V48.md et point de reprise docs/livraisons/V4.8/REPRISE.md. Aucune application au DEV partagé ni déploiement.
+
 ## 1er janvier 2027 · V4.5 à V4.7 · Développement
 
 Voir RECETTE-V47.md et Rapport-EduMaroc-V47.html. Ouvrir EduMaroc-Connecte.html. P24 et E32 utilisent les mandats actifs et le stockage privé. Le transfert passe par les deux directions et conserve la source. La fusion est logique et réversible pendant sept jours. Conserver le design et les parcours historiques, la séparation par site et les contrôles serveur. V4.3 reste reportée. Les notes suivantes sont historiques.

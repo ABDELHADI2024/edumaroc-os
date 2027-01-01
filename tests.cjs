@@ -64,3 +64,24 @@ assert(visit('direction',0,'bilan').includes('1 h'))
 assert(!visit('parent',1,'absences/S3').includes('Présence vérifiée'))
 console.log('Appel, doublons, restriction, complément, refus, acceptation, annulation et statistiques OK')
 })()`,ctx).catch(e=>{console.error(e);process.exitCode=1})
+
+// --- V4.8 · cohérence des catalogs, migration d'audit et fonctions frontend (hors VM) ---
+for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  const j=JSON.parse(fs.readFileSync(f,'utf8'))
+  const d48=j.find(x=>x.id==='DIR48')
+  assert(d48,'DIR48 absent de '+f)
+  if(d48.role||d48.profil||d48.destinataire)assert((d48.role||d48.profil||d48.destinataire)==='direction','DIR48 pas direction dans '+f)
+  if(d48.validationServeur!==undefined)assert(d48.validationServeur===true,'DIR48 sans contrôle serveur')
+}
+assert(fs.existsSync('supabase/migrations/202701010015_audit_liens_mandats_documents_v48.sql'),'migration V4.8 absente')
+const sql=fs.readFileSync('supabase/migrations/202701010015_audit_liens_mandats_documents_v48.sql','utf8')
+for(const fn of ['audit_auth_profils','audit_mandats_enfant','audit_documents','detail_enfant','revoquer_mandat_enfant','reactiver_mandat_enfant','revoquer_lien_document']){
+  assert(sql.includes('edu_audit48.'+fn),'fonction '+fn+' absente de la migration')
+}
+assert(fs.existsSync('dossiers47.js'),'dossiers47.js absent')
+const d47=fs.readFileSync('dossiers47.js','utf8')
+for(const fn of ['audit47','page48','detailEnfant48','renderAnomalies48']){
+  assert(d47.includes('function '+fn),'fonction '+fn+' absente de dossiers47.js')
+}
+assert(!d47.includes('prompt('),'prompt natif interdit dans dossiers47.js')
+console.log('V4.8 · catalogs, migration et fonctions audit OK')

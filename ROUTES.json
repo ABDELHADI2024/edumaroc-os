@@ -836,5 +836,14 @@
     "route": "Accueil → Comparaison en lecture",
     "handler": "dossiers47.js",
     "mode": "fusion"
+  },
+  {
+    "id": "DIR48",
+    "role": "direction",
+    "group": "Dossiers",
+    "title": "Qualite des donnees",
+    "route": "Accueil → Qualite des donnees",
+    "handler": "dossiers47.js",
+    "mode": "audit"
   }
 ]

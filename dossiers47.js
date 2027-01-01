@@ -1,7 +1,7 @@
-const titles47={docs:'Documents',trans:'Transferts',fusion:'Doublons et fusion'}
+const titles47={docs:'Documents',trans:'Transferts',fusion:'Doublons et fusion',audit:'Qualite des donnees'}
 function home47(){
  const role=data.role
- const items=role==='direction'?['docs','trans','fusion']:role==='surveillance'?['fusion']:['parent','eleve'].includes(role)?['docs','trans']:[]
+ const items=role==='direction'?['docs','trans','fusion','audit']:role==='surveillance'?['fusion']:['parent','eleve'].includes(role)?['docs','trans']:[]
  return items.length?section('Dossiers et démarches',items.map(m=>btn(m==='docs'?({parent:'Documents de mes enfants',eleve:'Mes documents'}[role]||'Documents et archivage'):titles47[m],"run(()=>page47('"+m+"'))")).join(' ')):''
 }
 const form47=(fields,body)=>'<form class="ins case47">'+Object.entries(fields).filter(([,v])=>v!=null).map(([k,v])=>hidden421(k,v)).join('')+body+'</form>'
@@ -45,6 +45,7 @@ function fusion47(r,admin){
 }
 async function page47(mode,op='lire',x={}){
  const s=session,key=token
+ if(mode==='audit')return page48(op,x)
  const rpc=(op,x)=>send('/rest/v1/rpc/edu_dossiers',{mode,op,x},key)
  let r
  const file=x.fichier
@@ -83,6 +84,93 @@ async function page47(mode,op='lire',x={}){
  start421(mode,titles47[mode])
  $('screen').innerHTML='<h1>'+titles47[mode]+'</h1>'+({docs:docs47,trans:trans47,fusion:fusion47})[mode](r,data.role==='direction')
  if(op!=='lire')notify('Opération enregistrée')
+}
+const reason48='<label>Motif de la décision<input required maxlength="300" name="motif"></label>'
+const choixEnfant48=enfants=>'<label>Enfant<select required name="identite"><option value="">Choisir</option>'+enfants.map(a=>'<option value="'+a.id+'">'+esc(a.nom||'')+' · '+esc(a.matricule||'')+'</option>').join('')+'</select></label>'
+const badgeEtat48=(actif,suspendu)=>suspendu?'<i class=wait>Suspendu</i>':actif?'<i>Actif</i>':'<i class=wait>Inactif</i>'
+function audit47(r,admin,op){
+  const auth=r.auth||{},docs=r.documents||{}
+  let html=section('Vue générale',
+    line('Comptes Auth sans profil',(auth.auth_sans_profil||[]).length)+
+    line('Profils sans compte Auth',(auth.profils_sans_auth||[]).length)+
+    line('Profils e-mail non confirmé',(auth.profils_email_non_confirme||[]).length)+
+    line('Documents orphelins',(docs.documents_orphelins||[]).length)+
+    line('Documents sans version',(docs.documents_sans_version||[]).length)+
+    line('Brouillons exposés',(docs.brouillons_visibles||[]).length)+
+    line('Documents d’enfants archivés',(docs.documents_enfants_archives||[]).length))
+  html+=section('Anomalies',renderAnomalies48(auth,docs))
+  if(r.detail)html+=section('Détail · '+esc(r.detail.identite.matricule)+' · '+esc(r.detail.identite.site),detailEnfant48(r.detail,admin))
+  if(admin)html+=section('Détail d’un enfant',form47({},choixEnfant48(r.enfants||[])+action31('Voir le détail','detail')))
+  return html
+}
+function renderAnomalies48(auth,docs){
+  let a=''
+  const groups=[
+    ['Comptes Auth sans profil',auth.auth_sans_profil,z=>line(esc(z.email),'créé '+date33(z.cree)+' · confirmé '+!!z.confirme)],
+    ['Profils sans compte Auth',auth.profils_sans_auth,z=>line(esc(z.email),z.fonction+' · '+z.site)],
+    ['Profils e-mail non confirmé',auth.profils_email_non_confirme,z=>line(esc(z.email),z.fonction+' · '+z.site)],
+    ['Documents orphelins',docs.documents_orphelins,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)],
+    ['Documents sans version',docs.documents_sans_version,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)],
+    ['Brouillons exposés aux familles',docs.brouillons_visibles,z=>line(esc(z.titre),'réf. '+z.student_ref)],
+    ['Documents d’enfants archivés',docs.documents_enfants_archives,z=>line(esc(z.titre),'réf. '+z.student_ref+' · '+z.status)]
+  ]
+  for(const [t,rows,fn] of groups)if(rows&&rows.length)a+='<h4>'+t+'</h4>'+rows.map(fn).join('')
+  return a||'<p>Aucune anomalie détectée sur ce site.</p>'
+}
+function detailEnfant48(d,admin){
+  const a=d.auth||{}
+  let h=line('Matricule',esc(d.identite.matricule))+line('Site',esc(d.identite.site))+line('Archive',d.identite.archive?'Oui':'Non')
+  h+=line('Compte Parent lié',a.lien_auth?esc(a.email||''):'Aucun')
+  if(a.lien_auth)h+=line('Adresse confirmée',a.confirme?'Oui':'Non')
+  h+='<h4>Mandats par enfant</h4>'
+  h+=(d.mandats&&d.mandats.length?d.mandats.map(m=>{
+    let act=admin?(m.suspendu?form47({lien:m.id,identite:d.identite.id},reason48+action31('Réactiver le mandat','reactiver_mandat',false)):
+      form47({lien:m.id,identite:d.identite.id},reason48+action31('Révoquer le mandat','revoquer_mandat',false))):''
+    return '<article>'+line(m.adulte,m.relation+' · '+(m.droits||[]).join(', '))+badgeEtat48(m.actif,m.suspendu)+
+      (m.compte_connecte?'<span>Compte connecté</span>':'<span>Aucun compte</span>')+
+      (m.fin?line('Échéance',date33(m.fin)):'')+act+'</article>'
+  }).join(''):'<p>Aucun mandat enregistré.</p>')
+  h+='<h4>Documents</h4>'
+  h+=(d.documents&&d.documents.length?d.documents.map(doc=>
+    '<article>'+line(doc.titre,doc.status+' · '+doc.confidentialite)+
+    (doc.version_courante?'<span>Version courante présente</span>':'<span>Aucune version courante</span>')+
+    line('Mis à jour',date33(doc.mis_a_jour))+'</article>').join(''):'<p>Aucun document.</p>')
+  return h
+}
+async function page48(op='lire',x={}){
+  const s=session,key=token
+  const rpc=(fn,args)=>send('/rest/v1/rpc/'+fn,args||{},key)
+  const ok=()=>data.role==='direction'
+  if(op!=='lire'&&op!=='detail'&&!ok())throw Error('Accès réservé à la direction')
+  if(['revoquer_mandat','revoquer_document'].includes(op)&&!confirm('Confirmer cette révocation ?'))return
+  let r={}
+  try{
+    if(op==='lire'){
+      const [auth,docRes,dossier]=await Promise.all([
+        rpc('edu_audit48.audit_auth_profils',{}),
+        rpc('edu_audit48.audit_documents',{}),
+        rpc('edu_dossiers',{mode:'docs',op:'lire',x:{}})
+      ])
+      r.auth=auth;r.documents=docRes;r.enfants=dossier.enfants||[]
+    } else if(op==='detail'){
+      r.detail=await rpc('edu_audit48.detail_enfant',{identite:x.identite})
+    } else if(op==='revoquer_mandat'){
+      await rpc('edu_audit48.revoquer_mandat_enfant',{lien:x.lien,motif:x.motif})
+      r.detail=await rpc('edu_audit48.detail_enfant',{identite:x.identite})
+      notify('Mandat révoqué · accès documentaire suspendu')
+    } else if(op==='reactiver_mandat'){
+      await rpc('edu_audit48.reactiver_mandat_enfant',{lien:x.lien,motif:x.motif})
+      r.detail=await rpc('edu_audit48.detail_enfant',{identite:x.identite})
+      notify('Mandat réactivé')
+    } else if(op==='revoquer_document'){
+      await rpc('edu_audit48.revoquer_lien_document',{user_id:x.user_id,student_ref:x.student_ref})
+      r.detail=await rpc('edu_audit48.detail_enfant',{identite:x.identite})
+      notify('Lien documentaire révoqué')
+    }
+  }catch(e){notify(e.message);throw e}
+  if(s!==session)return
+  start421('audit',titles47.audit)
+  $('screen').innerHTML='<h1>'+titles47.audit+'</h1>'+audit47(r,data.role==='direction',op)
 }
 let alerte47=null,veille47=false
 async function surveiller47(){

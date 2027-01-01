@@ -1,3 +1,7 @@
+## V4.8 · Tranche 1 · Contrôles
+
+`node tests.cjs` : 160 pages contrôlées, scénarios partagés et séparation des dossiers, appel, catalogue DIR48, migration et fonctions audit RÉUSSI. `python build.py` : RÉUSSI. Non testé : exécution SQL de edu_audit48 sur base isolée, scénarios navigateur DIR48 et révocation sur edumaroc-dev (accès dashboard absent). Voir RECETTE-V48.md.
+
 ## 1er janvier 2027 · V4.5 à V4.7 · Développement
 
 Voir RECETTE-V47.md et Rapport-EduMaroc-V47.html. Ouvrir EduMaroc-Connecte.html. P24 et E32 utilisent les mandats actifs et le stockage privé. Le transfert passe par les deux directions et conserve la source. La fusion est logique et réversible pendant sept jours. Conserver le design et les parcours historiques, la séparation par site et les contrôles serveur. V4.3 reste reportée. Les notes suivantes sont historiques.

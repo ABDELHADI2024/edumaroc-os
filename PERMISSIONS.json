@@ -724,5 +724,12 @@
     "action": "Comparaison en lecture",
     "portee": "Même site, écriture direction uniquement",
     "controleServeur": "edu_dossiers"
+  },
+  {
+    "id": "DIR48",
+    "profil": "direction",
+    "action": "Qualite des donnees",
+    "portee": "Direction uniquement · lecture des liens, mandats et documents",
+    "controleServeur": "edu_dossiers"
   }
 ]

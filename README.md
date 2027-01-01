@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V4.8 · Tranche 1 (mode série)
+
+Voir RECETTE-V48.md et docs/livraisons/V4.8/REPRISE.md. Branche opencode/v4-8-coherence, base develop 504afa8. `python build.py` puis `node tests.cjs` pour rejouer les contrôles locaux. La migration edu_audit48 est écrite mais non appliquée au DEV partagé ; aucun secret dans le dépôt. V4.3 reste reportée.
+
 ## 1er janvier 2027 · V4.5 à V4.7 · Développement
 
 Voir RECETTE-V47.md et Rapport-EduMaroc-V47.html. Ouvrir EduMaroc-Connecte.html. P24 et E32 utilisent les mandats actifs et le stockage privé. Le transfert passe par les deux directions et conserve la source. La fusion est logique et réversible pendant sept jours. Conserver le design et les parcours historiques, la séparation par site et les contrôles serveur. V4.3 reste reportée. Les notes suivantes sont historiques.
