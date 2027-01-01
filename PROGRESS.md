@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V13 · Super Admin, clients et abonnements (mode série)
+
+Voir RECETTE-V13.md et docs/livraisons/V13/REPRISE.md. Branche opencode/v13-superadmin issue de opencode/v12-config. Migration edu_saas13 écrite non appliquée, module saas13.js, route SA13. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS. Suite : V14 applications mobiles, V15 production.
+
 ## 1er janvier 2027 · V12 · Paramétrage et délégations (mode série)
 
 Voir RECETTE-V12.md et docs/livraisons/V12/REPRISE.md. Branche opencode/v12-config issue de opencode/v11-rh. Migration edu_cfg12 écrite non appliquée, module config12.js, route DIR12. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS. Suite : V13 Super Admin, V14 mobile, V15 production.

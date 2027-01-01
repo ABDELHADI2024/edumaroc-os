@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V13 · Super Admin, clients et abonnements (mode série)
+
+Branche opencode/v13-superadmin issue de opencode/v12-config. Migration 202701010026_saas_v13.sql écrite non appliquée, fonction public.edu_saas, clients, sites, abonnements, offres catalogue, facturation SaaS simulée, module saas13.js, route SA13. Recette RECETTE-V13.md, reprise docs/livraisons/V13/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.
+
 ## 1er janvier 2027 · V12 · Paramétrage et délégations (mode série)
 
 Branche opencode/v12-config issue de opencode/v11-rh. Migration 202701010025_config_v12.sql écrite non appliquée, fonction public.edu_config12, modules, rôles, permissions, assignations, identité visuelle, module config12.js, route DIR12. Recette RECETTE-V12.md, reprise docs/livraisons/V12/REPRISE.md. Tests locaux RÉUSSI ; SQL et navigateur NON TESTÉS.

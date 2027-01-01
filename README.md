@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V13 · Super Admin, clients et abonnements (mode série)
+
+Voir RECETTE-V13.md et docs/livraisons/V13/REPRISE.md. Branche opencode/v13-superadmin issue de opencode/v12-config. Rejouer python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs. Migration écrite non appliquée.
+
 ## 1er janvier 2027 · V12 · Paramétrage et délégations (mode série)
 
 Voir RECETTE-V12.md et docs/livraisons/V12/REPRISE.md. Branche opencode/v12-config issue de opencode/v11-rh. Rejouer python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs. Migration écrite non appliquée.

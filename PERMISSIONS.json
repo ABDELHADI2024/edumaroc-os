@@ -754,6 +754,13 @@
     "controleServeur": "edu_services"
   },
   {
+    "id": "SA13",
+    "profil": "super_admin",
+    "action": "Console Super Admin",
+    "portee": "Plateforme · aucun accès métier automatique",
+    "controleServeur": "edu_saas"
+  },
+  {
     "id": "DIR12",
     "profil": "direction",
     "action": "Paramétrage et délégations",

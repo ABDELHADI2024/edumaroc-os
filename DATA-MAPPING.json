@@ -754,6 +754,13 @@
     "lecture": "edu_services"
   },
   {
+    "id": "SA13",
+    "producteur": "Super Admin",
+    "donnees": "Clients, sites, abonnements, offres et facturation SaaS simulée",
+    "destinataire": "super_admin",
+    "lecture": "edu_saas"
+  },
+  {
     "id": "DIR12",
     "producteur": "Direction",
     "donnees": "Catalogue de modules, rôles, permissions et identité visuelle",

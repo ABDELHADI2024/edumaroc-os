@@ -841,6 +841,14 @@
     "validationServeur": true
   },
   {
+    "id": "SA13",
+    "entree": "Accueil → Console Super Admin",
+    "action": "Console Super Admin",
+    "traitement": "Clients, établissements et abonnements",
+    "service": "edu_saas",
+    "validationServeur": true
+  },
+  {
     "id": "DIR12",
     "entree": "Accueil → Paramétrage et délégations",
     "action": "Paramétrage et délégations",

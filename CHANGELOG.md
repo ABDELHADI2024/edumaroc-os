@@ -1,3 +1,7 @@
+## 1er janvier 2027 · V13 · Super Admin et abonnements
+
+Schéma edu_saas13, fonction public.edu_saas, clients, sites, abonnements, offres catalogue, facturation SaaS simulée, module saas13.js, route SA13. Migration écrite non appliquée.
+
 ## 1er janvier 2027 · V12 · Paramétrage et délégations
 
 Schéma edu_cfg12, fonction public.edu_config12, modules, rôles, permissions, assignations, identité visuelle, module config12.js, route DIR12. Migration écrite non appliquée.

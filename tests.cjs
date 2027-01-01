@@ -205,3 +205,14 @@ for(const t of ['edu_cfg12.roles','edu_cfg12.role_permissions','public.edu_confi
 }
 assert(fs.readFileSync('config12.js','utf8').includes('function page12'),'page12 absente')
 console.log('V12 · paramétrage et délégations OK')
+
+// --- V13 · Super Admin ---
+for(const id of ['SA13'])for(const f of ['ROUTES.json','PERMISSIONS.json','DATA-MAPPING.json','WORKFLOWS.json']){
+  assert(JSON.parse(fs.readFileSync(f,'utf8')).some(x=>x.id===id),id+' absent de '+f)
+}
+const sql13=fs.readFileSync('supabase/migrations/202701010026_saas_v13.sql','utf8')
+for(const t of ['edu_saas13.clients','edu_saas13.sites','public.edu_saas','edu_saas13.est_super_admin']){
+  assert(sql13.includes(t),'référence '+t+' absente de la migration V13')
+}
+assert(fs.readFileSync('saas13.js','utf8').includes('function page13'),'page13 absente')
+console.log('V13 · Super Admin et abonnements OK')

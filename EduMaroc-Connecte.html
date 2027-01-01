@@ -34,7 +34,7 @@ let s=session,result=await send('/rest/v1/rpc/edu_assiduite',{op,payload})
 if(s!==session)return
 data=result;if(op!='lire'){view='dossiers';filter='';notify('Enregistré dans Supabase')}draw()
 }
-function refresh(){run(()=>Object.hasOwn(titles47,view)?page47(view):view==='organisation'?page51():view==='affectations'?page52():view==='planning'?page53():view==='cours'?page6():view==='notes'?page7():view==='finance'?page8():view==='communication'?page9():view==='services'?page10():view==='rh'?page11():view==='config'?page12():view==='options'?options421():view==='tickets'?requests421():view==='health'?open44():view=='familles'?family42():view=='directory'?directory41():view=='inscriptions'?admissions():sync())}
+function refresh(){run(()=>Object.hasOwn(titles47,view)?page47(view):view==='organisation'?page51():view==='affectations'?page52():view==='planning'?page53():view==='cours'?page6():view==='notes'?page7():view==='finance'?page8():view==='communication'?page9():view==='services'?page10():view==='rh'?page11():view==='config'?page12():view==='saas'?page13():view==='options'?options421():view==='tickets'?requests421():view==='health'?open44():view=='familles'?family42():view=='directory'?directory41():view=='inscriptions'?admissions():sync())}
 function logout(){let old=token;login();send('/auth/v1/logout?scope=local',{},old).catch(()=>notify('Session locale fermée. Déconnexion distante non confirmée.'))}
 function draw(){
 dirty=false;epoch++
@@ -59,7 +59,7 @@ if(view=='communication'){page9();return}
 if(view=='services'){page10();return}
 if(view=='rh'){page11();return}
 if(view=='accueil'){
-body=home51()+home6()+home7()+home8()+home9()+home10()+home11()+home12()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
+body=home51()+home6()+home7()+home8()+home9()+home10()+home11()+home12()+home13()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
 }else if(view=='appel')body=roll()
 else if(view=='bilan')body='<h1>Par élève</h1>'+eleves.map(x=>stats(active.filter(y=>y.numero==x.numero),esc(x.nom))).join('')+btn('Imprimer','window.print()')
 else{
@@ -90,7 +90,7 @@ document.addEventListener('submit',ev=>{
 ev.preventDefault();let f=ev.target,o=Object.fromEntries(new FormData(f))
 run(async()=>{
 if(f.classList.contains('case47'))return page47(view,ev.submitter.value,o)
-if(f.classList.contains('org51'))return view==='affectations'?page52(ev.submitter.value,o):view==='planning'?page53(ev.submitter.value,o):view==='cours'?page6(ev.submitter.value,o):view==='notes'?page7(ev.submitter.value,o):view==='finance'?page8(ev.submitter.value,o):view==='communication'?page9(ev.submitter.value,o):view==='services'?page10(ev.submitter.value,o):view==='rh'?page11(ev.submitter.value,o):view==='config'?page12(ev.submitter.value,o):page51(ev.submitter.value,o)
+if(f.classList.contains('org51'))return view==='affectations'?page52(ev.submitter.value,o):view==='planning'?page53(ev.submitter.value,o):view==='cours'?page6(ev.submitter.value,o):view==='notes'?page7(ev.submitter.value,o):view==='finance'?page8(ev.submitter.value,o):view==='communication'?page9(ev.submitter.value,o):view==='services'?page10(ev.submitter.value,o):view==='rh'?page11(ev.submitter.value,o):view==='config'?page12(ev.submitter.value,o):view==='saas'?page13(ev.submitter.value,o):page51(ev.submitter.value,o)
 if(f.classList.contains('config421'))return submit421(f,o,ev.submitter?.value)
 if(f.classList.contains('health44'))return submit44(f,o,ev.submitter?.value)
 if(f.classList.contains('form42'))return submit42(f,o,ev.submitter?.value)
@@ -139,7 +139,7 @@ function downloadProof(id){run(async()=>{
 })}
 document.addEventListener('input',e=>{if(e.target.form)dirty=true})
 async function poll(){
- if(Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||view==='communication'||view==='services'||view==='rh'||view==='config'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
+ if(Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||view==='communication'||view==='services'||view==='rh'||view==='config'||view==='saas'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
  let stamp=epoch,s=session
  pending=true
  try{
@@ -1525,6 +1525,41 @@ function nav12(){
  if(data.role==='direction')pages.push(['organisation','Organisation'],['affectations','Affectations'],['planning','Planning'],['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'],['bilan','Par élève'])
  else if(data.role==='enseignant')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['appel','Faire l’appel'])
  else if(data.role==='parent'||data.role==='eleve')pages.push(['cours','Cours et devoirs'],['notes','Notes'],['finance','Finance'])
+ return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
+}
+
+function home13(){
+ return ['super_admin'].includes(data.role)?section('Console Super Admin','<p>Clients, établissements, abonnements et responsables initiaux.</p>'+btn('Ouvrir','run(()=>page13())','primary')):''
+}
+function page13(op='lire',o={}){
+ const s=session
+ return run(async()=>{
+  const r=await send('/rest/v1/rpc/edu_saas',{op,payload:o})
+  if(s!==session)return
+  view='saas';draw13(r)
+ })
+}
+function draw13(r){
+ $('tabs').innerHTML=nav13()
+ let h='<h1>Console Super Admin · EduMaroc OS</h1>'+
+  section('Clients',(r.clients||[]).map(c=>'<article>'+line(c.nom,c.type_client+' · '+(c.actif?'Actif':'Inactif')+(c.couleur_primaire?' · couleur '+c.couleur_primaire:''))+'</article>').join('')||'<p>Aucun client.</p>')+
+  section('Créer un client',formOrg51(
+   '<label>Nom<input required maxlength=120 name=nom></label><label>Type<select name=type_client><option>ecole</option><option>groupe</option></select></label>'+
+   '<label>Logo<input name=logo_url></label><label>Couleur primaire<input type=color name=couleur_primaire></label>'+motif51,action31('Créer le client','creer_client')))+
+  section('Établissements',(r.sites||[]).map(s=>'<article>'+line(s.nom,s.code+' · client '+s.client_nom+(s.responsable_initial?' · responsable '+s.responsable_initial:''))+'</article>').join('')||'<p>Aucun établissement.</p>')+
+  section('Créer un établissement',formOrg51(
+   '<label>Client n°<input required type=number name=client></label><label>Nom<input required maxlength=120 name=nom></label><label>Code<input required name=code></label>'+
+   '<label>Responsable initial (identité)<input type=number name=responsable_initial></label>'+motif51,action31('Créer le site','creer_site')))+
+  section('Abonnements',(r.abonnements||[]).map(a=>'<article>'+line('Client '+a.client,a.plan+' · '+(a.modules||[]).join(', ')+' · '+a.etat)+'<small>'+date51(a.date_debut)+' → '+date51(a.date_fin)+'</small></article>').join('')||'<p>Aucun abonnement.</p>')+
+  section('Créer un abonnement',formOrg51(
+   '<label>Client n°<input required type=number name=client></label><label>Plan<select name=plan><option>decouverte</option><option>standard</option><option>premium</option></select></label>'+
+   '<label>Modules (séparés par des virgules)<input name=modules></label><label>Date début<input type=date name=date_debut></label><label>Date fin<input type=date name=date_fin></label>'+motif51,action31('Créer l\'abonnement','creer_abonnement')))+
+  section('Facturation SaaS (simulée)',(r.facturation_saas||[]).map(f=>'<article>'+line(f.reference,f.periode+' · '+f.montant_cents/100+' MAD · '+f.etat)+'<small>'+date51(f.echeance)+' · '+(f.note||'')+'</small></article>').join('')||'<p>Aucune facture SaaS.</p>')+
+  section('Activation des sites',(r.activation||[]).map(a=>'<article>'+line('Site '+a.site,a.actif?'Activé':'Inactif')+' · '+date51(a.actif_le)+'</article>').join('')||'<p>Aucun site activé.</p>')
+ $('screen').innerHTML=h
+}
+function nav13(){
+ let pages=[['accueil','Accueil'],['dossiers','Registre'],['saas','Console Super Admin'],['communication','Messages']]
  return pages.map(([v,t])=>btn(t,"go('"+v+"')",view===v?'primary':'')).join('')
 }
 

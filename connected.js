@@ -27,7 +27,7 @@ let s=session,result=await send('/rest/v1/rpc/edu_assiduite',{op,payload})
 if(s!==session)return
 data=result;if(op!='lire'){view='dossiers';filter='';notify('Enregistré dans Supabase')}draw()
 }
-function refresh(){run(()=>Object.hasOwn(titles47,view)?page47(view):view==='organisation'?page51():view==='affectations'?page52():view==='planning'?page53():view==='cours'?page6():view==='notes'?page7():view==='finance'?page8():view==='communication'?page9():view==='services'?page10():view==='rh'?page11():view==='config'?page12():view==='options'?options421():view==='tickets'?requests421():view==='health'?open44():view=='familles'?family42():view=='directory'?directory41():view=='inscriptions'?admissions():sync())}
+function refresh(){run(()=>Object.hasOwn(titles47,view)?page47(view):view==='organisation'?page51():view==='affectations'?page52():view==='planning'?page53():view==='cours'?page6():view==='notes'?page7():view==='finance'?page8():view==='communication'?page9():view==='services'?page10():view==='rh'?page11():view==='config'?page12():view==='saas'?page13():view==='options'?options421():view==='tickets'?requests421():view==='health'?open44():view=='familles'?family42():view=='directory'?directory41():view=='inscriptions'?admissions():sync())}
 function logout(){let old=token;login();send('/auth/v1/logout?scope=local',{},old).catch(()=>notify('Session locale fermée. Déconnexion distante non confirmée.'))}
 function draw(){
 dirty=false;epoch++
@@ -52,7 +52,7 @@ if(view=='communication'){page9();return}
 if(view=='services'){page10();return}
 if(view=='rh'){page11();return}
 if(view=='accueil'){
-body=home51()+home6()+home7()+home8()+home9()+home10()+home11()+home12()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
+body=home51()+home6()+home7()+home8()+home9()+home10()+home11()+home12()+home13()+home47()+home421()+(data.modules?.assiduite===false?'':section('Suivi des présences','<small>SUPABASE · DONNÉES DE TEST</small><p>'+({enseignant:'Choisissez une séance et renseignez chaque élève.',surveillance:'Contrôlez les signalements, puis examinez les justificatifs.',parent:'Consultez et justifiez les absences de votre enfant.',eleve:'Retrouvez vos absences et retards confirmés.',direction:'Suivez les événements confirmés de la classe.'})[role]+'</p>'+btn(pages[2]?.[1]||'Voir le registre',"go('"+(pages[2]?.[0]||'dossiers')+"')"),'hero'))+(role=='eleve'?section('Scolarité',btn('Mes inscriptions','run(()=>admissions())','primary')):section('Inscriptions · 2027 / 2028',btn(['enseignant','surveillance'].includes(role)?'Secrétariat sur délégation':'Préinscriptions','run(()=>admissions())','primary')))+(data.modules?.assiduite===false?'':stats(active)+section('Derniers événements',lignes.slice(0,4).map(display).join('')||'Aucun événement pour le moment.'))
 }else if(view=='appel')body=roll()
 else if(view=='bilan')body='<h1>Par élève</h1>'+eleves.map(x=>stats(active.filter(y=>y.numero==x.numero),esc(x.nom))).join('')+btn('Imprimer','window.print()')
 else{
@@ -83,7 +83,7 @@ document.addEventListener('submit',ev=>{
 ev.preventDefault();let f=ev.target,o=Object.fromEntries(new FormData(f))
 run(async()=>{
 if(f.classList.contains('case47'))return page47(view,ev.submitter.value,o)
-if(f.classList.contains('org51'))return view==='affectations'?page52(ev.submitter.value,o):view==='planning'?page53(ev.submitter.value,o):view==='cours'?page6(ev.submitter.value,o):view==='notes'?page7(ev.submitter.value,o):view==='finance'?page8(ev.submitter.value,o):view==='communication'?page9(ev.submitter.value,o):view==='services'?page10(ev.submitter.value,o):view==='rh'?page11(ev.submitter.value,o):view==='config'?page12(ev.submitter.value,o):page51(ev.submitter.value,o)
+if(f.classList.contains('org51'))return view==='affectations'?page52(ev.submitter.value,o):view==='planning'?page53(ev.submitter.value,o):view==='cours'?page6(ev.submitter.value,o):view==='notes'?page7(ev.submitter.value,o):view==='finance'?page8(ev.submitter.value,o):view==='communication'?page9(ev.submitter.value,o):view==='services'?page10(ev.submitter.value,o):view==='rh'?page11(ev.submitter.value,o):view==='config'?page12(ev.submitter.value,o):view==='saas'?page13(ev.submitter.value,o):page51(ev.submitter.value,o)
 if(f.classList.contains('config421'))return submit421(f,o,ev.submitter?.value)
 if(f.classList.contains('health44'))return submit44(f,o,ev.submitter?.value)
 if(f.classList.contains('form42'))return submit42(f,o,ev.submitter?.value)
@@ -132,7 +132,7 @@ function downloadProof(id){run(async()=>{
 })}
 document.addEventListener('input',e=>{if(e.target.form)dirty=true})
 async function poll(){
- if(Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||view==='communication'||view==='services'||view==='rh'||view==='config'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
+ if(Object.hasOwn(titles47,view)||view==='organisation'||view==='affectations'||view==='planning'||view==='cours'||view==='notes'||view==='finance'||view==='communication'||view==='services'||view==='rh'||view==='config'||view==='saas'||["options","tickets","health"].includes(view)||view=="familles"||view=="directory"||view=="inscriptions"||!data||dirty||locked||pending||document.hidden)return
  let stamp=epoch,s=session
  pending=true
  try{

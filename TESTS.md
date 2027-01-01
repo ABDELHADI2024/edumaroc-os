@@ -1,3 +1,7 @@
+## V13 · Super Admin et abonnements · Contrôles
+
+python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs : **RÉUSSI**. Migration edu_saas et navigateur sur edumaroc-dev : **NON TESTÉ**. Voir RECETTE-V13.md et docs/livraisons/V13/REPRISE.md.
+
 ## V12 · Paramétrage et délégations · Contrôles
 
 python build.py, python build_connected.py, node tests.cjs, node tests/connected.cjs : **RÉUSSI**. Migration edu_cfg12 et navigateur sur edumaroc-dev : **NON TESTÉ**. Voir RECETTE-V12.md et docs/livraisons/V12/REPRISE.md.

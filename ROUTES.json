@@ -871,6 +871,14 @@
     "handler": "services10.js"
   },
   {
+    "id": "SA13",
+    "role": "super_admin",
+    "group": "Console",
+    "title": "Console Super Admin",
+    "route": "Accueil → Console Super Admin",
+    "handler": "saas13.js"
+  },
+  {
     "id": "DIR12",
     "role": "direction",
     "group": "Paramétrage",
