@@ -9,3 +9,7 @@ Ajout des profils Enseignant, Vie scolaire et Direction au parcours des absences
 ## V4.5 · Documents et archivage intelligent
 
 Ajout du cadrage V4.5, d'une interface documentaire autonome, des tables de métadonnées, versions et événements, d'un bucket Storage privé dédié et de politiques RLS/Storage. Le périmètre couvre les dossiers individuels et les archives générales. Le déploiement est en environnement de développement ; l'intégration dans les routes Parent/Élève et les tests multi-comptes restent à réaliser.
+
+## V4.7 · Doublons et fusion des dossiers
+
+Ajout de l'interface V4.7-doublons.html. Design et UI identiques à V4.5. Simulation locale de détection de doublons (nom + date de naissance + établissement) et fusion contrôlée de dossiers élèves.
