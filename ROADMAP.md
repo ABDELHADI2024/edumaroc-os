@@ -1,3 +1,7 @@
+## [V15.4 · Recette bloquée sur Auth](V15.4.md)
+
+Les tests simulés ne valident pas une connexion réelle. V16 en attente.
+
 ## [V15.3 · Permissions ciblées](V15.3.md)
 
 51 contrôles locaux réussis. Portées classe et enfant pour Planning, Cours et Notes avec opérations limitées. Recette des e-mails réels en attente.

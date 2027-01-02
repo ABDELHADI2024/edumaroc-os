@@ -1,0 +1,84 @@
+PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+PASS organisation lecture
+PASS affectations lecture
+PASS planning lecture
+PASS cours lecture
+PASS notes lecture
+PASS finance lecture
+PASS communication lecture
+PASS services lecture
+PASS rh lecture
+PASS config12 lecture
+PASS saas lecture
+PASS audit Auth + documents + mandats
+PASS audit refus Salé et Riad
+PASS suspension et reprise
+PASS contexte
+PASS référentiels
+PASS affectation
+PASS séance conflit publication
+PASS devoir et doublon de remise
+PASS correction privée
+PASS notes 13,33 et bulletin
+PASS facture 1000 - 100 - 300 - 600 MAD et rejeu
+PASS annonce classe et lecture parent
+PASS cantine et réinscription
+PASS RH contrat suspension
+PASS rôle délégation suspension
+PASS console client site abonnement suspension activation
+PASS organisation refus deux sites
+PASS affectations refus deux sites
+PASS planning refus deux sites
+PASS cours refus deux sites
+PASS notes refus deux sites
+PASS finance refus deux sites
+PASS communication refus deux sites
+PASS services refus deux sites
+PASS rh refus deux sites
+PASS config12 refus deux sites
+PASS saas refus deux sites
+PASS super admin hors métier
+PASS refus de modification après publication
+PASS révocation immédiate famille et réactivation
+PASS dernier mandat retiré, annonce et notification masquées
+PASS site sans activation puis direction hors site
+PASS abonnements futurs et expirés
+PASS abonnement sélectif et autre école indépendante
+PASS suspension sur dix RPC puis réactivation
+PASS délégation de consultation puis suspension
+PASS point interne sans accès direct
+PASS provisionnement et confirmation vérifiée
+PASS portée fine non prise en charge refusée
+PASS saisie limitée à un enfant et contexte filtré
+RESULT 51 0
+WEB OK agdal-direction audit
+WEB OK agdal-direction organisation
+WEB OK agdal-direction affectations
+WEB OK agdal-direction planning
+WEB OK agdal-direction cours
+WEB OK agdal-direction notes
+WEB OK agdal-direction finance
+WEB OK agdal-direction communication
+WEB OK agdal-direction services
+WEB OK agdal-direction rh
+WEB OK agdal-direction config
+WEB OK agdal-parent planning
+WEB OK agdal-parent cours
+WEB OK agdal-parent notes
+WEB OK agdal-parent finance
+WEB OK agdal-parent communication
+WEB OK agdal-parent services
+WEB OK agdal-eleve planning
+WEB OK agdal-eleve cours
+WEB OK agdal-eleve notes
+WEB OK agdal-eleve communication
+WEB OK agdal-eleve services
+WEB OK agdal-enseignant planning
+WEB OK agdal-enseignant cours
+WEB OK agdal-enseignant notes
+WEB OK sale-direction planning
+WEB OK sale-direction finance
+WEB OK plateforme saas
+ERREURS []
+PASS recovery simulated 360
+PASS recovery simulated 1440

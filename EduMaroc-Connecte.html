@@ -24,10 +24,37 @@ async function activate152(o){
  history.replaceState(null,'',location.pathname)
  invitation152=null;login();notify('Compte activé. Connectez-vous avec votre mot de passe.')
 }
+let recovery154=''
+if(typeof location!=='undefined'&&location.hash){
+ const params=new URLSearchParams(location.hash.slice(1))
+ if(params.get('type')==='recovery'){
+  recovery154=params.get('access_token')||''
+  history.replaceState(null,'',location.pathname)
+ }
+}
+function resetPanel154(){
+ if(recovery154)return section('Choisir un nouveau mot de passe','<form id="reset154"><label>Nouveau mot de passe<input type=password autocomplete=new-password minlength=12 required name=password></label><label>Confirmation<input type=password autocomplete=new-password required name=confirm></label>'+submit('Enregistrer le mot de passe')+'</form>')
+ return '<details><summary>Mot de passe oublié ?</summary><form id="recover154"><label>Adresse du compte<input name=email type=email autocomplete=email required></label>'+submit('Recevoir le lien')+'</form></details>'
+}
+async function recover154(o){
+ if(location.protocol!=='https:'&&!['localhost','127.0.0.1'].includes(location.hostname))throw Error('Ouvrez la page hébergée pour recevoir le lien.')
+ await send('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:o.email.trim()},'')
+ notify('Si ce compte existe, consultez votre messagerie.')
+}
+async function reset154(o){
+ if(!recovery154||o.password!==o.confirm||o.password.length<12)throw Error('Vérifiez la confirmation et les 12 caractères minimum.')
+ const key=recovery154
+ const r=await fetch(cfg.url+'/auth/v1/user',{method:'PUT',headers:{apikey:cfg.key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({password:o.password})})
+ if(!r.ok)throw Error('Lien expiré ou mot de passe refusé. Demandez un nouveau lien.')
+ recovery154=''
+ const closed=await send('/auth/v1/logout?scope=global',{},key).then(()=>true,()=>false)
+ login();notify(closed?'Mot de passe modifié. Reconnectez-vous.':'Mot de passe modifié. Fermeture distante à vérifier.')
+}
 function login(){
+contexte15={eleves:[],classes:[]};enfant15=''
 token='';data=null;alerte47=null;settings421=tickets421=health44=null;session++;clear41();reset42();resetIns();view='accueil';filter=''
 document.body.removeAttribute('style');$('head').innerHTML='<div class=logo>◈ EduMaroc OS</div><small>Revue V15 · Espace scolaire</small>';$('tabs').innerHTML=''
-$('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+(invitation152&&location.hash.includes('access_token=')?section('Activer votre compte','<form id=activation152><label>Nouveau mot de passe<input name=password type=password minlength=12 autocomplete=new-password required></label>'+submit('Activer le compte')+'</form>'):'')+activationForm()+familyAccess42()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
+$('screen').innerHTML='<div style="max-width:480px;margin:32px auto">'+section('Mon établissement','<p>Utilisez votre compte de test personnel. Votre école et vos droits seront déterminés à la connexion.</p><form id=login><label>Adresse de test<input name=email type=email autocomplete=username required></label><label>Mot de passe<input name=password type=password autocomplete=current-password required></label>'+submit('Se connecter')+'</form>')+resetPanel154()+(invitation152&&location.hash.includes('access_token=')?section('Activer votre compte','<form id=activation152><label>Nouveau mot de passe<input name=password type=password minlength=12 autocomplete=new-password required></label>'+submit('Activer le compte')+'</form>'):'')+activationForm()+familyAccess42()+section('Première inscription','<form class=ins data-action=ouvrir><label>Code fourni par l’école<input required name=code maxlength=36 placeholder="Code d’invitation"></label>'+submit('Ouvrir le formulaire')+'</form>')+section('Environnement de développement','Données fictives uniquement. Une connexion Internet est nécessaire. Fermer ou recharger cette page efface la session locale.')+'</div>'
 }
 async function send(path,body,key=token){
 let headers={'Content-Type':'application/json',apikey:cfg.key}
@@ -35,7 +62,7 @@ if(key)headers.Authorization='Bearer '+key
 let res=await fetch(cfg.url+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store'})
 if(res.status===204)return
 let val=await res.json()
-if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session terminée. Reconnectez-vous.')}throw Error(val.error_code=='email_not_confirmed'?'Confirmez votre adresse depuis l’e-mail reçu avant de vous connecter.':path.includes('/token')?'Connexion refusée. Vérifiez les identifiants.':val.code=='P0001'?val.message:'Requête refusée. Actualisez le dossier.')}
+if(!res.ok){if(res.status==401&&key&&token===key){login();throw Error('Session terminée. Reconnectez-vous.')}throw Error(res.status>=500?'Service momentanément indisponible. Réessayez plus tard.':val.error_code=='email_not_confirmed'?'Confirmez votre adresse depuis l’e-mail reçu avant de vous connecter.':path.includes('/token')?'Connexion refusée. Vérifiez les identifiants.':val.code=='P0001'?val.message:'Requête refusée. Actualisez le dossier.')}
 return val}
 async function run(f){
 if(locked)return
@@ -117,6 +144,8 @@ if(f.classList.contains('org51')){
  }
  return routes15[view](action,o)
 }
+if(f.id==='recover154')return recover154(o)
+if(f.id==='reset154')return reset154(o)
 if(f.id==='activation152')return activate152(o)
 if(f.classList.contains('config421'))return submit421(f,o,ev.submitter?.value)
 if(f.classList.contains('health44'))return submit44(f,o,ev.submitter?.value)
