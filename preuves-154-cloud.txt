@@ -1,0 +1,20 @@
+PASS eleve.a@example.com 390 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+PASS eleve.b@example.com 390 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+PASS direction.a@example.com 1440 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+PASS direction.b@example.com 1440 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+EXIT eleve.a@example.com ('/auth/v1/logout', '204')
+EXIT direction.b@example.com ('/auth/v1/logout', '204')
+EXIT eleve.b@example.com ('/auth/v1/logout', '204')
+EXIT direction.a@example.com ('/auth/v1/logout', '204')
+PASS enseignant.a@example.com 1440 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+PASS enseignant.b@example.com 1440 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+PASS parent.a@example.com 390 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+PASS parent.b@example.com 390 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+EXIT parent.b@example.com ('/auth/v1/logout', '204')
+EXIT parent.a@example.com ('/auth/v1/logout', '204')
+EXIT enseignant.b@example.com ('/auth/v1/logout', '204')
+EXIT enseignant.a@example.com ('/auth/v1/logout', '204')
+PASS superadmin@example.com 1440 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_saas', '200')]
+PASS secretariat.a@example.com 1440 [('/auth/v1/token', '200'), ('/rest/v1/rpc/edu_contexte', '200'), ('/rest/v1/rpc/edu_assiduite', '200')]
+EXIT superadmin@example.com ('/auth/v1/logout', '204')
+EXIT secretariat.a@example.com ('/auth/v1/logout', '204')

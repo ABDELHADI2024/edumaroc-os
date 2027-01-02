@@ -1,6 +1,6 @@
-## [V15.4 · Recette bloquée sur Auth](V15.4.md)
+## [V15.4 · Dix connexions réelles validées](V15.4.md)
 
-Les tests simulés ne valident pas une connexion réelle. V16 en attente.
+Recette partielle. Récupération réelle, droits en session et recette hébergée restent à valider avant V16.
 
 ## [V15.3 · Permissions ciblées](V15.3.md)
 

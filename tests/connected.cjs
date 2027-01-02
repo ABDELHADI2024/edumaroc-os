@@ -16,4 +16,4 @@ vm.runInContext(`for(const role of Object.keys(names)){
  if(role==='eleve'||role==='direction')assert(!$('screen').innerHTML.includes('<form'))
  }
 }`,ctx)
-console.log('HTML connecté : connexion et 5 profils simulés OK')
+console.log('HTML connecté : connexion et 6 profils simulés OK')
